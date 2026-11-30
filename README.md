@@ -8,9 +8,9 @@ This is the portfolio of Khang Tran, a Machine Learning Engineer in Paris. It sh
 
 | File | What it shows |
 |---|---|
-| `index.html` | Home: short intro, four highlights, selected work, news, education, contact |
+| `index.html` | Home: short intro, one line of achievements, selected work, news, education, contact |
 | `research.html` | Research projects and course reports |
-| `projects.html` | Industry and personal projects |
+| `projects.html` | Industry and personal projects, with animated demos (`js/demo-planz.js`, `js/demo-flows.js`) |
 | `about.html` | Experience (work, education, awards, skills) |
 | `gallery.html` | Photo gallery with region filters and a viewer |
 | `404.html` | Page shown for a missing address |
