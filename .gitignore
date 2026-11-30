@@ -2,3 +2,8 @@
 TranK_Resume.json
 .DS_Store
 images/new/
+_site/
+vendor/
+.bundle/
+.jekyll-cache/
+_preview/
