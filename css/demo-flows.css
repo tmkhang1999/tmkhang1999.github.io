@@ -1,0 +1,97 @@
+/* Workflow demos for OCR, CV-JD Matching, Viettel and Pionero (js/demo-flows.js).
+   Uses the site tokens from css/styles.css. The fallback values in var() only keep the
+   demos readable if that file is missing; they do not redefine the tokens.
+   Two text sizes only (13px, 16px), weights 400 and 700, no uppercase or letter-spacing. */
+
+.demo.df-ready { width: 100%; }
+
+.df-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  font-family: var(--font, 'Outfit', system-ui, sans-serif);
+}
+.df-svg.df-wide { max-width: 720px; }
+.df-svg.df-tall { max-width: 300px; } /* = viewBox width, so text renders at 13/16px */
+
+.df-cap {
+  margin: 10px auto 0;
+  max-width: 720px;
+  font-size: var(--fs-small, 0.8125rem);
+  line-height: 1.5;
+  color: var(--muted, #94a3b8);
+  text-align: center;
+}
+
+/* Text */
+.df-t { font-size: var(--fs-small, 13px); font-weight: var(--fw-regular, 400); fill: var(--text, #cbd5e1); }
+.df-t.b { font-weight: var(--fw-bold, 700); }
+.df-t.m { fill: var(--muted, #94a3b8); }
+.df-t.big { font-size: var(--fs-body, 16px); }
+
+/* Boxes: faint outline, cyan with a soft fill when active */
+.df-box {
+  fill: transparent;
+  stroke: var(--faint, #8795ab);
+  stroke-opacity: 0.55;
+  stroke-width: 1.5;
+  transition: stroke 300ms ease-out, fill 300ms ease-out, stroke-opacity 300ms ease-out;
+}
+.df-node.is-on .df-box { stroke: var(--accent, #38bdf8); stroke-opacity: 1; fill: rgba(56, 189, 248, 0.10); }
+.df-node .df-t { transition: fill 300ms ease-out; }
+.df-node.is-on .df-t.b { fill: var(--ink, #f1f5f9); }
+.df-opt .df-box { stroke-dasharray: 5 4; }
+
+/* Lines */
+.df-track { fill: none; stroke: var(--faint, #8795ab); stroke-opacity: 0.45; stroke-width: 1.5; }
+.df-dash { stroke-dasharray: 4 4; }
+.df-ghost { fill: none; stroke: none; }
+.df-lit { fill: none; stroke: var(--accent, #38bdf8); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.df-arrow { fill: none; stroke: var(--faint, #8795ab); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.df-dot { fill: var(--accent, #38bdf8); }
+
+.df-line { fill: none; stroke: var(--faint, #8795ab); stroke-opacity: 0.6; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.df-thick { stroke-width: 3; }
+.df-ink { fill: none; stroke: var(--text, #cbd5e1); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.df-paper { fill: transparent; stroke: var(--faint, #8795ab); stroke-opacity: 0.55; stroke-width: 1.5; }
+.df-pin { fill: var(--faint, #8795ab); }
+.df-check { fill: none; stroke: var(--accent, #38bdf8); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* OCR */
+.df-val { fill: none; stroke: var(--accent, #38bdf8); stroke-width: 2; stroke-linecap: round; transition: stroke 300ms ease-out; }
+.df-val.df-amber { stroke: var(--amber, #fbbf24); stroke-dasharray: 3 3; }
+.df-flag { fill: none; stroke: var(--amber, #fbbf24); stroke-width: 1.5; }
+.df-lane { fill: none; stroke: var(--faint, #8795ab); stroke-opacity: 0.4; stroke-width: 1.5; stroke-dasharray: 4 4; }
+.df-lever { fill: none; stroke: var(--text, #cbd5e1); stroke-width: 2; stroke-linecap: round; transition: stroke 300ms ease-out; }
+.df-lever.is-on { stroke: var(--accent, #38bdf8); }
+
+/* CV-JD */
+.df-pt { fill: var(--faint, #8795ab); transition: fill 300ms ease-out; }
+.df-pt.is-hit { fill: var(--accent, #38bdf8); }
+.df-pt-job { fill: var(--ink, #f1f5f9); stroke: var(--accent, #38bdf8); stroke-width: 2; }
+.df-ring { fill: rgba(56, 189, 248, 0.06); stroke: var(--accent, #38bdf8); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.df-cb { fill: none; stroke: var(--faint, #8795ab); stroke-opacity: 0.7; stroke-width: 1.5; }
+.df-bar-track { fill: none; stroke: var(--faint, #8795ab); stroke-opacity: 0.3; stroke-width: 4; stroke-linecap: round; }
+.df-bar { fill: none; stroke: var(--accent, #38bdf8); stroke-width: 4; stroke-linecap: round; }
+.df-rank { fill: var(--accent, #38bdf8); }
+.df-row { fill: none; stroke: var(--text, #cbd5e1); stroke-opacity: 0.8; stroke-width: 2; stroke-linecap: round; }
+.df-chip .df-box { stroke-opacity: 0.45; }
+
+/* Viettel */
+.df-frame { fill: none; stroke: var(--faint, #8795ab); stroke-opacity: 0.5; stroke-width: 1.5; stroke-dasharray: 6 5; }
+.df-tri { fill: rgba(255, 255, 255, 0.02); stroke: var(--faint, #8795ab); stroke-opacity: 0.55; stroke-width: 1.5; }
+.df-sq { fill: var(--accent, #38bdf8); fill-opacity: 0.85; }
+.df-bracket { fill: none; stroke: var(--accent, #38bdf8); stroke-width: 1.5; }
+.df-pill-box { fill: transparent; stroke: var(--accent, #38bdf8); stroke-width: 1.5; }
+.df-pill .df-t { fill: var(--accent-hi, #7dd3fc); }
+
+/* Pionero */
+.df-fbox { fill: none; stroke: var(--accent, #38bdf8); stroke-width: 1.5; }
+
+@media (prefers-reduced-motion: reduce) {
+  .df-svg * { transition: none !important; }
+}
+
+/* Viettel: Khang's parts keep a cyan outline; the rest is system context */
+.df-tri.df-mine, .df-mine .df-box { stroke: var(--accent, #38bdf8); stroke-opacity: 1; }

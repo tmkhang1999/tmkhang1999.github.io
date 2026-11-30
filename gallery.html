@@ -1,60 +1,60 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="apple-touch-icon" sizes="180x180" href="favicons/wolf.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicons/wolf.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="favicons/wolf.png">
-  <link rel="manifest" href="favicons/site.webmanifest">
-  <meta name="theme-color" content="#0f172a">
-
-  <script src="https://kit.fontawesome.com/fa08c37f04.js" crossorigin="anonymous"></script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-110543961-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'UA-110543961-1');
-  </script>
-
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="Khang Tran — photography from Norway, France, Finland, Vietnam and beyond">
-  <meta name="author" content="Khang Tran">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gallery | Khang Tran</title>
+  <meta name="description" content="Photos by Khang Tran from 12 countries, including Norway, France, Finland and Vietnam.">
+  <meta name="author" content="Khang Tran">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="canonical" href="https://tmkhang1999.github.io/gallery.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Khang Tran">
+  <meta property="og:title" content="Gallery | Khang Tran">
+  <meta property="og:description" content="Photos by Khang Tran from 12 countries, including Norway, France, Finland and Vietnam.">
+  <meta property="og:url" content="https://tmkhang1999.github.io/gallery.html">
+  <meta property="og:image" content="https://tmkhang1999.github.io/images/about/self.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Gallery | Khang Tran">
+  <meta name="twitter:description" content="Photos by Khang Tran from 12 countries, including Norway, France, Finland and Vietnam.">
+  <link rel="icon" type="image/png" href="/favicons/wolf.png">
+  <link rel="apple-touch-icon" href="/favicons/wolf.png">
+  <link rel="manifest" href="/favicons/site.webmanifest">
 
-  <link href="css/bootstrap.min.css?v=1.1" rel="stylesheet">
-  <link href="css/styles.css?v=3.1" rel="stylesheet">
+  <!-- Bootstrap CSS only for the grid, navbar and utility classes; no Bootstrap JS or jQuery is needed -->
+  <link href="/css/bootstrap.min.css?v=1.1" rel="stylesheet">
+  <link href="/css/styles.css?v=5.2" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/fa08c37f04.js" crossorigin="anonymous" defer></script>
 </head>
 
 <body>
-  <nav class="navbar fixed-top site-navbar">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <nav class="navbar fixed-top site-navbar" aria-label="Main">
     <div class="container d-flex justify-content-between align-items-center h-100">
-      <a href="/" class="site-nav-brand">kt.</a>
+      <a href="/index.html" class="site-nav-brand" aria-label="Khang Tran, home page">kt.</a>
       <div class="site-nav-links">
-        <a href="/index.html" class="site-nav-link">Home</a>
+        <a href="/index.html" class="site-nav-link site-nav-home">Home</a>
         <a href="/research.html" class="site-nav-link">Research</a>
         <a href="/projects.html" class="site-nav-link">Projects</a>
         <a href="/about.html" class="site-nav-link">Experience</a>
-        <a href="/gallery.html" class="site-nav-link active">Gallery</a>
+        <a href="/gallery.html" class="site-nav-link active" aria-current="page">Gallery</a>
       </div>
     </div>
   </nav>
 
-  <div class="container" style="padding-top: 90px; padding-bottom: 60px;">
-    <p class="section-label">Gallery</p>
-    <p style="color: #94a3b8; font-size: 0.95rem; margin-top: -14px; margin-bottom: 22px; max-width: 640px; line-height: 1.7;">
-      I take photos wherever I go. These are favourites from 23 places across 12 countries,
-      most of them from studying in Norway, France, and Finland and the trips in between.
-    </p>
+  <main id="main" tabindex="-1">
+  <div class="container page-wrap">
+    <h1 class="page-title">Gallery</h1>
+    <p class="page-lede">Favourite photos from 12 countries, most taken during my studies in Norway, France and Finland and the trips in between.</p>
 
     <div class="gallery-filters" role="group" aria-label="Filter by region">
-      <button class="gallery-filter active" data-filter="all">All</button>
-      <button class="gallery-filter" data-filter="nordic">Norway &amp; Finland</button>
-      <button class="gallery-filter" data-filter="france">France</button>
-      <button class="gallery-filter" data-filter="europe">Rest of Europe</button>
-      <button class="gallery-filter" data-filter="vietnam">Vietnam</button>
-      <button class="gallery-filter" data-filter="america">North America</button>
+      <button type="button" class="gallery-filter active" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="gallery-filter" data-filter="nordic" aria-pressed="false">Norway &amp; Finland</button>
+      <button type="button" class="gallery-filter" data-filter="france" aria-pressed="false">France</button>
+      <button type="button" class="gallery-filter" data-filter="europe" aria-pressed="false">Rest of Europe</button>
+      <button type="button" class="gallery-filter" data-filter="vietnam" aria-pressed="false">Vietnam</button>
+      <button type="button" class="gallery-filter" data-filter="america" aria-pressed="false">North America</button>
     </div>
 
     <div class="gallery-grid">
@@ -63,12 +63,12 @@
           <figcaption>Eiffel Tower at night, Paris</figcaption>
         </figure>
         <figure class="gallery-item" data-region="nordic">
-          <img src="images/gallery/thumb/gjovik-aurora.jpg" data-full="images/gallery/gjovik-aurora.jpg" data-group="gallery" data-caption="Northern lights, Gjøvik, Norway" alt="Northern lights, Gjøvik, Norway" width="720" height="540" loading="lazy">
-          <figcaption>Northern lights, Gjøvik, Norway</figcaption>
+          <img src="images/gallery/thumb/gjovik-aurora.jpg" data-full="images/gallery/gjovik-aurora.jpg" data-group="gallery" data-caption="Northern lights, Gj&oslash;vik, Norway" alt="Northern lights, Gj&oslash;vik, Norway" width="720" height="540" loading="lazy">
+          <figcaption>Northern lights, Gj&oslash;vik, Norway</figcaption>
         </figure>
         <figure class="gallery-item" data-region="vietnam">
-          <img src="images/gallery/thumb/ha-giang.jpg" data-full="images/gallery/ha-giang.jpg" data-group="gallery" data-caption="Hà Giang, Vietnam" alt="Hà Giang, Vietnam" width="540" height="720" loading="lazy">
-          <figcaption>Hà Giang, Vietnam</figcaption>
+          <img src="images/gallery/thumb/ha-giang.jpg" data-full="images/gallery/ha-giang.jpg" data-group="gallery" data-caption="H&agrave; Giang, Vietnam" alt="H&agrave; Giang, Vietnam" width="540" height="720" loading="lazy">
+          <figcaption>H&agrave; Giang, Vietnam</figcaption>
         </figure>
         <figure class="gallery-item" data-region="nordic">
           <img src="images/gallery/thumb/bergen.jpg" data-full="images/gallery/bergen.jpg" data-group="gallery" data-caption="Bergen, Norway" alt="Bergen, Norway" width="540" height="720" loading="lazy">
@@ -87,8 +87,8 @@
           <figcaption>Joffre Lakes, British Columbia, Canada</figcaption>
         </figure>
         <figure class="gallery-item" data-region="france">
-          <img src="images/gallery/thumb/eze.jpg" data-full="images/gallery/eze.jpg" data-group="gallery" data-caption="Èze village, France" alt="Èze village, France" width="540" height="720" loading="lazy">
-          <figcaption>Èze village, France</figcaption>
+          <img src="images/gallery/thumb/eze.jpg" data-full="images/gallery/eze.jpg" data-group="gallery" data-caption="&Egrave;ze village, France" alt="&Egrave;ze village, France" width="540" height="720" loading="lazy">
+          <figcaption>&Egrave;ze village, France</figcaption>
         </figure>
         <figure class="gallery-item" data-region="europe">
           <img src="images/gallery/thumb/basel.jpg" data-full="images/gallery/basel.jpg" data-group="gallery" data-caption="Basel Minster at sunset, Switzerland" alt="Basel Minster at sunset, Switzerland" width="540" height="720" loading="lazy">
@@ -103,12 +103,16 @@
           <figcaption>Christmas market, Colmar, France</figcaption>
         </figure>
         <figure class="gallery-item" data-region="france">
+          <img src="images/gallery/thumb/paris-haussmann.jpg" data-full="images/gallery/paris-haussmann.jpg" data-group="gallery" data-caption="Haussmann buildings, Paris" alt="Haussmann buildings, Paris" width="720" height="540" loading="lazy">
+          <figcaption>Haussmann buildings, Paris</figcaption>
+        </figure>
+        <figure class="gallery-item" data-region="france">
           <img src="images/gallery/thumb/strasbourg.jpg" data-full="images/gallery/strasbourg.jpg" data-group="gallery" data-caption="Strasbourg at Christmas, France" alt="Strasbourg at Christmas, France" width="540" height="720" loading="lazy">
           <figcaption>Strasbourg at Christmas, France</figcaption>
         </figure>
         <figure class="gallery-item" data-region="nordic">
-          <img src="images/gallery/thumb/gjovik-lake.jpg" data-full="images/gallery/gjovik-lake.jpg" data-group="gallery" data-caption="Lake Mjøsa at dusk, Gjøvik, Norway" alt="Lake Mjøsa at dusk, Gjøvik, Norway" width="540" height="720" loading="lazy">
-          <figcaption>Lake Mjøsa at dusk, Gjøvik, Norway</figcaption>
+          <img src="images/gallery/thumb/gjovik-lake.jpg" data-full="images/gallery/gjovik-lake.jpg" data-group="gallery" data-caption="Lake Mj&oslash;sa at dusk, Gj&oslash;vik, Norway" alt="Lake Mj&oslash;sa at dusk, Gj&oslash;vik, Norway" width="540" height="720" loading="lazy">
+          <figcaption>Lake Mj&oslash;sa at dusk, Gj&oslash;vik, Norway</figcaption>
         </figure>
         <figure class="gallery-item" data-region="europe">
           <img src="images/gallery/thumb/barcelona.jpg" data-full="images/gallery/barcelona.jpg" data-group="gallery" data-caption="Arc de Triomf, Barcelona" alt="Arc de Triomf, Barcelona" width="540" height="720" loading="lazy">
@@ -121,6 +125,10 @@
         <figure class="gallery-item" data-region="france">
           <img src="images/gallery/thumb/nice.jpg" data-full="images/gallery/nice.jpg" data-group="gallery" data-caption="Nice, France" alt="Nice, France" width="540" height="720" loading="lazy">
           <figcaption>Nice, France</figcaption>
+        </figure>
+        <figure class="gallery-item" data-region="america">
+          <img src="images/gallery/thumb/nyc.jpg" data-full="images/gallery/nyc.jpg" data-group="gallery" data-caption="Times Square, New York" alt="Times Square, New York" width="720" height="540" loading="lazy">
+          <figcaption>Times Square, New York</figcaption>
         </figure>
         <figure class="gallery-item" data-region="france">
           <img src="images/gallery/thumb/menton.jpg" data-full="images/gallery/menton.jpg" data-group="gallery" data-caption="Menton, France" alt="Menton, France" width="540" height="720" loading="lazy">
@@ -138,35 +146,33 @@
           <img src="images/gallery/thumb/paris-garden.jpg" data-full="images/gallery/paris-garden.jpg" data-group="gallery" data-caption="Paris, France" alt="Paris, France" width="540" height="720" loading="lazy">
           <figcaption>Paris, France</figcaption>
         </figure>
-        <figure class="gallery-item" data-region="france">
-          <img src="images/gallery/thumb/paris-haussmann.jpg" data-full="images/gallery/paris-haussmann.jpg" data-group="gallery" data-caption="Haussmann buildings, Paris" alt="Haussmann buildings, Paris" width="720" height="540" loading="lazy">
-          <figcaption>Haussmann buildings, Paris</figcaption>
-        </figure>
-        <figure class="gallery-item" data-region="america">
-          <img src="images/gallery/thumb/nyc.jpg" data-full="images/gallery/nyc.jpg" data-group="gallery" data-caption="Times Square, New York" alt="Times Square, New York" width="720" height="540" loading="lazy">
-          <figcaption>Times Square, New York</figcaption>
-        </figure>
         <figure class="gallery-item" data-region="vietnam">
           <img src="images/gallery/thumb/vinh.jpg" data-full="images/gallery/vinh.jpg" data-group="gallery" data-caption="Sunset in Vinh, Vietnam" alt="Sunset in Vinh, Vietnam" width="540" height="720" loading="lazy">
           <figcaption>Sunset in Vinh, Vietnam</figcaption>
         </figure>
+
     </div>
   </div>
+  </main>
 
-  <div class="footer-bottom">
-    <p class="m-0 text-center text-muted" style="font-size: 0.82rem;">
-      Minh Khang Tran &nbsp;·&nbsp;
-      <a class="link-text" href="https://github.com/tmkhang1999" target="_blank" rel="noopener">GitHub</a> &nbsp;·&nbsp;
-      <a class="link-text" href="https://www.linkedin.com/in/khangtm99/" target="_blank" rel="noopener">LinkedIn</a>
+  <footer class="footer-bottom">
+    <p>
+      Khang Tran, 2026 &middot;
+      <a class="link-text" href="https://github.com/tmkhang1999" target="_blank" rel="noopener">GitHub</a> &middot;
+      <a class="link-text" href="https://www.linkedin.com/in/khangtm99/" target="_blank" rel="noopener">LinkedIn</a> &middot;
+      <a class="link-text" href="mailto:khangtm99@gmail.com">Email</a>
     </p>
-  </div>
-
-  <script src="js/lightbox.js"></script>
+  </footer>
+  <script src="/js/lightbox.js"></script>
   <script>
+    // Region filter: hide figures outside the chosen region; aria-pressed tells screen readers which is on
     document.querySelectorAll('.gallery-filter').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var f = btn.getAttribute('data-filter');
-        document.querySelectorAll('.gallery-filter').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        document.querySelectorAll('.gallery-filter').forEach(function (b) {
+          b.classList.toggle('active', b === btn);
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
         document.querySelectorAll('.gallery-item').forEach(function (it) {
           it.classList.toggle('hidden', f !== 'all' && it.getAttribute('data-region') !== f);
         });

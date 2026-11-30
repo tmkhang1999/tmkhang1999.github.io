@@ -1,44 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="apple-touch-icon" sizes="180x180" href="favicons/wolf.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicons/wolf.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="favicons/wolf.png">
-  <link rel="manifest" href="favicons/site.webmanifest">
-  <meta name="theme-color" content="#0f172a">
-
-  <script src="https://kit.fontawesome.com/fa08c37f04.js" crossorigin="anonymous"></script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-110543961-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'UA-110543961-1');
-  </script>
-
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="Khang Tran — Research in computer vision, computational colour, and image processing">
-  <meta name="keywords" content="computer vision, intrinsic image decomposition, image compression, research">
-  <meta name="author" content="Khang Tran">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research | Khang Tran</title>
+  <meta name="description" content="Research and coursework by Khang Tran on image quality, image compression, generative models and colour imaging.">
+  <meta name="author" content="Khang Tran">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="canonical" href="https://tmkhang1999.github.io/research.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Khang Tran">
+  <meta property="og:title" content="Research | Khang Tran">
+  <meta property="og:description" content="Research and coursework by Khang Tran on image quality, image compression, generative models and colour imaging.">
+  <meta property="og:url" content="https://tmkhang1999.github.io/research.html">
+  <meta property="og:image" content="https://tmkhang1999.github.io/images/about/self.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Research | Khang Tran">
+  <meta name="twitter:description" content="Research and coursework by Khang Tran on image quality, image compression, generative models and colour imaging.">
+  <link rel="icon" type="image/png" href="/favicons/wolf.png">
+  <link rel="apple-touch-icon" href="/favicons/wolf.png">
+  <link rel="manifest" href="/favicons/site.webmanifest">
 
-  <link href="css/bootstrap.min.css?v=1.1" rel="stylesheet">
-  <link href="css/styles.css?v=3.1" rel="stylesheet">
-
-  <script src="https://code.jquery.com/jquery-latest.js" type="text/javascript"></script>
-  <script src="js/bootstrap.bundle.min.js"></script>
+  <!-- Bootstrap CSS only for the grid, navbar and utility classes; no Bootstrap JS or jQuery is needed -->
+  <link href="/css/bootstrap.min.css?v=1.1" rel="stylesheet">
+  <link href="/css/styles.css?v=5.2" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/fa08c37f04.js" crossorigin="anonymous" defer></script>
 </head>
 
 <body>
-  <!-- Navbar -->
-  <nav class="navbar fixed-top site-navbar">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <nav class="navbar fixed-top site-navbar" aria-label="Main">
     <div class="container d-flex justify-content-between align-items-center h-100">
-      <a href="/" class="site-nav-brand">kt.</a>
+      <a href="/index.html" class="site-nav-brand" aria-label="Khang Tran, home page">kt.</a>
       <div class="site-nav-links">
-        <a href="/index.html" class="site-nav-link">Home</a>
-        <a href="/research.html" class="site-nav-link active">Research</a>
+        <a href="/index.html" class="site-nav-link site-nav-home">Home</a>
+        <a href="/research.html" class="site-nav-link active" aria-current="page">Research</a>
         <a href="/projects.html" class="site-nav-link">Projects</a>
         <a href="/about.html" class="site-nav-link">Experience</a>
         <a href="/gallery.html" class="site-nav-link">Gallery</a>
@@ -46,302 +43,179 @@
     </div>
   </nav>
 
-  <div class="container" style="padding-top: 90px; padding-bottom: 80px;">
-    <p class="section-label">Research</p>
-    <p style="color: #64748b; font-size: 0.92rem; margin-top: -14px; margin-bottom: 42px; max-width: 560px;">
-      My work sits at the intersection of computational colour, image physics, and deep learning. I am especially interested in problems where physical constraints can guide model training.
-    </p>
+  <main id="main" tabindex="-1">
+  <div class="container page-wrap">
+
+    <h1 class="page-title">Research</h1>
+    <p class="page-lede">I study how light, colour and the physics of images can guide the training of vision models.</p>
 
     <div class="research-list">
 
-      <!-- ── CIAI ───────────────────────────────── -->
-      <div class="research-item">
-        <a href="https://tmkhang1999.github.io/CIAI/" class="research-thumb">
-          <img src="images/research/ciai-thumb.jpg?v=7" alt="A coat-rack scene from the Multi-Illumination Dataset, split diagonally: the dark input photograph on the right and the albedo the model recovers from it on the left, brighter and evenly lit">
+      <article class="research-item" id="ciai">
+        <a href="https://tmkhang1999.github.io/CIAI/" class="research-thumb" target="_blank" rel="noopener" tabindex="-1">
+          <img src="images/research/ciai-thumb.jpg?v=7" width="700" height="428" alt="A scene from the Multi-Illumination Dataset, split diagonally: the dark input photo on the right and the surface the model recovers from it on the left, brighter and evenly lit" loading="lazy">
         </a>
         <div class="research-content">
-          <a href="https://tmkhang1999.github.io/CIAI/" class="research-title">
-            Luminance Constancy in Intrinsic Image Decomposition<br>via Cross-Illumination Albedo Invariance (CIAI)
-          </a>
-          <p class="research-tagline">A single photograph cannot tell a dark surface from a dimly lit one, so lighting leaks into the recovered albedo. CIAI trains on pairs of real photographs of one scene under different lighting and requires their albedos to agree. As a result, the albedo becomes much more stable in luminance. However, it is not yet stable in colour, because the explanation loss uses brightness only. The next stage splits the shading into a grey part and a colour part.</p>
-          <p class="research-authors">
-            <strong>Minh Khang Tran</strong>,
-            <a href="https://www.ntnu.edu/employees/s.ali.amirshahi" class="link-text" target="_blank" rel="noopener">Seyed Ali Amirshahi</a>,
-            Luis Gomez Robledo,
-            <a href="https://www.linkedin.com/in/sezer-karaoglu-1650a01a/" class="link-text" target="_blank" rel="noopener">Sezer Karaoglu</a>,
-            <a href="https://staff.fnwi.uva.nl/th.gevers/" class="link-text" target="_blank" rel="noopener">Theo Gevers</a>
+          <p class="research-meta">MSc thesis, University of Amsterdam with 3DUniversum, 2026</p>
+          <h2 class="research-heading"><a href="https://tmkhang1999.github.io/CIAI/" class="research-title" target="_blank" rel="noopener">CIAI: keeping surface brightness steady when the light changes</a></h2>
+          <p class="research-body">One photo cannot tell a dark surface from a dim light, so models confuse them. I trained a model on photo pairs of one scene under different light, and in a matched test (ablation), surface brightness varied <strong>39%</strong> less.</p>
+          <p class="research-links">
+            <a href="https://tmkhang1999.github.io/CIAI/" class="research-link" target="_blank" rel="noopener"><i class="fas fa-globe" aria-hidden="true"></i>Page</a>
+            <a href="https://github.com/tmkhang1999/CIAI" class="research-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>Code</a>
+            <a href="https://urn.fi/urn:nbn:fi:uef-20261748" class="research-link" target="_blank" rel="noopener"><i class="fas fa-file-pdf" aria-hidden="true"></i>Thesis</a>
           </p>
-          <div class="research-venue-row">
-            <span class="venue-badge thesis">Research project &nbsp;·&nbsp; from MSc thesis, COSI / NTNU &nbsp;·&nbsp; 2026</span>
-          </div>
-          <div class="research-links">
-            <a href="https://tmkhang1999.github.io/CIAI/" class="research-link">
-              <i class="fas fa-globe"></i>&nbsp;Project Page
-            </a>
-            <a href="https://github.com/tmkhang1999/CIAI" class="research-link" target="_blank" rel="noopener">
-              <i class="fab fa-github"></i>&nbsp;Code
-            </a>
-            <a href="https://github.com/tmkhang1999/CIAI/blob/main/documents/thesis/Main.pdf" class="research-link" target="_blank" rel="noopener">
-              <i class="fas fa-file-pdf"></i>&nbsp;Report
-            </a>
-          </div>
         </div>
-      </div>
+      </article>
 
-      <!-- ── DeQA / IS&T EI 2026 ───────────────── -->
-      <div class="research-item">
-        <a href="https://library.imaging.org/ei/articles/38/12/GENAI-179" class="research-thumb" target="_blank" rel="noopener">
-          <img src="images/research/deqa-thumb.jpg?v=2" alt="Two versions of one portrait from the paper's Figure 1: more texture and more noise on the left, less noise and less texture on the right">
+      <article class="research-item" id="deqa">
+        <a href="https://library.imaging.org/ei/articles/38/12/GENAI-179" class="research-thumb" target="_blank" rel="noopener" tabindex="-1">
+          <img src="images/research/deqa-thumb.jpg?v=2" width="700" height="428" alt="Two versions of one portrait from the paper's Figure 1: more texture and more noise on the left, less noise and less texture on the right" loading="lazy">
         </a>
         <div class="research-content">
-          <div class="research-award">
-            <i class="fas fa-trophy"></i>&nbsp;Best Student Paper — IS&T Electronic Imaging 2026
-          </div>
-          <a href="https://library.imaging.org/ei/articles/38/12/GENAI-179" class="research-title" target="_blank" rel="noopener">
-            Adapting DeQA-Score for Attribute-Specific Portrait Quality Assessment
-          </a>
-          <p class="research-tagline">Fine-tuned a vision-language quality model to score portrait noise, texture, and contrast separately, for camera portrait-mode benchmarking.</p>
-          <p class="research-authors">
-            Yujin Cho, <strong>Minh Khang Tran</strong>, Benoit Pochon, Jean-Michel Morel, Gabriele Facciolo,
-            <a href="https://www.linkedin.com/in/sira-ferradans/" class="link-text" target="_blank" rel="noopener">Sira Ferradans</a>
+          <p class="research-meta">DXOMARK, 2025. Best Student Paper, EI 2026</p>
+          <h2 class="research-heading"><a href="https://library.imaging.org/ei/articles/38/12/GENAI-179" class="research-title" target="_blank" rel="noopener">DXOMARK paper: scoring portrait noise and texture one by one</a></h2>
+          <p class="research-body">Camera tests need one score for portrait noise and one for texture, but the model gave one overall score. I fine-tuned DeQA-Score for each attribute, reaching rank correlations of <strong>0.91 and 0.93</strong> with expert ratings, and co-authored the paper.</p>
+          <p class="research-links">
+            <a href="https://library.imaging.org/ei/articles/38/12/GENAI-179" class="research-link" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i>Paper</a>
+            <a href="images/research/ei2026-award.jpg" class="research-link"><i class="fas fa-award" aria-hidden="true"></i>Certificate</a>
           </p>
-          <div class="research-venue-row">
-            <span class="venue-badge conference">IS&T Electronic Imaging 2026</span>
-            <span class="venue-badge award"><i class="fas fa-star" style="font-size:0.6rem;"></i>&nbsp;Best Student Paper</span>
-          </div>
-          <div class="research-links">
-            <a href="https://library.imaging.org/ei/articles/38/12/GENAI-179" class="research-link" target="_blank" rel="noopener">
-              <i class="fas fa-file-pdf"></i>&nbsp;Paper
-            </a>
-            <a href="images/research/ei2026-award.jpg" class="research-link" target="_blank" rel="noopener">
-              <i class="fas fa-award"></i>&nbsp;Certificate
-            </a>
-          </div>
         </div>
-      </div>
+      </article>
 
-      <!-- ── Conditional flows copy their training set ───────── -->
-      <div class="research-item">
-        <a href="https://github.com/KhoiTrant68/cfm-collapse" class="research-thumb" target="_blank" rel="noopener">
-          <img src="images/research/cfm-collapse-thumb.jpg?v=1" alt="A triangle of three training images and where each starting point ends: with one or two guidance fields every point ends on a training image, with three conditions some end between them">
+      <article class="research-item" id="cfm">
+        <a href="https://github.com/KhoiTrant68/cfm-collapse" class="research-thumb" target="_blank" rel="noopener" tabindex="-1">
+          <img src="images/research/cfm-collapse-thumb2.jpg" width="700" height="428" alt="Completions of two masked CIFAR-10 images: different early in training (left), identical and equal to a training image late in training (right)" loading="lazy">
         </a>
         <div class="research-content">
-          <a href="https://github.com/KhoiTrant68/cfm-collapse" class="research-title" target="_blank" rel="noopener">
-            Conditional Flows Copy Their Training Set: When Do They Stop, and What Stops Them?
-          </a>
-          <p class="research-tagline">A perfect conditional flow returns its training images. We show which sampling tricks keep this true (label noise, guidance, two combined conditions) and which can blend images (three), and that trained EDM models choose their image early and reach it late.</p>
-          <p class="research-authors">
-            <strong>Minh Khang Tran</strong>, Khoi Tran
+          <p class="research-meta">With Khoi Tran, joint first authors, 2026. Two papers in preparation, aiming for TMLR and NeurIPS 2027</p>
+          <h2 class="research-heading"><a href="https://github.com/KhoiTrant68/cfm-collapse" class="research-title" target="_blank" rel="noopener">cfm-collapse: when do image generators copy their training images?</a></h2>
+          <p class="research-body">Our two papers ask when image generators copy their training images, which matters when those images are private. In models trained on CIFAR-10, the image is chosen early in sampling, for <strong>at least 88%</strong> of samples.</p>
+          <p class="research-links">
+            <a href="https://github.com/KhoiTrant68/cfm-collapse" class="research-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>Code</a>
           </p>
-          <div class="research-venue-row">
-            <span class="venue-badge research">Research project &nbsp;·&nbsp; two papers in preparation &nbsp;·&nbsp; 2026</span>
-          </div>
-          <div class="research-links">
-            <a href="https://github.com/KhoiTrant68/cfm-collapse" class="research-link" target="_blank" rel="noopener">
-              <i class="fab fa-github"></i>&nbsp;Code
-            </a>
-          </div>
         </div>
-      </div>
+      </article>
 
-      <!-- ── HyRES ──────────────────────────────── -->
-      <div class="research-item">
-        <a href="https://tmkhang1999.github.io/HyRES-Residual-Enhanced-Hybrid-Image-Compression/" class="research-thumb" target="_blank" rel="noopener">
-          <img src="images/research/hyres-thumb.jpg?v=3" alt="One image split in two: the quality-1 JPEG base layer on the left, the HyRES output on the right">
+      <article class="research-item" id="hyres">
+        <a href="https://tmkhang1999.github.io/HyRES-Residual-Enhanced-Hybrid-Image-Compression/" class="research-thumb" target="_blank" rel="noopener" tabindex="-1">
+          <img src="images/research/hyres-thumb.jpg?v=3" width="700" height="428" alt="One image split in two: the quality-1 JPEG base layer on the left, the HyRES output on the right" loading="lazy">
         </a>
         <div class="research-content">
-          <a href="https://tmkhang1999.github.io/HyRES-Residual-Enhanced-Hybrid-Image-Compression/" class="research-title" target="_blank" rel="noopener">
-            HyRES: Residual-Enhanced Hybrid Image Compression
-          </a>
-          <p class="research-tagline">Keeps a quality-1 JPEG as the base layer and adds a 10M-parameter neural codec for what the JPEG got wrong, so every file is still a valid JPEG. On Kodak it reaches 37.41 dB at 1.56 bpp, 2.1 dB above JPEG at the same file size.</p>
-          <p class="research-authors">
-            <strong>Minh Khang Tran</strong>, Dinh Hoang Dai &nbsp;·&nbsp; Mentor:
-            <a href="https://scholar.google.fr/citations?user=TyNSxjQAAAAJ&hl=fr" class="link-text" target="_blank" rel="noopener">Damien Muselet</a>
+          <p class="research-meta">Jean Monnet University, 2025. Mentor Damien Muselet</p>
+          <h2 class="research-heading"><a href="https://tmkhang1999.github.io/HyRES-Residual-Enhanced-Hybrid-Image-Compression/" class="research-title" target="_blank" rel="noopener">HyRES: sharper compressed images that keep a normal JPEG inside</a></h2>
+          <p class="research-body">JPEG opens everywhere but loses detail when files are small. With Dinh Hoang Dai, I added a small neural network to a JPEG, reaching <strong>2.1 dB higher quality (PSNR)</strong> than JPEG at the same file size on Kodak.</p>
+          <p class="research-links">
+            <a href="https://tmkhang1999.github.io/HyRES-Residual-Enhanced-Hybrid-Image-Compression/" class="research-link" target="_blank" rel="noopener"><i class="fas fa-globe" aria-hidden="true"></i>Page</a>
+            <a href="https://github.com/tmkhang1999/HyRES-Residual-Enhanced-Hybrid-Image-Compression" class="research-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>Code</a>
           </p>
-          <div class="research-venue-row">
-            <span class="venue-badge research">Course Research Project &nbsp;·&nbsp; Jean Monnet University 2025</span>
-          </div>
-          <div class="research-links">
-            <a href="https://tmkhang1999.github.io/HyRES-Residual-Enhanced-Hybrid-Image-Compression/" class="research-link" target="_blank" rel="noopener">
-              <i class="fas fa-globe"></i>&nbsp;Project Page
-            </a>
-            <a href="https://github.com/tmkhang1999/HyRES-Residual-Enhanced-Hybrid-Image-Compression" class="research-link" target="_blank" rel="noopener">
-              <i class="fab fa-github"></i>&nbsp;Code
-            </a>
-          </div>
         </div>
-      </div>
+      </article>
 
-      <!-- ── TextMAE ─────────────────────────────── -->
-      <div class="research-item">
-        <a href="https://github.com/tmkhang1999/TextMAE-Image-Compression" class="research-thumb" target="_blank" rel="noopener">
-          <img src="images/research/textmae-thumb.jpg?v=5" alt="TextMAE keeps 144 of 196 patches of an image (the dropped ones shown gray), compresses them with a learned MAE codec, and decodes the full image">
+      <article class="research-item" id="textmae">
+        <a href="https://github.com/tmkhang1999/TextMAE-Image-Compression" class="research-thumb" target="_blank" rel="noopener" tabindex="-1">
+          <img src="images/research/textmae-thumb2.jpg" width="700" height="428" alt="A photo of two parrots with the easy patches greyed out, a box labelled MAE plus codec, and the rebuilt image on the right" loading="lazy">
         </a>
         <div class="research-content">
-          <a href="https://github.com/tmkhang1999/TextMAE-Image-Compression" class="research-title" target="_blank" rel="noopener">
-            TextMAE: Text-Guided Masked Autoencoder for Image Compression
-          </a>
-          <p class="research-tagline">Sends only the informative patches of an image plus a one-sentence caption. A Masked Autoencoder and a caption-guided Stable Diffusion refiner rebuild the rest at very low bit rates.</p>
-          <p class="research-authors">
-            <strong>Minh Khang Tran</strong>,
-            <a href="https://www.linkedin.com/in/thang-nguyen-67119a28/" class="link-text" target="_blank" rel="noopener">Thang Nguyen</a>
+          <p class="research-meta">Mentored by Dr. Thang Nguyen, FPT Software AI Center, 2023 to 2024</p>
+          <h2 class="research-heading"><a href="https://github.com/tmkhang1999/TextMAE-Image-Compression" class="research-title" target="_blank" rel="noopener">TextMAE: compressing images by sending only the important parts</a></h2>
+          <p class="research-body">Image formats spend equal effort on every region, even smooth sky a network could fill in. With Khoi Tran, I built a method that sends only the informative patches and a <strong>one-sentence</strong> caption, and two networks rebuild the rest.</p>
+          <p class="research-links">
+            <a href="https://github.com/tmkhang1999/TextMAE-Image-Compression" class="research-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>Code</a>
           </p>
-          <div class="research-venue-row">
-            <span class="venue-badge research">Mentored Project &nbsp;·&nbsp; FPT Software AI Center 2024</span>
-          </div>
-          <div class="research-links">
-            <a href="https://github.com/tmkhang1999/TextMAE-Image-Compression" class="research-link" target="_blank" rel="noopener">
-              <i class="fab fa-github"></i>&nbsp;Code
-            </a>
-          </div>
         </div>
-      </div>
+      </article>
 
     </div>
 
-    <hr style="border: none; border-top: 1px solid rgba(255,255,255,0.06); margin: 20px 0 44px;">
-
-    <p class="section-label">Coursework</p>
-    <p style="color: #64748b; font-size: 0.92rem; margin-top: -14px; margin-bottom: 42px; max-width: 620px;">
-      Selected technical reports from COSI coursework across the consortium — Université Jean Monnet (France), NTNU (Norway), and the University of Eastern Finland.
-    </p>
+    <h2 class="section-label has-lede section-gap" id="coursework">Coursework</h2>
+    <p class="section-lede">Technical reports from my COSI courses at Jean Monnet University, NTNU and the University of Eastern Finland.</p>
 
     <div class="research-list">
 
-      <!-- ── 3D Computer Vision ─────────────────── -->
-      <div class="research-item">
-        <a href="reports/3D_Computer_Vision_Final_Report.pdf" class="research-thumb" target="_blank" rel="noopener">
-          <img src="images/reports/3dcv-thumb.jpg" alt="3D Multi-View Stereo Reconstruction report title page">
+      <article class="research-item" id="dispelix">
+        <a href="reports/4C_Industrial_Project_Final_Report.pdf" class="research-thumb" tabindex="-1">
+          <img src="images/research/4c-hyperspectral-thumb2.jpg" width="700" height="428" alt="A stack of images of one sample at different wavelengths, and the sector uniformity map computed from them" loading="lazy">
         </a>
         <div class="research-content">
-          <a href="reports/3D_Computer_Vision_Final_Report.pdf" class="research-title" target="_blank" rel="noopener">
-            3D Multi-View Stereo Reconstruction: ETH3D and Middlebury Chess
-          </a>
-          <p class="research-tagline">A full classical stereo pipeline (calibration, SGBM disparity, ICP fusion, meshing) on ETH3D and Middlebury Chess. The fused point cloud reached a Chamfer distance of 0.043 m and F1 0.638.</p>
-          <p class="research-authors">
-            <strong>Minh Khang Tran</strong>, Anirban Das
+          <p class="research-meta">Dispelix &amp; University of Eastern Finland, 2025</p>
+          <h3 class="research-heading"><a href="reports/4C_Industrial_Project_Final_Report.pdf" class="research-title">Dispelix: checking AR display parts with a many-wavelength camera</a></h3>
+          <p class="research-body">Checking AR display parts by eye can miss small defects. In a team of four, we evaluated a camera pipeline on five defect types, and in a four-operator repeatability study, measurement variation stayed <strong>under 12%</strong>.</p>
+          <p class="research-links">
+            <a href="reports/4C_Industrial_Project_Final_Report.pdf" class="research-link"><i class="fas fa-file-pdf" aria-hidden="true"></i>PDF</a>
+            <a href="https://github.com/46code/IC_Grating_Defect_Metrology_in_AR_Waveguided_Display" class="research-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>Code</a>
           </p>
-          <div class="research-venue-row">
-            <span class="venue-badge coursework">3D Computer Vision &nbsp;·&nbsp; Université Jean Monnet 2025</span>
-          </div>
-          <div class="research-links">
-            <a href="reports/3D_Computer_Vision_Final_Report.pdf" class="research-link" target="_blank" rel="noopener">
-              <i class="fas fa-file-pdf"></i>&nbsp;PDF
-            </a>
-            <a href="https://github.com/tmkhang1999/3D-Multi-View-Stereo-Reconstruction" class="research-link" target="_blank" rel="noopener">
-              <i class="fab fa-github"></i>&nbsp;Code
-            </a>
-          </div>
         </div>
-      </div>
+      </article>
 
-      <!-- ── 4C Industrial Project ──────────────── -->
-      <div class="research-item">
-        <a href="reports/4C_Industrial_Project_Final_Report.pdf" class="research-thumb" target="_blank" rel="noopener">
-          <img src="images/reports/4c-icgrating-thumb.jpg" alt="Multi-Spectral Vision System for IC Grating Inspection report title page">
+      <article class="research-item" id="icc-ml">
+        <a href="reports/DemoIccMAX_vs_ML_models.pdf" class="research-thumb" tabindex="-1">
+          <img src="images/research/icc-vs-ml-thumb2.jpg" width="700" height="428" alt="CMYK values converted to Lab by an ICC profile and by an ML model, with the two results compared by colour difference (Delta E)" loading="lazy">
         </a>
         <div class="research-content">
-          <a href="reports/4C_Industrial_Project_Final_Report.pdf" class="research-title" target="_blank" rel="noopener">
-            Multi-Spectral Vision System for Quality Inspection of In-Coupler Gratings in AR Displays
-          </a>
-          <p class="research-tagline">A 450–950 nm hyperspectral inspection pipeline for AR-waveguide gratings, built with Dispelix Oy. Three metrics separated all 5 defect types, and a 4-operator Gage R&amp;R study kept measurement error under 12%.</p>
-          <p class="research-authors">
-            Anirban Das, <strong>Minh Khang Tran</strong>, Kidu Walegerima, Luel Gebre
+          <p class="research-meta">Cross-media Colour Reproduction, NTNU, 2024</p>
+          <h3 class="research-heading"><a href="reports/DemoIccMAX_vs_ML_models.pdf" class="research-title">Print colour conversion: ICC profiles against machine learning</a></h3>
+          <p class="research-body">Printing turns ink values into colour values, usually with an ICC profile. I compared four machine learning models with it, and the ICC profile had a smaller round-trip colour difference, a median of <strong>0.5</strong> against 2.38 for the best model.</p>
+          <p class="research-links">
+            <a href="reports/DemoIccMAX_vs_ML_models.pdf" class="research-link"><i class="fas fa-file-pdf" aria-hidden="true"></i>PDF</a>
           </p>
-          <div class="research-venue-row">
-            <span class="venue-badge coursework">4C Industrial Project &nbsp;·&nbsp; University of Eastern Finland 2025</span>
-          </div>
-          <div class="research-links">
-            <a href="reports/4C_Industrial_Project_Final_Report.pdf" class="research-link" target="_blank" rel="noopener">
-              <i class="fas fa-file-pdf"></i>&nbsp;PDF
-            </a>
-            <a href="https://github.com/46code/IC_Grating_Defect_Metrology_in_AR_Waveguided_Display" class="research-link" target="_blank" rel="noopener">
-              <i class="fab fa-github"></i>&nbsp;Code
-            </a>
-          </div>
         </div>
-      </div>
+      </article>
 
-      <!-- ── DemoIccMAX vs ML models ─────────────── -->
-      <div class="research-item">
-        <a href="reports/DemoIccMAX_vs_ML_models.pdf" class="research-thumb" target="_blank" rel="noopener">
-          <img src="images/reports/democcmax-thumb.jpg" alt="DemoIccMAX vs ML models report title page">
+      <article class="research-item" id="mvs">
+        <a href="reports/3D_Computer_Vision_Final_Report.pdf" class="research-thumb" tabindex="-1">
+          <img src="images/research/3dcv-thumb2.jpg" width="700" height="428" alt="Two photographs of a chess table with matching lines, and the fused 3D point cloud reconstructed from them" loading="lazy">
         </a>
         <div class="research-content">
-          <a href="reports/DemoIccMAX_vs_ML_models.pdf" class="research-title" target="_blank" rel="noopener">
-            Comparative Analysis of Machine Learning Models and DemoIccMAX Tools in CMYK-CIELAB Color Space Transformation
-          </a>
-          <p class="research-tagline">Benchmarked ANN, DNN, SVR, and RBF regressors against ICC-profile colour transforms on FOGRA51. The classical DemoIccMAX transform won on every metric (median round-trip &Delta;E<sub>00</sub> 0.5 vs 2.38 for the best ML model).</p>
-          <p class="research-authors">
-            <strong>Minh Khang Tran</strong>
+          <p class="research-meta">3D Computer Vision, Jean Monnet University, 2025</p>
+          <h3 class="research-heading"><a href="reports/3D_Computer_Vision_Final_Report.pdf" class="research-title">3D stereo: building a point cloud from many photos</a></h3>
+          <p class="research-body">Classical stereo struggles on plain surfaces and unknown camera positions. With Anirban Das, I coded the full pipeline, and after manual alignment the fused Middlebury Chess cloud was <strong>0.043 m</strong> from the true shape (Chamfer distance).</p>
+          <p class="research-links">
+            <a href="reports/3D_Computer_Vision_Final_Report.pdf" class="research-link"><i class="fas fa-file-pdf" aria-hidden="true"></i>PDF</a>
+            <a href="https://github.com/tmkhang1999/3D-Multi-View-Stereo-Reconstruction" class="research-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>Code</a>
           </p>
-          <div class="research-venue-row">
-            <span class="venue-badge coursework">Color Management &nbsp;·&nbsp; NTNU 2026</span>
-          </div>
-          <div class="research-links">
-            <a href="reports/DemoIccMAX_vs_ML_models.pdf" class="research-link" target="_blank" rel="noopener">
-              <i class="fas fa-file-pdf"></i>&nbsp;PDF
-            </a>
-          </div>
         </div>
-      </div>
+      </article>
 
-      <!-- ── Spectrally optimal light sources ───── -->
-      <div class="research-item">
-        <a href="reports/Spectrally_Optimal_Light_Sources.pdf" class="research-thumb" target="_blank" rel="noopener">
-          <img src="images/reports/lightsource-thumb.jpg" alt="An Ishihara plate showing the numeral 42 rendered under D65, under an LED mix that hides the numeral, and under one that makes it stand out">
+      <article class="research-item" id="light-sources">
+        <a href="reports/Spectrally_Optimal_Light_Sources.pdf" class="research-thumb" tabindex="-1">
+          <img src="images/research/lightsource-thumb2.jpg" width="700" height="428" alt="An Ishihara plate with the numeral 42 under daylight, under an LED mix that hides it and under one that makes it stand out" loading="lazy">
         </a>
         <div class="research-content">
-          <a href="reports/Spectrally_Optimal_Light_Sources.pdf" class="research-title" target="_blank" rel="noopener">
-            Spectrally Optimal Light Sources: Designing LED Illumination to Hide or Reveal an Ishihara Numeral
-          </a>
-          <p class="research-tagline">Measured an Ishihara plate with a hyperspectral camera and ten LED channels with a spectrometer, then used particle swarm optimisation to find LED mixes that cut the numeral&ndash;background &Delta;E from 31.8 to 7.5 or raised it to 57.7. All six lights were reproduced on a tunable LED source and matched the predicted spectra at r &ge; 0.997.</p>
-          <p class="research-authors">
-            <strong>Minh Khang Tran</strong>
+          <p class="research-meta">Color Science Lab, University of Eastern Finland, 2025</p>
+          <h3 class="research-heading"><a href="reports/Spectrally_Optimal_Light_Sources.pdf" class="research-title">Light sources: LED mixes that hide or reveal a number</a></h3>
+          <p class="research-body">Light can hide or reveal the number on a colour-vision test. I measured the plate and ten LED channels, then found LED mixes that cut the number's colour difference from 31.8 under daylight to <strong>7.5</strong>, or raised it to 57.7.</p>
+          <p class="research-links">
+            <a href="reports/Spectrally_Optimal_Light_Sources.pdf" class="research-link"><i class="fas fa-file-pdf" aria-hidden="true"></i>PDF</a>
+            <a href="https://github.com/tmkhang1999/Spectrally-Optimal-Light-Sources" class="research-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>Code</a>
           </p>
-          <div class="research-venue-row">
-            <span class="venue-badge coursework">Color Science Laboratory &nbsp;·&nbsp; University of Eastern Finland 2025</span>
-          </div>
-          <div class="research-links">
-            <a href="reports/Spectrally_Optimal_Light_Sources.pdf" class="research-link" target="_blank" rel="noopener">
-              <i class="fas fa-file-pdf"></i>&nbsp;PDF
-            </a>
-            <a href="https://github.com/tmkhang1999/Spectrally-Optimal-Light-Sources" class="research-link" target="_blank" rel="noopener">
-              <i class="fab fa-github"></i>&nbsp;Code
-            </a>
-          </div>
         </div>
-      </div>
+      </article>
 
-      <!-- ── Eye Tracking ─────────────────────────── -->
-      <div class="research-item">
-        <a href="reports/Eye_Tracking_Group_I_Final_Project.pdf" class="research-thumb" target="_blank" rel="noopener">
-          <img src="images/reports/eyetracking-thumb.jpg" alt="Analyzing Gaze Behavior During Emotion Recognition report title page">
+      <article class="research-item" id="eye-tracking">
+        <a href="reports/Eye_Tracking_Group_I_Final_Project.pdf" class="research-thumb" tabindex="-1">
+          <img src="images/research/eyetracking-thumb2.jpg?v=2" width="700" height="428" alt="Two simple line drawings of a face with yellow and blue circles, joined by a thin path, marking where observers fixated" loading="lazy">
         </a>
         <div class="research-content">
-          <a href="reports/Eye_Tracking_Group_I_Final_Project.pdf" class="research-title" target="_blank" rel="noopener">
-            Analyzing Gaze Behavior During Emotion Recognition Using I-DT Fixation Detection
-          </a>
-          <p class="research-tagline">A controlled eye-tracking experiment on emotion-recognition gaze patterns, using dispersion-threshold fixation detection.</p>
-          <p class="research-authors">
-            <strong>Minh Khang Tran</strong>, Kidu Welegerima, Kashif Ali Javaid, Muhammad Zeeshan Masood, Luel Gebre, Abdullah Al Ryan, Anirban Das, Farooq Kadri
+          <p class="research-meta">Eye Tracking, University of Eastern Finland, 2025</p>
+          <h3 class="research-heading"><a href="reports/Eye_Tracking_Group_I_Final_Project.pdf" class="research-title">Eye tracking: where people look when reading emotions</a></h3>
+          <p class="research-body">To study emotion reading, we first need to find where people look. In a group of eight, I co-wrote the analysis code, and on <strong>15 face images</strong> of 3 people, two fixation settings gave different fixation counts and lengths.</p>
+          <p class="research-links">
+            <a href="reports/Eye_Tracking_Group_I_Final_Project.pdf" class="research-link"><i class="fas fa-file-pdf" aria-hidden="true"></i>PDF</a>
           </p>
-          <div class="research-venue-row">
-            <span class="venue-badge coursework">Eye Tracking &nbsp;·&nbsp; University of Eastern Finland 2025</span>
-          </div>
-          <div class="research-links">
-            <a href="reports/Eye_Tracking_Group_I_Final_Project.pdf" class="research-link" target="_blank" rel="noopener">
-              <i class="fas fa-file-pdf"></i>&nbsp;PDF
-            </a>
-          </div>
         </div>
-      </div>
+      </article>
 
     </div>
   </div>
+  </main>
 
-  <footer style="text-align:center; padding: 32px 16px; color: #334155; font-size: 0.8rem; border-top: 1px solid rgba(255,255,255,0.04);">
-    Built with curiosity — Minh Khang Tran &copy; 2026
+  <footer class="footer-bottom">
+    <p>
+      Khang Tran, 2026 &middot;
+      <a class="link-text" href="https://github.com/tmkhang1999" target="_blank" rel="noopener">GitHub</a> &middot;
+      <a class="link-text" href="https://www.linkedin.com/in/khangtm99/" target="_blank" rel="noopener">LinkedIn</a> &middot;
+      <a class="link-text" href="mailto:khangtm99@gmail.com">Email</a>
+    </p>
   </footer>
 
 </body>

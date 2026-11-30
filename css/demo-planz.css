@@ -1,0 +1,287 @@
+/* PlanZ agent replay (js/demo-planz.js).
+   Uses the site tokens from css/styles.css :root; nothing is redefined here.
+   Two text sizes only (--fs-small, --fs-body), weights 400/700, Outfit throughout.
+   Layout follows the width of the demo box (container queries), not the window,
+   so it works wherever the card puts it. */
+
+.demo.dp {
+  container-type: inline-size;
+  font-family: var(--font);
+  color: var(--text);
+  min-width: 0;
+}
+
+.dp-region {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* ---------- Task picker ---------- */
+.dp-picker {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.dp-pick {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  min-height: var(--tap);
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur) ease, background-color var(--dur) ease;
+}
+
+.dp-pick:hover { border-color: var(--faint); }
+
+.dp-pick[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: rgba(56, 189, 248, 0.10);
+}
+
+.dp-pick-title {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-title);
+  color: var(--ink);
+}
+
+.dp-pick-agent {
+  font-size: var(--fs-small);
+  line-height: var(--lh-title);
+  color: var(--muted);
+}
+
+/* ---------- Panel ---------- */
+.dp-panel {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.dp-request {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--ink);
+}
+
+.dp-request .dp-kind { margin-right: 8px; }
+
+.dp-kind {
+  font-size: var(--fs-small);
+  font-weight: var(--fw-bold);
+  color: var(--muted);
+}
+
+/* ---------- Graph ---------- */
+.dp-graph { min-width: 0; }
+
+.dp-svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--font);
+}
+
+.dp-edge {
+  fill: none;
+  stroke: var(--faint);
+  stroke-opacity: 0.55;
+  stroke-width: 1.5;
+}
+
+.dp-edge-on {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  opacity: 0;
+}
+
+.dp-edge-on.is-on { opacity: 1; }
+
+.dp-arrow { fill: var(--faint); fill-opacity: 0.7; }
+.dp-arrow-on { fill: var(--accent); }
+
+.dp-edge-label {
+  font-size: var(--fs-small);
+  fill: var(--muted);
+}
+
+.dp-start { fill: var(--faint); transition: fill var(--dur) ease; }
+.dp-start.is-on { fill: var(--accent); }
+
+.dp-node rect {
+  fill: transparent;
+  stroke: var(--faint);
+  stroke-opacity: 0.6;
+  stroke-width: 1.5;
+  transition: stroke 300ms ease-out, fill 300ms ease-out, stroke-opacity 300ms ease-out;
+}
+
+.dp-node text {
+  font-size: var(--fs-small);
+  font-weight: var(--fw-regular);
+  fill: var(--text);
+  transition: fill 300ms ease-out;
+}
+
+.dp-node.is-tool rect { stroke-dasharray: 4 3; }
+.dp-node.is-text text { fill: var(--muted); }
+
+.dp-node.is-visited rect { stroke: var(--accent); stroke-opacity: 0.45; }
+
+.dp-node.is-active rect {
+  stroke: var(--accent);
+  stroke-opacity: 1;
+  fill: rgba(56, 189, 248, 0.10);
+}
+
+.dp-node.is-active text { fill: var(--ink); }
+
+.dp-dot { fill: var(--accent); opacity: 0; }
+.dp-dot.is-on { opacity: 1; }
+
+/* ---------- Controls ---------- */
+.dp-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dp-btn {
+  min-height: var(--tap);
+  padding: 0 16px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-bold);
+  cursor: pointer;
+  transition: border-color var(--dur) ease, color var(--dur) ease;
+}
+
+.dp-btn:hover { border-color: var(--faint); color: var(--ink); }
+.dp-btn-main { border-color: var(--accent); color: var(--accent-hi); }
+.dp-btn-main:hover { border-color: var(--accent-hi); color: var(--ink); }
+.dp-btn[aria-disabled="true"] { opacity: 0.5; cursor: default; }
+.dp-btn[aria-disabled="true"]:hover { border-color: var(--line); color: var(--text); }
+
+.dp-pick:focus-visible,
+.dp-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Step list ---------- */
+.dp-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.dp-step {
+  min-width: 0;
+  padding-left: 12px;
+  border-left: 1.5px solid var(--line);
+  transition: border-color 300ms ease-out;
+}
+
+.dp-step.is-current { border-left-color: var(--accent); }
+
+.dp-step-head {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: var(--lh-title);
+}
+
+.dp-step-head .dp-kind { color: var(--ink); margin-right: 8px; }
+
+.dp-node-name { color: var(--muted); }
+
+.dp-step-body {
+  margin: 4px 0 0;
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.dp-step-body.is-answer {
+  font-size: var(--fs-body);
+  color: var(--ink);
+}
+
+/* SQL and JSON bodies: a plain block in Outfit, wrapped so phones never scroll sideways */
+.dp-code {
+  margin: 6px 0 0;
+  padding: 8px 10px;
+  font-family: var(--font);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  transition: opacity 300ms ease-out;
+}
+
+.dp-code.is-hidden { opacity: 0; }
+
+.dp-caption {
+  margin: 10px 0 0;
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+  color: var(--muted);
+}
+
+.dp-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Layout by box width ---------- */
+/* Narrow box (phones): the three requests stack */
+@container (max-width: 520px) {
+  .dp-picker { grid-template-columns: minmax(0, 1fr); }
+  .dp-panel { padding: 12px; }
+}
+
+/* Wide box: picker on the left, panel on the right */
+@container (min-width: 820px) {
+  .dp-region { grid-template-columns: 220px minmax(0, 1fr); align-items: start; }
+  .dp-picker { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dp-pick, .dp-btn, .dp-step, .dp-code, .dp-start,
+  .dp-node rect, .dp-node text, .dp-edge-on { transition: none !important; }
+}
