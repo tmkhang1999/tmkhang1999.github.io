@@ -1600,6 +1600,19 @@ main > .container > .page-section:last-child { margin-bottom: 16px; }
   .research-item.is-project .demo { padding: 16px; }
 }
 
+/* Wide screens: text left, demo right. The 770px column leaves 730px inside the
+   padding, so the flow drawings (max 720px) keep their full size. PlanZ has no
+   is-split class and stays full width, because its replay needs the room. */
+@media (min-width: 1200px) {
+  .research-item.is-project.is-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 770px;
+    column-gap: 36px;
+    align-items: start;
+  }
+  .research-item.is-project.is-split .demo { padding: 20px; }
+}
+
 /* Plain heading used where a card title is not a link */
 .research-heading.plain { color: var(--ink); }
 
@@ -1654,6 +1667,25 @@ details.section-toggle > summary:hover .section-label { color: var(--accent); }
 .plain-list li:last-child { border-bottom: none; }
 
 .plain-list strong { color: var(--ink); }
+
+/* Earlier work: a month range above each line, two columns on wider screens */
+.list-date {
+  display: block;
+  font-family: var(--font-date);
+  font-size: var(--fs-small);
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+@media (min-width: 769px) {
+  .plain-list.list-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+    max-width: none;
+  }
+  .plain-list.list-cols li:nth-last-child(2):nth-child(odd) { border-bottom: none; }
+}
 
 /* Inline links after a list line */
 .inline-links {
