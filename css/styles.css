@@ -1677,6 +1677,36 @@ details.section-toggle > summary:hover .section-label { color: var(--accent); }
   margin-bottom: 2px;
 }
 
+/* Line icon beside each Earlier work line, drawn like the demos (cyan stroke on the card colour) */
+.plain-list li.has-icon {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: start;
+}
+
+.list-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-top: 2px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.list-icon svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 @media (min-width: 769px) {
   .plain-list.list-cols {
     display: grid;
