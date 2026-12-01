@@ -1668,7 +1668,7 @@ details.section-toggle > summary:hover .section-label { color: var(--accent); }
 
 .plain-list strong { color: var(--ink); }
 
-/* Earlier work: a month range above each line, two columns on wider screens */
+/* Earlier work: a month range above each line */
 .list-date {
   display: block;
   font-family: var(--font-date);
@@ -1677,11 +1677,12 @@ details.section-toggle > summary:hover .section-label { color: var(--accent); }
   margin-bottom: 2px;
 }
 
-/* Line icon beside each Earlier work line, drawn like the demos (cyan stroke on the card colour) */
+/* Earlier work rows: line icon on the left, text on the right, one project per row.
+   The icon is drawn like the demos (cyan stroke on the card colour). */
 .plain-list li.has-icon {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
-  column-gap: 14px;
+  grid-template-columns: 56px minmax(0, 1fr);
+  column-gap: 20px;
   align-items: start;
 }
 
@@ -1689,8 +1690,8 @@ details.section-toggle > summary:hover .section-label { color: var(--accent); }
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 56px;
+  height: 56px;
   margin-top: 2px;
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -1698,8 +1699,8 @@ details.section-toggle > summary:hover .section-label { color: var(--accent); }
 }
 
 .list-icon svg {
-  width: 26px;
-  height: 26px;
+  width: 32px;
+  height: 32px;
   fill: none;
   stroke: var(--accent);
   stroke-width: 1.5;
@@ -1707,15 +1708,6 @@ details.section-toggle > summary:hover .section-label { color: var(--accent); }
   stroke-linejoin: round;
 }
 
-@media (min-width: 769px) {
-  .plain-list.list-cols {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 40px;
-    max-width: none;
-  }
-  .plain-list.list-cols li:nth-last-child(2):nth-child(odd) { border-bottom: none; }
-}
 
 /* Inline links after a list line */
 .inline-links {
