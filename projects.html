@@ -25,7 +25,7 @@
 
   <!-- Bootstrap CSS only for the grid, navbar and utility classes; no Bootstrap JS or jQuery is needed -->
   <link href="/css/bootstrap.min.css?v=1.1" rel="stylesheet">
-  <link href="/css/styles.css?v=6.5" rel="stylesheet">
+  <link href="/css/styles.css?v=6.6" rel="stylesheet">
   <script src="https://kit.fontawesome.com/fa08c37f04.js" crossorigin="anonymous" defer></script>
   <link href="/css/demo-planz.css?v=4" rel="stylesheet">
   <link href="/css/demo-flows.css?v=4" rel="stylesheet">
@@ -72,17 +72,11 @@
 
     <div class="research-list">
 
-      <article class="research-item is-project" id="planz">
+      <article class="research-item is-project is-planz" id="planz">
         <div class="research-content">
           <p class="research-meta">Vitex Software. PlanZ V1 in production; PlanAsk V2 evaluated separately</p>
           <h2 class="research-heading plain">PlanAsk: reliable answers from an event team's own data</h2>
           <p class="research-body">Event teams ask about tasks, people and budgets in shorthand Vietnamese or English. I built PlanZ's production AI backend (V1), then rebuilt its chat as PlanAsk (V2), using code to ground queries and check answers around a small model.</p>
-          <dl class="project-metrics" aria-label="PlanAsk evaluation and operating metrics">
-            <div><dt>Development set</dt><dd>89% <span>right, 250 messages</span></dd></div>
-            <div><dt>New test event</dt><dd>80% <span>right, 360 messages</span></dd></div>
-            <div><dt>Model-call cost</dt><dd>~$0.001 <span>per message</span></dd></div>
-            <div><dt>Response time</dt><dd>5.6 s <span>median, test event</span></dd></div>
-          </dl>
           <p class="project-limits">V1 handled hundreds of production requests a day. V2 has not been deployed to customers. Its test messages are synthetic and LLM-graded; 9% on the new event were wrong answers stated as fact. Cost was measured on gpt-6-luna and excludes embeddings.</p>
           <p class="research-links">
             <a href="https://www.planz.ai/en/" class="research-link" target="_blank" rel="noopener"><i class="fas fa-globe" aria-hidden="true"></i>PlanZ</a>
@@ -91,6 +85,18 @@
             <a href="https://medium.com/@khangtm99/building-a-reliable-database-chat-around-a-small-language-model-9caedf89adcc" class="research-link" target="_blank" rel="noopener" aria-label="Medium article for PlanAsk"><i class="fab fa-medium" aria-hidden="true"></i>Medium</a>
           </p>
         </div>
+        <figure class="planz-preview">
+          <a href="images/projects/planask-pipeline.svg" aria-label="Open the PlanAsk pipeline diagram">
+            <img src="images/projects/planask-pipeline.svg" width="990" height="400" alt="A question goes through code-based grounding, one model decision, a guarded query and a checked answer" loading="lazy">
+          </a>
+          <figcaption>One question, from shorthand to a checked answer.</figcaption>
+        </figure>
+          <dl class="project-metrics" aria-label="PlanAsk evaluation and operating metrics">
+            <div><dt>Development set</dt><dd>89% <span>right, 250 messages</span></dd></div>
+            <div><dt>New test event</dt><dd>80% <span>right, 360 messages</span></dd></div>
+            <div><dt>Model-call cost</dt><dd>~$0.001 <span>per message</span></dd></div>
+            <div><dt>Response time</dt><dd>5.6 s <span>median, test event</span></dd></div>
+          </dl>
         <details class="project-deep-dive">
           <summary>Evaluation, safeguards &amp; interactive demo</summary>
           <div class="project-deep-content">

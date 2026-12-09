@@ -1925,3 +1925,24 @@ details.section-toggle > summary:hover .section-label { color: var(--accent); }
   .project-index { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 5px; }
   .project-index a { flex: 0 0 auto; }
 }
+
+/* PlanAsk overview: explanation and a small pipeline share one row. */
+.planz-preview {
+  display: none; margin: 0; min-width: 0; padding: 14px;
+  border: 1.5px solid var(--outline); border-radius: var(--radius);
+  box-shadow: var(--shadow-hard); background: var(--surface);
+}
+.planz-preview a { display: block; }
+.planz-preview img { display: block; width: 100%; height: auto; }
+.planz-preview figcaption { margin-top: 8px; color: var(--muted); font-size: var(--fs-small); }
+@media (min-width: 992px) {
+  .research-item.is-project.is-planz {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 24px; row-gap: 14px; align-items: start;
+  }
+  .research-item.is-planz .research-content { max-width: none; }
+  .research-item.is-planz .planz-preview { display: block; }
+  .research-item.is-planz .project-metrics,
+  .research-item.is-planz .project-deep-dive { grid-column: 1 / -1; }
+}
+.research-item.is-planz .project-metrics { margin: 0; }
