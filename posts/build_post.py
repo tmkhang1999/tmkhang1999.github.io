@@ -111,9 +111,9 @@ def build(md_path, fig_dir, out_dir, short):
             shutil.copy(os.path.join(png_dir, f), os.path.join(out_dir, "figures", f))
 
     page = PAGE.format(title=title, desc=desc.replace('"', "&quot;"), site=SITE, slug=SLUG,
-                       canonical=FULL_URL + ("medium.html" if short else ""), robots='<meta name="robots" content="noindex">\n  ' if short else "",
+                       canonical=FULL_URL + ("short.html" if short else ""), robots='<meta name="robots" content="noindex">\n  ' if short else "",
                        minutes=max(1, round(words / 230)), body=html)
-    name = "medium.html" if short else "index.html"
+    name = "short.html" if short else "index.html"
     page.encode("ascii")  # the site keeps ASCII sources; a non-ASCII letter here is a bug in the report
     with open(os.path.join(out_dir, name), "w", encoding="ascii") as fh:
         fh.write(page)
