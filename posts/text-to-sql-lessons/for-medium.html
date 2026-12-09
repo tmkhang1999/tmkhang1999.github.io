@@ -6,9 +6,7 @@
   <title>Building a reliable database chat around a small language model | Khang Tran</title>
   <meta name="description" content="What I learned about query design, ambiguous questions and measuring correctness, from an event-planning assistant that answers in Vietnamese and English.">
   <meta name="author" content="Khang Tran">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#FAF8F4" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#242321" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0f172a">
   <meta name="robots" content="noindex">
   <link rel="canonical" href="https://tmkhang1999.github.io/posts/text-to-sql-lessons/for-medium.html">
   <meta property="og:type" content="article">
@@ -20,8 +18,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="/favicons/wolf.png">
   <link href="/css/bootstrap.min.css?v=1.1" rel="stylesheet">
-  <link href="/css/styles.css?v=6.1" rel="stylesheet">
-  <link href="/css/post.css?v=2" rel="stylesheet">
+  <link href="/css/styles.css?v=5.5" rel="stylesheet">
+  <link href="/css/post.css?v=1" rel="stylesheet">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -53,7 +51,7 @@
 <li>reach about 85% correct responses on an event that was never used for tuning, with under 6% wrong answers stated as fact.</li>
 </ul>
 <p>That cost limit ruled out solving quality with a large model. Instead I built a system around a small one: code looks up names, dates and amounts in the event's data, fixed queries cover the common questions, a few rules decide when to ask back, and code checks what the model chooses before anything runs.</p>
-<p>Here is where it ended up. On the first development set, the score went from 20% for the first version to 89%. On a separate test event whose messages I never read, the first run scored 80% (288 of 360 messages), with 9% wrong answers stated as fact. A later revision reached 83% on the same event, with wrong answers still at 9%. Neither target is reached yet. One message costs about 0.001 USD and takes a median of 5.6 seconds on gpt-6-luna. V2 is not deployed to PlanZ customers yet; I want it to pass this kind of test first.</p>
+<p>Here is where it ended up. On the first development set, the score went from 20% for the first version to 89%. On a separate test event whose messages I never read, the first run scored 80% (288 of 360 messages), with 9% wrong answers stated as fact. A later revision reached 83% on the same event, with wrong answers still at 9%. Neither target is reached yet. One message costs about 0.001 USD and takes a median of 5.6 seconds on gpt-6-luna. V2 now runs in PlanZ with real users. These numbers come from synthetic events graded by LLMs, and real users ask in more ways than any test set covers, so they are a check, not a guarantee.</p>
 <figure><img src="https://tmkhang1999.github.io/posts/text-to-sql-lessons/figures/demo.png" alt="Figure 1" loading="lazy">
 <figcaption>Figure 1: Two conversations from a synthetic test event, redrawn from saved answers and translated from Vietnamese (the translations are mine; users typed in shorthand, often without accents), and the list of 26 tasks is cut to two. Left: the chat asks which of two people named Linh is meant, then states the reading it took. Right: shorthand without accents and two follow-ups.</figcaption></figure>
 <p>Measuring turned out to be harder than building the chat, and I think it is the most useful part for other teams.</p>
@@ -164,7 +162,7 @@
 <p>At this model size, asking the model to report its own uncertainty did not work: the field stayed empty exactly when it mattered. Measuring uncertainty from the data, such as how many people share a name, worked better. And checks that sounded safe often broke more than they fixed; replaying them on saved outputs, at no API cost, caught most of these before I built them.</p>
 <hr />
 <h2>6. What I would tell a team building a data chat</h2>
-<p>The intended value is that people get answers from their own data without learning where each number lives in the app, at a low cost per question. I have not measured time saved or adoption, because V2 is not deployed yet. What I would do first:</p>
+<p>The intended value is that people get answers from their own data without learning where each number lives in the app, at a low cost per question. V2 runs in PlanZ now, but I have not measured time saved or adoption. What I would do first:</p>
 <ol>
 <li><strong>Collect the questions people ask, and write fixed queries for the common ones.</strong> Here that moved accuracy more than anything except the model.</li>
 <li><strong>Look up every message in your own data before the model decides.</strong> A lookup is cheaper than a larger model.</li>
