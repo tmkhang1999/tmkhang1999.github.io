@@ -1,6 +1,6 @@
 /* PlanZ agent replay.
    A scripted walk through the LangGraph agents in the public early version of the
-   PlanZ backend (tmkhang1999/Event-Planning-Multi-Agents). No model calls: every
+   PlanZ backend (tmkhang1999/PlanAsk). No model calls: every
    step below is written by hand from that repo's graphs, prompts and example files.
    Mounts into <div class="demo" data-demo="planz">; anything inside (the fallback
    image) is replaced. Plain JS, no dependencies. */
