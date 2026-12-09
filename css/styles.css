@@ -1887,3 +1887,41 @@ details.section-toggle > summary:hover .section-label { color: var(--accent); }
 @media (max-width: 767px) {
   .project-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Keep the PlanAsk overview short so the next project is visible sooner. */
+.project-deep-dive { width: 100%; }
+.project-deep-dive > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: var(--tap);
+  cursor: pointer;
+  list-style: none;
+  color: var(--ink);
+  font-weight: var(--fw-bold);
+  border-bottom: 1px solid var(--ink);
+}
+.project-deep-dive > summary::-webkit-details-marker { display: none; }
+.project-deep-dive > summary::before { content: "\25B8"; color: var(--accent); }
+.project-deep-dive[open] > summary::before { transform: rotate(90deg); }
+.project-deep-content { margin-top: 20px; }
+.project-deep-content .project-evidence { max-width: var(--measure); margin-bottom: 24px; }
+.project-deep-content .demo { width: 100%; }
+
+/* A short project index makes the range of work visible before the first card. */
+.project-index { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.project-index a {
+  display: inline-flex; align-items: center; min-height: 36px;
+  padding: 5px 12px; border: 1px solid var(--line);
+  border-radius: 6px; background: var(--surface);
+  color: var(--ink); font-size: var(--fs-small); text-decoration: none;
+}
+.project-index a:hover, .project-index a:focus-visible { border-color: var(--ink); text-decoration: underline; }
+.research-item.is-project { scroll-margin-top: 72px; }
+.diagram-key { margin-bottom: 12px; color: var(--muted); font-size: var(--fs-small); }
+.diagram-key > summary { cursor: pointer; min-height: 28px; }
+.diagram-key .role-key { margin: 10px 0 0; }
+@media (max-width: 576px) {
+  .project-index { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 5px; }
+  .project-index a { flex: 0 0 auto; }
+}

@@ -25,7 +25,7 @@
 
   <!-- Bootstrap CSS only for the grid, navbar and utility classes; no Bootstrap JS or jQuery is needed -->
   <link href="/css/bootstrap.min.css?v=1.1" rel="stylesheet">
-  <link href="/css/styles.css?v=6.3" rel="stylesheet">
+  <link href="/css/styles.css?v=6.5" rel="stylesheet">
   <script src="https://kit.fontawesome.com/fa08c37f04.js" crossorigin="anonymous" defer></script>
   <link href="/css/demo-planz.css?v=4" rel="stylesheet">
   <link href="/css/demo-flows.css?v=4" rel="stylesheet">
@@ -52,13 +52,23 @@
 
     <h1 class="page-title">Projects</h1>
     <p class="page-lede">Engineering work from my industry roles, from LLM assistants to computer vision systems. Research code is on the <a href="/research.html" class="link-text">Research page</a>.</p>
-    <p class="role-key" aria-label="Colour key for the diagrams">
-      <span class="role-chip r-model">Model step</span>
-      <span class="role-chip r-code">Code or data</span>
-      <span class="role-chip r-out">Output</span>
-      <span class="role-chip r-note">A person or a caution</span>
-      <span class="role-chip r-infra">Queue, storage, camera</span>
-    </p>
+    <nav class="project-index" aria-label="Jump to a project">
+      <a href="#planz">PlanAsk</a>
+      <a href="#ocr">Medical OCR</a>
+      <a href="#cv-jd">CV matching</a>
+      <a href="#viettel">Face serving</a>
+      <a href="#pionero">Face attendance</a>
+    </nav>
+    <details class="diagram-key">
+      <summary>Diagram colour key</summary>
+      <p class="role-key" aria-label="Colour key for the diagrams">
+        <span class="role-chip r-model">Model step</span>
+        <span class="role-chip r-code">Code or data</span>
+        <span class="role-chip r-out">Output</span>
+        <span class="role-chip r-note">A person or a caution</span>
+        <span class="role-chip r-infra">Queue, storage, camera</span>
+      </p>
+    </details>
 
     <div class="research-list">
 
@@ -66,19 +76,14 @@
         <div class="research-content">
           <p class="research-meta">Vitex Software. PlanZ V1 in production; PlanAsk V2 evaluated separately</p>
           <h2 class="research-heading plain">PlanAsk: reliable answers from an event team's own data</h2>
-          <p class="research-body">Event teams ask about tasks, people and budgets in shorthand Vietnamese or English. I led PlanZ's production AI backend (V1), then rebuilt its chat as PlanAsk (V2). Code resolves names and dates, builds common queries and checks results; a small model decides the next action and writes the answer.</p>
+          <p class="research-body">Event teams ask about tasks, people and budgets in shorthand Vietnamese or English. I built PlanZ's production AI backend (V1), then rebuilt its chat as PlanAsk (V2), using code to ground queries and check answers around a small model.</p>
           <dl class="project-metrics" aria-label="PlanAsk evaluation and operating metrics">
             <div><dt>Development set</dt><dd>89% <span>right, 250 messages</span></dd></div>
             <div><dt>New test event</dt><dd>80% <span>right, 360 messages</span></dd></div>
             <div><dt>Model-call cost</dt><dd>~$0.001 <span>per message</span></dd></div>
             <div><dt>Response time</dt><dd>5.6 s <span>median, test event</span></dd></div>
           </dl>
-          <ul class="project-evidence">
-            <li><strong>Evaluation.</strong> I built repeatable development and separate-event test sets, then used two LLM reviewers per answer with a written rubric and a third when they disagreed.</li>
-            <li><strong>Observability.</strong> I used LangSmith to trace V1 failures; V2 records model steps, code checks, errors, latency, tokens, estimated cost and user feedback.</li>
-            <li><strong>Guardrails.</strong> Model-written SQL is limited to one read-only query on project-scoped views. The chat asks when a name is ambiguous and checks rows before answering.</li>
-          </ul>
-          <p class="project-limits">V1 handled hundreds of production requests a day. V2 is open source but has not been deployed to PlanZ customers. Its test messages are synthetic and LLM-graded; 9% on the new event were wrong answers stated as fact. The cost was measured on gpt-6-luna and excludes embeddings.</p>
+          <p class="project-limits">V1 handled hundreds of production requests a day. V2 has not been deployed to customers. Its test messages are synthetic and LLM-graded; 9% on the new event were wrong answers stated as fact. Cost was measured on gpt-6-luna and excludes embeddings.</p>
           <p class="research-links">
             <a href="https://www.planz.ai/en/" class="research-link" target="_blank" rel="noopener"><i class="fas fa-globe" aria-hidden="true"></i>PlanZ</a>
             <a href="https://github.com/tmkhang1999/PlanAsk" class="research-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>Code</a>
@@ -86,9 +91,19 @@
             <a href="https://medium.com/@khangtm99/building-a-reliable-database-chat-around-a-small-language-model-9caedf89adcc" class="research-link" target="_blank" rel="noopener" aria-label="Medium article for PlanAsk"><i class="fab fa-medium" aria-hidden="true"></i>Medium</a>
           </p>
         </div>
-        <div class="demo" data-demo="planz">
-          <a href="images/projects/planask-pipeline.svg" class="research-thumb"><img src="images/projects/planask-pipeline.svg" data-full="images/projects/planask-pipeline.svg" data-group="projects" data-caption="PlanAsk: how one chat message is answered" width="990" height="400" alt="Pipeline of the PlanAsk chat: a message goes through grounding in code, then one model call picks a query spec, model-written SQL, a question back or a plain reply. Model SQL passes a guard; the query runs on project-scoped views and the rows are checked before the answer." loading="lazy"></a>
-        </div>
+        <details class="project-deep-dive">
+          <summary>Evaluation, safeguards &amp; interactive demo</summary>
+          <div class="project-deep-content">
+            <ul class="project-evidence">
+              <li><strong>Evaluation.</strong> I built repeatable development and separate-event test sets, then used two LLM reviewers per answer with a written rubric and a third when they disagreed.</li>
+              <li><strong>Observability.</strong> I used LangSmith to trace V1 failures; V2 records model steps, code checks, errors, latency, tokens, estimated cost and user feedback.</li>
+              <li><strong>Guardrails.</strong> Model-written SQL is limited to one read-only query on project-scoped views. The chat asks when a name is ambiguous and checks rows before answering.</li>
+            </ul>
+            <div class="demo" data-demo="planz">
+              <a href="images/projects/planask-pipeline.svg" class="research-thumb"><img src="images/projects/planask-pipeline.svg" data-full="images/projects/planask-pipeline.svg" data-group="projects" data-caption="PlanAsk: how one chat message is answered" width="990" height="400" alt="Pipeline of the PlanAsk chat: a message goes through grounding in code, then one model call picks a query spec, model-written SQL, a question back or a plain reply. Model SQL passes a guard; the query runs on project-scoped views and the rows are checked before the answer." loading="lazy"></a>
+            </div>
+          </div>
+        </details>
       </article>
 
       <article class="research-item is-project is-split" id="ocr">
