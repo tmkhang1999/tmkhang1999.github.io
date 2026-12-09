@@ -35,3 +35,8 @@
 .post table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.5; }
 .post th, .post td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
 .post th { color: var(--ink); }
+
+/* Collapsed extra figure (e.g. the original-language version of a figure) */
+.post details { margin: -0.5rem 0 1.75rem; }
+.post details summary { cursor: pointer; font-size: 0.95rem; color: var(--muted); }
+.post details[open] summary { margin-bottom: 0.75rem; }

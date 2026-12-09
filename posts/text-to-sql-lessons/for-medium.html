@@ -37,7 +37,7 @@
   </nav>
   <main id="main" tabindex="-1">
     <article class="post">
-      <p class="post-meta">Khang Tran &middot; December 2026 &middot; 18 min read &middot; <a class="link-text" href="/projects.html#planz">PlanZ project</a></p>
+      <p class="post-meta">Khang Tran &middot; December 2026 &middot; 19 min read &middot; <a class="link-text" href="/projects.html#planz">PlanZ project</a></p>
 <h1>Building a reliable database chat around a small language model</h1>
 <p><em>What I learned about query design, ambiguous questions and measuring correctness, from an event-planning assistant that answers in Vietnamese and English.</em></p>
 <p>An event manager should be able to ask which tasks are overdue, who owns them, or how much is left in the decor budget, without opening three screens and counting rows by hand. That was the idea behind the database chat of PlanZ, an event-planning product of Vitex Software used by teams in Vietnam. The chat reads one event's tasks, expenses, budget categories, milestones and members, and answers in Vietnamese or English. It never changes the data.</p>
@@ -91,6 +91,8 @@
  &quot;status&quot;: &quot;open&quot;, &quot;date_from&quot;: &quot;2026-12-03&quot;, &quot;date_to&quot;: &quot;2026-12-13&quot;}
 </code></pre>
 <p>That turn took 5.9 seconds and about 8,100 input and 700 output tokens.</p>
+<figure><img src="https://tmkhang1999.github.io/posts/text-to-sql-lessons/figures/demo-vi.png" alt="The two chats of Figure 1 in the original Vietnamese" loading="lazy">
+<figcaption>The two chats of Figure 1 in the original Vietnamese, as tested.</figcaption></figure>
 <h3>2.5 How the score moved</h3>
 <figure><img src="https://tmkhang1999.github.io/posts/text-to-sql-lessons/figures/dev-history.png" alt="Figure 3" loading="lazy">
 <figcaption>Figure 3: Development history on the first development set (250 messages, tuned on throughout). Code, model and grader changed at different steps, so the steps are not clean estimates of what each change did.</figcaption></figure>

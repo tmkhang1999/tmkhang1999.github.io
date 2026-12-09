@@ -53,6 +53,11 @@
 <p>Here is where it ended up. On the first development set, the score went from 20% for the first version to 89%. On a separate test event whose messages I never read, the first run scored 80% (288 of 360 messages), with 9% wrong answers stated as fact. A later revision reached 83% on the same event, with wrong answers still at 9%. Neither target is reached yet. One message costs about 0.001 USD and takes a median of 5.6 seconds on gpt-6-luna (0.10 USD per million input tokens). V2 is not deployed to PlanZ customers yet; I want it to pass this kind of test first.</p>
 <figure><img src="figures/demo.svg" alt="Figure 1" loading="lazy">
 <figcaption>Figure 1: Two conversations from a synthetic test event, redrawn from saved answers and translated from Vietnamese (the translations are mine; Figure 2 shows messages as typed), and the list of 26 tasks is cut to two. Left: asked which tasks Linh still has open, the chat asks which of the two people named Linh is meant, then states the reading it took and lists two tasks. Right: a manager types shorthand without accents; the chat lists 26 overdue tasks, names the person with the most, and checks for late tasks without an owner.</figcaption></figure>
+<details>
+<summary>Original Vietnamese chats (as tested)</summary>
+<figure><img src="figures/demo-vi.svg" alt="The two chats of Figure 1 in the original Vietnamese" loading="lazy">
+</figure>
+</details>
 <p>The rest of the article explains how the system works, how it decides when to ask the user, how I measured progress, and which ideas failed. Measuring turned out to be harder than building the chat, and I think it is the most useful part for other teams.</p>
 <hr />
 <h2>1. Why ordinary text-to-SQL was not enough</h2>
