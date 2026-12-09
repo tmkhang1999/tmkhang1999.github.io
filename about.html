@@ -25,7 +25,7 @@
 
   <!-- Bootstrap CSS only for the grid, navbar and utility classes; no Bootstrap JS or jQuery is needed -->
   <link href="/css/bootstrap.min.css?v=1.1" rel="stylesheet">
-  <link href="/css/styles.css?v=6.3" rel="stylesheet">
+  <link href="/css/styles.css?v=6.4" rel="stylesheet">
   <script src="https://kit.fontawesome.com/fa08c37f04.js" crossorigin="anonymous" defer></script>
 </head>
 
@@ -60,11 +60,20 @@
 
   <div class="container">
 
+    <nav class="experience-jump" aria-label="Jump to experience">
+      <span class="experience-jump-label">Explore my work</span>
+      <a href="#vision-research">Vision research</a>
+      <a href="#image-quality">Image quality</a>
+      <a href="#agent-systems">Agent systems</a>
+      <a href="#document-ai">Document AI</a>
+      <a href="#face-recognition">Face recognition</a>
+    </nav>
+
     <section class="page-section" aria-labelledby="xp-title">
       <h2 class="section-label" id="xp-title"><span class="emo" aria-hidden="true">&#x1F4BC;</span> Experience</h2>
       <div class="xp-timeline">
 
-      <div class="xp-item">
+      <div class="xp-item" id="vision-research">
         <div class="xp-logo"><img src="images/logos/uva.png" alt="University of Amsterdam"></div>
         <div class="xp-card has-photo">
           <div class="xp-body">
@@ -114,7 +123,7 @@
         </div>
       </div>
 
-      <div class="xp-item">
+      <div class="xp-item" id="image-quality">
         <div class="xp-logo"><img src="images/logos/dxomark.png" alt="DXOMARK"></div>
         <div class="xp-card has-photo">
           <div class="xp-body">
@@ -151,7 +160,7 @@
             </div>
             <p class="timeline-org"><a href="https://vitex.asia/" class="link-text" target="_blank" rel="noopener">Vitex Software JSC</a> &middot; Hanoi, Vietnam</p>
             <p class="xp-note">Full-time from Oct 2023 to Jul 2024, then part-time and remote from Aug 2024 to Dec 2025 during the MSc.</p>
-            <p class="xp-sub"><a href="https://www.planz.ai/en/" class="link-text" target="_blank" rel="noopener">PlanZ, an AI assistant for event planning</a></p>
+            <p class="xp-sub" id="agent-systems"><a href="https://www.planz.ai/en/" class="link-text" target="_blank" rel="noopener">PlanZ, an AI assistant for event planning</a></p>
             <ul class="timeline-details">
               <li>Event agencies need quick answers they can trust about suppliers and live event data.</li>
               <li>Led PlanZ's production AI backend, which handled hundreds of requests a day with LangGraph, RAG and text-to-SQL.</li>
@@ -160,7 +169,7 @@
               <li>Built a 250-message development set and a separate 360-message test event. Two LLM reviewers graded answers against a rubric: 89% correct on development messages, 80% on the new event's first run.</li>
               <li>Recorded step-level traces, errors, latency, token use, estimated cost and feedback. On the new event, chat-model calls cost about $0.001 per message and median response time was 5.6 seconds; V2 is not yet deployed to customers.</li>
             </ul>
-            <p class="xp-sub">Medical-form OCR, handwritten Japanese vaccination forms</p>
+            <p class="xp-sub" id="document-ai">Medical-form OCR, handwritten Japanese vaccination forms</p>
             <ul class="timeline-details">
               <li>Handwritten Japanese vaccination forms were typed in by hand, which was slow.</li>
               <li>Fine-tuned Qwen3-VL-8B with LoRA and built a self-hosted vLLM pipeline that reads 14 fields per form.</li>
@@ -232,7 +241,7 @@
               <span class="timeline-duration">Jun 2021 to Dec 2021</span>
             </div>
             <p class="timeline-org"><a href="https://www.pionero.io/ja/" class="link-text" target="_blank" rel="noopener">Pionero JSC</a> &middot; Hanoi, Vietnam &middot; Supervisor: <a href="https://www.linkedin.com/in/vanhuyz/" class="link-text" target="_blank" rel="noopener">Huy Van</a></p>
-            <p class="xp-sub">Face-recognition attendance system</p>
+            <p class="xp-sub" id="face-recognition">Face-recognition attendance system</p>
             <ul class="timeline-details">
               <li>Staff waited in line to check in at the office.</li>
               <li>Built face-recognition attendance with YOLOv5 and FaceNet on existing office cameras, in a 7-person Scrum team.</li>

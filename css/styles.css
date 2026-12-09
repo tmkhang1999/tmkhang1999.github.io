@@ -1946,3 +1946,13 @@ details.section-toggle > summary:hover .section-label { color: var(--accent); }
   .research-item.is-planz .project-deep-dive { grid-column: 1 / -1; }
 }
 .research-item.is-planz .project-metrics { margin: 0; }
+
+
+/* Direct links into the long experience timeline. */
+.experience-jump { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 30px; }
+.experience-jump-label { width:100%; color:var(--muted); font-size:var(--fs-small); font-weight:600; }
+.experience-jump a { display:inline-flex; align-items:center; min-height:36px; padding:5px 12px;
+  border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--ink);
+  font-size:.88rem; font-weight:600; text-decoration:none; }
+.experience-jump a:hover, .experience-jump a:focus-visible { border-color:var(--accent-line); color:var(--accent-hi); }
+#vision-research, #image-quality, #agent-systems, #document-ai, #face-recognition { scroll-margin-top:92px; }

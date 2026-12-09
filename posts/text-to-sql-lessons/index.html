@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Building a reliable database chat around a small language model | Khang Tran</title>
-  <meta name="description" content="What I learned about query design, ambiguous questions and measuring correctness, from an event-planning assistant that answers in Vietnamese and English.">
+  <meta name="description" content="How I built and tested PlanAsk, a database chat for event planners in Vietnamese and English.">
   <meta name="author" content="Khang Tran">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#FAF8F4" media="(prefers-color-scheme: light)">
@@ -41,7 +41,15 @@
       <p class="post-meta">Khang Tran &middot; December 2026 &middot; 26 min read &middot; <a class="link-text" href="/projects.html#planz">PlanZ project</a></p>
 <h1>Building a reliable database chat around a small language model</h1>
 <p><em>What I learned about query design, ambiguous questions and measuring correctness, from an event-planning assistant that answers in Vietnamese and English.</em></p>
+<figure><img src="figures/demo.svg" alt="Two PlanAsk chat examples: the first clarifies which Linh the user means; the second answers shorthand Vietnamese about overdue tasks." loading="lazy">
+<figcaption>Figure 1: Two conversations from a synthetic test event, redrawn from saved answers and translated from Vietnamese (the translations are mine; Figure 2 shows messages as typed), and the list of 26 tasks is cut to two. Left: asked which tasks Linh still has open, the chat asks which of the two people named Linh is meant, then states the reading it took and lists two tasks. Right: a manager types shorthand without accents; the chat lists 26 overdue tasks, names the person with the most, and checks for late tasks without an owner.</figcaption></figure>
+<details>
+<summary>Original Vietnamese chats (as tested)</summary>
+<figure><img src="figures/demo-vi.svg" alt="The two chats of Figure 1 in the original Vietnamese" loading="lazy">
+</figure>
+</details>
 <p>An event manager should be able to ask which tasks are overdue, who owns them, or how much is left in the decor budget, without opening three screens and counting rows by hand. That was the idea behind the database chat of PlanZ, an event-planning product of Vitex Software used by teams in Vietnam. The chat reads one event's tasks, expenses, budget categories, milestones and members, and answers in Vietnamese or English. It never changes the data.</p>
+
 <p>I worked on PlanZ's AI backend from 2023 to 2026. Its first chat ran in production. The version in this article is the second one, released as <a href="https://github.com/tmkhang1999/PlanAsk" target="_blank" rel="noopener">PlanAsk</a>. I designed and built it: the query layer, the code that checks the model, the SQL safeguards, and the evaluation sets and protocol. The one part I did not do by hand is grading the final answers. With no annotation team, that work was done by LLM graders, two per answer.</p>
 <p>The hard part was not SQL. Users type without accents and in shorthand: "check ds cv qua han chua xong" means "check the list of overdue tasks that are not done". They follow up with "ai bi nhieu nhat" (who has the most?). Two people on the same event are both called Linh, and amounts come as "1tr5", which means 1.5 million dong.</p>
 <p>I set four requirements before I started:</p>
@@ -53,13 +61,7 @@
 </ul>
 <p>That cost limit ruled out solving quality with a large model. Instead I built a system around a small one: code looks up names, dates and amounts in the event's data, fixed queries cover the common questions, a few rules decide when to ask back, and code checks what the model chooses before anything runs.</p>
 <p>Here is where it ended up. On the first development set, the score went from 20% for the first version to 89%. On a separate test event whose messages I never read, the first run scored 80% (288 of 360 messages), with 9% wrong answers stated as fact. A later revision reached 83% on the same event, with wrong answers still at 9%. Neither target is reached yet. One message costs about 0.001 USD and takes a median of 5.6 seconds on gpt-6-luna (0.10 USD per million input tokens). V2 is not deployed to PlanZ customers yet; I want it to pass this kind of test first.</p>
-<figure><img src="figures/demo.svg" alt="Figure 1" loading="lazy">
-<figcaption>Figure 1: Two conversations from a synthetic test event, redrawn from saved answers and translated from Vietnamese (the translations are mine; Figure 2 shows messages as typed), and the list of 26 tasks is cut to two. Left: asked which tasks Linh still has open, the chat asks which of the two people named Linh is meant, then states the reading it took and lists two tasks. Right: a manager types shorthand without accents; the chat lists 26 overdue tasks, names the person with the most, and checks for late tasks without an owner.</figcaption></figure>
-<details>
-<summary>Original Vietnamese chats (as tested)</summary>
-<figure><img src="figures/demo-vi.svg" alt="The two chats of Figure 1 in the original Vietnamese" loading="lazy">
-</figure>
-</details>
+
 <p>The rest of the article explains how the system works, how it decides when to ask the user, how I measured progress, and which ideas failed. Measuring turned out to be harder than building the chat, and I think it is the most useful part for other teams.</p>
 <hr />
 <h2>1. Why ordinary text-to-SQL was not enough</h2>
