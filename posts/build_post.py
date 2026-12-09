@@ -2,7 +2,7 @@
 
 Run: python3 posts/build_post.py <report.md> <figures dir with SVGs> <out dir> [--short]
 The report keeps its figures as figures/png/<name>.png (for Medium); the page uses the SVGs next to it.
---short builds the Medium cut: same page, noindex, canonical pointing to the full article.
+--short builds the Medium cut: same page with PNG figures (Medium takes no SVG), noindex, canonical to the full article.
 Needs the `markdown` package (pip install markdown).
 """
 import os
@@ -82,7 +82,8 @@ def build(md_path, fig_dir, out_dir, short):
 
     # Figures: PNG paths of the Markdown become the SVGs, with the caption as a figcaption.
     def figure(m):
-        name = os.path.basename(m.group(2)).replace(".png", ".svg")
+        # Medium does not take SVG, so the Medium cut keeps the PNGs.
+        name = os.path.basename(m.group(2)) if short else os.path.basename(m.group(2)).replace(".png", ".svg")
         return '\n<figure markdown="1">\n<img src="figures/%s" alt="%s" loading="lazy">\n</figure>\n' % (name, m.group(1))
     text = re.sub(r"!\[([^\]]*)\]\(([^)]+\.png)\)", figure, text)
     # Python-Markdown nests blocks in a list item only at 4 spaces; the report uses 3 (GitHub style).
@@ -102,9 +103,11 @@ def build(md_path, fig_dir, out_dir, short):
     for f in os.listdir(fig_dir):
         if f.endswith(".svg"):
             shutil.copy(os.path.join(fig_dir, f), os.path.join(out_dir, "figures", f))
-    png = os.path.join(fig_dir, "png", "fig2-pipeline.png")
-    if os.path.exists(png):
-        shutil.copy(png, os.path.join(out_dir, "figures", "fig2-pipeline.png"))  # social preview image
+    png_dir = os.path.join(fig_dir, "png")
+    for f in os.listdir(png_dir) if os.path.isdir(png_dir) else []:
+        # fig2 is the social preview image; the Medium cut needs all of them
+        if f.endswith(".png") and (short or f == "fig2-pipeline.png"):
+            shutil.copy(os.path.join(png_dir, f), os.path.join(out_dir, "figures", f))
 
     page = PAGE.format(title=title, desc=desc.replace('"', "&quot;"), site=SITE, slug=SLUG,
                        canonical=FULL_URL, robots='<meta name="robots" content="noindex">\n  ' if short else "",
