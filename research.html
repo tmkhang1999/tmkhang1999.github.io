@@ -49,7 +49,7 @@
   <div class="container page-wrap">
 
     <h1 class="page-title">Research</h1>
-    <p class="page-lede">I study how light, colour and the physics of images can guide the training of vision models.</p>
+    <p class="page-lede">My research spans image formation, visual quality and generative models. I care about how we test whether an output can be trusted.</p>
 
     <div class="research-list">
 
@@ -60,7 +60,7 @@
         <div class="research-content">
           <p class="research-meta">MSc thesis, University of Amsterdam with 3DUniversum, 2026</p>
           <h2 class="research-heading"><a href="https://tmkhang1999.github.io/CIAI/" class="research-title" target="_blank" rel="noopener">CIAI: keeping surface brightness steady when the light changes</a></h2>
-          <p class="research-body">One photo cannot tell a dark surface from a dim light, so models confuse them. I trained a model on photo pairs of one scene under different light, and in a matched test (ablation), surface brightness varied <strong>39%</strong> less.</p>
+          <p class="research-body">This began with image enhancement for 3DUniversum: removing shadows without changing an object’s own colour. A single photo cannot reliably separate the two. I used intrinsic image decomposition, training on paired views of the same scene under different lighting so the predicted material stays consistent. In a matched ablation, material-luminance variation fell by <strong>39%</strong>, with lower albedo error.</p>
           <p class="research-links">
             <a href="https://tmkhang1999.github.io/CIAI/" class="research-link" target="_blank" rel="noopener"><i class="fas fa-globe" aria-hidden="true"></i>Page</a>
             <a href="https://github.com/tmkhang1999/CIAI" class="research-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>Code</a>
@@ -76,7 +76,7 @@
         <div class="research-content">
           <p class="research-meta">DXOMARK, 2025. Best Student Paper, EI 2026</p>
           <h2 class="research-heading"><a href="https://library.imaging.org/ei/articles/38/12/GENAI-179" class="research-title" target="_blank" rel="noopener">DXOMARK paper: scoring portrait noise and texture one by one</a></h2>
-          <p class="research-body">Camera tests need one score for portrait noise and one for texture, but the model gave one overall score. I fine-tuned DeQA-Score for each attribute, reaching rank correlations of <strong>0.91 and 0.93</strong> with expert ratings, and co-authored the paper.</p>
+          <p class="research-body">A portrait can have little noise and still lose texture, so an overall quality score hides what changed. At DXOMARK, I adapted DeQA-Score to rate these attributes separately and compared the predictions with expert judgements. Rank correlations reached <strong>0.91 and 0.93 across noise and texture</strong>. I co-authored the resulting paper, which won Best Student Paper at EI 2026.</p>
           <p class="research-links">
             <a href="https://library.imaging.org/ei/articles/38/12/GENAI-179" class="research-link" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i>Paper</a>
             <a href="images/research/ei2026-award.jpg" class="research-link"><i class="fas fa-award" aria-hidden="true"></i>Certificate</a>

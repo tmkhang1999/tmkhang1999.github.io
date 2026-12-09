@@ -25,7 +25,7 @@
 
   <!-- Bootstrap CSS only for the grid, navbar and utility classes; no Bootstrap JS or jQuery is needed -->
   <link href="/css/bootstrap.min.css?v=1.1" rel="stylesheet">
-  <link href="/css/styles.css?v=6.1" rel="stylesheet">
+  <link href="/css/styles.css?v=6.3" rel="stylesheet">
   <script src="https://kit.fontawesome.com/fa08c37f04.js" crossorigin="anonymous" defer></script>
   <link href="/css/demo-planz.css?v=4" rel="stylesheet">
   <link href="/css/demo-flows.css?v=4" rel="stylesheet">
@@ -64,10 +64,21 @@
 
       <article class="research-item is-project" id="planz">
         <div class="research-content">
-          <p class="research-meta">Vitex Software, 2023 to 2026. V2 released as PlanAsk</p>
-          <h2 class="research-heading plain">PlanAsk: the AI backend of PlanZ, an event-planning app</h2>
-          <p class="research-body">Event teams ask about their tasks and budget in shorthand Vietnamese and English. I led PlanZ's AI backend in production (V1), which handled hundreds of requests a day. In V2, now PlanAsk, code finds names and dates, builds and guards the SQL and checks the rows, and one model call decides what to do.</p>
-          <p class="research-body">Right answers rose from 20% to <strong>89%</strong> on 250 development messages, and reached <strong>80%</strong> on a new event, at about 0.001 USD per message.</p>
+          <p class="research-meta">Vitex Software. PlanZ V1 in production; PlanAsk V2 evaluated separately</p>
+          <h2 class="research-heading plain">PlanAsk: reliable answers from an event team's own data</h2>
+          <p class="research-body">Event teams ask about tasks, people and budgets in shorthand Vietnamese or English. I led PlanZ's production AI backend (V1), then rebuilt its chat as PlanAsk (V2). Code resolves names and dates, builds common queries and checks results; a small model decides the next action and writes the answer.</p>
+          <dl class="project-metrics" aria-label="PlanAsk evaluation and operating metrics">
+            <div><dt>Development set</dt><dd>89% <span>right, 250 messages</span></dd></div>
+            <div><dt>New test event</dt><dd>80% <span>right, 360 messages</span></dd></div>
+            <div><dt>Model-call cost</dt><dd>~$0.001 <span>per message</span></dd></div>
+            <div><dt>Response time</dt><dd>5.6 s <span>median, test event</span></dd></div>
+          </dl>
+          <ul class="project-evidence">
+            <li><strong>Evaluation.</strong> I built repeatable development and separate-event test sets, then used two LLM reviewers per answer with a written rubric and a third when they disagreed.</li>
+            <li><strong>Observability.</strong> I used LangSmith to trace V1 failures; V2 records model steps, code checks, errors, latency, tokens, estimated cost and user feedback.</li>
+            <li><strong>Guardrails.</strong> Model-written SQL is limited to one read-only query on project-scoped views. The chat asks when a name is ambiguous and checks rows before answering.</li>
+          </ul>
+          <p class="project-limits">V1 handled hundreds of production requests a day. V2 is open source but has not been deployed to PlanZ customers. Its test messages are synthetic and LLM-graded; 9% on the new event were wrong answers stated as fact. The cost was measured on gpt-6-luna and excludes embeddings.</p>
           <p class="research-links">
             <a href="https://www.planz.ai/en/" class="research-link" target="_blank" rel="noopener"><i class="fas fa-globe" aria-hidden="true"></i>PlanZ</a>
             <a href="https://github.com/tmkhang1999/PlanAsk" class="research-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>Code</a>
@@ -84,7 +95,7 @@
         <div class="research-content">
           <p class="research-meta">Vitex Software, 2025</p>
           <h2 class="research-heading plain">Medical-form OCR: reading handwritten Japanese vaccination forms</h2>
-          <p class="research-body">Handwritten Japanese vaccination forms were typed in by hand, which was slow. I fine-tuned Qwen3-VL-8B with LoRA and built a self-hosted pipeline around it, which reads about <strong>2,000 images an hour</strong> into 14 fields.</p>
+          <p class="research-body">Staff were retyping handwritten Japanese vaccination forms. I built a self-hosted vision-language pipeline that reads 14 fields, checks uncertain answers and sends unresolved ones for review. It processes about <strong>2,000 forms an hour</strong>, with at least <strong>92% of fields correct</strong>.</p>
           <p class="research-links">
             <a href="/about.html#vitex" class="research-link"><i class="fas fa-briefcase" aria-hidden="true"></i>Details</a>
           </p>

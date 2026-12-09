@@ -25,7 +25,7 @@
 
   <!-- Bootstrap CSS only for the grid, navbar and utility classes; no Bootstrap JS or jQuery is needed -->
   <link href="/css/bootstrap.min.css?v=1.1" rel="stylesheet">
-  <link href="/css/styles.css?v=6.1" rel="stylesheet">
+  <link href="/css/styles.css?v=6.3" rel="stylesheet">
   <script src="https://kit.fontawesome.com/fa08c37f04.js" crossorigin="anonymous" defer></script>
 </head>
 
@@ -54,10 +54,14 @@
         </div>
         <div class="col pl-md-5">
           <h1 class="hero-name">Khang Tran</h1>
-          <p class="hero-title">Machine Learning Engineer, computer vision and LLM systems</p>
+          <p class="hero-title">Computer vision research &amp; AI systems</p>
           <div class="hero-status"><span class="status-dot" aria-hidden="true"></span>Paris, France. Open to Machine Learning and Research Engineer roles.</div>
-          <p class="hero-bio">I like computer vision research, and I also build AI products for companies. In research, I like problems where the physics of images can help a model. For my MSc thesis, I trained a model on photo pairs so that its estimate of surface brightness stays steadier when the light changes. In industry, I built AI tools that people use at work, such as an assistant for event planners and a reader for handwritten medical forms. I live in Paris and finished an Erasmus Mundus MSc in colour and spectral imaging in September 2026.</p>
-          <p class="hero-achievements">Best Student Paper Award (co-author), IS&amp;T Electronic Imaging 2026. Erasmus Mundus scholarship, ranked 1st of 198. Led PlanZ's AI backend, hundreds of requests a day.</p>
+          <p class="hero-bio">I enjoy computer vision, from detection and OCR to image enhancement and vision-language models. I also build AI systems around models, from agents and retrieval to tools people use at work. I am curious about the system design that makes both kinds of work useful.</p>
+          <div class="hero-glance" aria-label="Background and interests">
+            <div class="glance-item"><span class="glance-label">BSc</span><p>Computer Science<br><strong>Summa Cum Laude</strong></p></div>
+            <div class="glance-item"><span class="glance-label">MSc</span><p>Computational Colour &amp; Spectral Imaging<br><strong>Erasmus Mundus</strong></p></div>
+            <div class="glance-item"><span class="glance-label">Direction</span><p>Bring research and system design closer together.</p></div>
+          </div>
           <div class="icon-row">
             <a href="mailto:khangtm99@gmail.com" class="icon-link primary"><i class="fas fa-envelope" aria-hidden="true"></i>Email</a>
             <a href="https://www.linkedin.com/in/khangtm99/" class="icon-link" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
@@ -81,7 +85,7 @@
         <div class="research-content">
           <p class="research-meta">MSc thesis, 2026</p>
           <h3 class="research-heading"><a href="https://tmkhang1999.github.io/CIAI/" class="research-title" target="_blank" rel="noopener">CIAI: keeping surface brightness steady when the light changes</a></h3>
-          <p class="research-body">One photo cannot tell a dark surface from a dim light, so models confuse them. I trained a model on photo pairs of one scene under different light, and in a matched test (ablation), surface brightness varied <strong>39%</strong> less.</p>
+          <p class="research-body">At 3DUniversum, image enhancement raised a question: how can a model separate a surface from the light and shadows on it? I explored intrinsic image decomposition and trained on paired views of the same scene under different lighting. In a matched ablation, material-luminance variation fell by <strong>39%</strong>, with lower albedo error.</p>
           <p class="research-links">
             <a href="https://tmkhang1999.github.io/CIAI/" class="research-link" target="_blank" rel="noopener"><i class="fas fa-globe" aria-hidden="true"></i>Page</a>
             <a href="https://github.com/tmkhang1999/CIAI" class="research-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>Code</a>
@@ -96,7 +100,7 @@
         <div class="research-content">
           <p class="research-meta">DXOMARK, 2025. Best Student Paper, EI 2026</p>
           <h3 class="research-heading"><a href="https://library.imaging.org/ei/articles/38/12/GENAI-179" class="research-title" target="_blank" rel="noopener">DXOMARK paper: scoring portrait noise and texture one by one</a></h3>
-          <p class="research-body">Camera tests need one score for portrait noise and one for texture, but the model gave one overall score. I fine-tuned DeQA-Score for each attribute, reaching rank correlations of <strong>0.91 and 0.93</strong> with expert ratings, and co-authored the paper.</p>
+          <p class="research-body">Portrait quality is hard to describe with one score: a photo can be clean but lose detail. At DXOMARK, I fine-tuned DeQA-Score to judge noise and texture separately against expert ratings. Rank correlations reached <strong>0.91 and 0.93</strong>; I co-authored the resulting award-winning paper.</p>
           <p class="research-links">
             <a href="https://library.imaging.org/ei/articles/38/12/GENAI-179" class="research-link" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i>Paper</a>
             <a href="images/research/ei2026-award.jpg" class="research-link"><i class="fas fa-award" aria-hidden="true"></i>Certificate</a>
@@ -111,13 +115,13 @@
         <div class="research-content">
           <p class="research-meta">Vitex Software, 2023 to 2026</p>
           <h3 class="research-heading"><a href="/about.html#vitex" class="research-title">Production AI at Vitex: event planning and form reading</a></h3>
-          <p class="research-body">Event planners need answers they can trust, and medical forms were typed in by hand. I led the PlanZ AI backend and rebuilt its chat as PlanAsk, where right answers rose from 20% to <strong>89%</strong>, and built a form reader that replaced manual typing.</p>
+          <p class="research-body">I led PlanZ's production AI backend, then rebuilt its chat as PlanAsk. It answered <strong>89%</strong> of 250 development messages correctly and <strong>80%</strong> on a new test event. I also built a reader for handwritten medical forms.</p>
           <p class="research-links">
             <a href="https://www.planz.ai/en/" class="research-link" target="_blank" rel="noopener"><i class="fas fa-globe" aria-hidden="true"></i>PlanZ</a>
             <a href="https://github.com/tmkhang1999/PlanAsk" class="research-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>Code</a>
             <a href="/posts/text-to-sql-lessons/" class="research-link"><i class="fas fa-file-alt" aria-hidden="true"></i>Write-up</a>
             <a href="https://medium.com/@khangtm99/building-a-reliable-database-chat-around-a-small-language-model-9caedf89adcc" class="research-link" target="_blank" rel="noopener" aria-label="Medium article for PlanAsk"><i class="fab fa-medium" aria-hidden="true"></i>Medium</a>
-            <a href="/about.html#vitex" class="research-link"><i class="fas fa-briefcase" aria-hidden="true"></i>Details</a>
+            <a href="/projects.html#planz" class="research-link"><i class="fas fa-chart-bar" aria-hidden="true"></i>Evaluation &amp; details</a>
           </p>
         </div>
       </article>
