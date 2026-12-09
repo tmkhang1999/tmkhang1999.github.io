@@ -35,7 +35,7 @@ PAGE = """<!DOCTYPE html>
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{desc}">
   <meta property="og:url" content="{canonical}">
-  <meta property="og:image" content="{site}/posts/{slug}/figures/fig2-pipeline.png">
+  <meta property="og:image" content="{site}/posts/{slug}/figures/pipeline.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="/favicons/wolf.png">
   <link href="/css/bootstrap.min.css?v=1.1" rel="stylesheet">
@@ -122,8 +122,8 @@ def build(md_path, fig_dir, out_dir, short):
             shutil.copy(os.path.join(fig_dir, f), os.path.join(out_dir, "figures", f))
     png_dir = os.path.join(fig_dir, "png")
     for f in os.listdir(png_dir) if os.path.isdir(png_dir) else []:
-        # fig2 is the social preview image; the Medium cut needs all of them
-        if f.endswith(".png") and (short or f == "fig2-pipeline.png"):
+        # pipeline.png is the social preview image; the Medium cut needs all of them
+        if f.endswith(".png") and (short or f == "pipeline.png"):
             shutil.copy(os.path.join(png_dir, f), os.path.join(out_dir, "figures", f))
 
     page = PAGE.format(title=title, desc=desc.replace('"', "&quot;"), site=SITE, slug=SLUG,

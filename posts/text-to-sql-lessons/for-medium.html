@@ -14,7 +14,7 @@
   <meta property="og:title" content="Building a reliable database chat around a small language model">
   <meta property="og:description" content="What I learned about query design, ambiguous questions and measuring correctness, from an event-planning assistant that answers in Vietnamese and English.">
   <meta property="og:url" content="https://tmkhang1999.github.io/posts/text-to-sql-lessons/for-medium.html">
-  <meta property="og:image" content="https://tmkhang1999.github.io/posts/text-to-sql-lessons/figures/fig2-pipeline.png">
+  <meta property="og:image" content="https://tmkhang1999.github.io/posts/text-to-sql-lessons/figures/pipeline.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="/favicons/wolf.png">
   <link href="/css/bootstrap.min.css?v=1.1" rel="stylesheet">
@@ -52,7 +52,7 @@
 </ul>
 <p>That cost limit ruled out solving quality with a large model. Instead I built a system around a small one: code looks up names, dates and amounts in the event's data, fixed queries cover the common questions, a few rules decide when to ask back, and code checks what the model chooses before anything runs.</p>
 <p>Here is where it ended up. On the first development set, the score went from 20% for the first version to 89%. On a separate test event whose messages I never read, the first run scored 80% (288 of 360 messages), with 9% wrong answers stated as fact. A later revision reached 83% on the same event, with wrong answers still at 9%. Neither target is reached yet. One message costs about 0.001 USD and takes a median of 5.6 seconds on gpt-6-luna. V2 is not deployed to PlanZ customers yet; I want it to pass this kind of test first.</p>
-<figure><img src="https://tmkhang1999.github.io/posts/text-to-sql-lessons/figures/fig1-demo.png" alt="Figure 1" loading="lazy">
+<figure><img src="https://tmkhang1999.github.io/posts/text-to-sql-lessons/figures/demo.png" alt="Figure 1" loading="lazy">
 <figcaption>Figure 1: Two conversations from a synthetic test event, redrawn from saved answers; the italic lines are my English translations, and the list of 26 tasks is cut to two. Left: the chat asks which of two people named Linh is meant, then states the reading it took. Right: shorthand without accents and two follow-ups.</figcaption></figure>
 <p>Measuring turned out to be harder than building the chat, and I think it is the most useful part for other teams.</p>
 <hr />
@@ -66,7 +66,7 @@
 <hr />
 <h2>2. Designing around a small model</h2>
 <p>The first version gave the model the database schema and asked it to write SQL for every message. It answered 20% of the first development set correctly. The design I ended with follows one rule: <strong>the model handles language and intent, and code handles as much of the name matching, query building, arithmetic and access control as it can.</strong> The model still makes decisions, but each one is small, and code checks it.</p>
-<figure><img src="https://tmkhang1999.github.io/posts/text-to-sql-lessons/figures/fig2-pipeline.png" alt="Figure 2" loading="lazy">
+<figure><img src="https://tmkhang1999.github.io/posts/text-to-sql-lessons/figures/pipeline.png" alt="Figure 2" loading="lazy">
 <figcaption>Figure 2: How one message is answered. Lilac steps are plain code, peach steps are model calls. Code finds what the message may refer to; the model chooses one action; code checks that choice and sends findings back; then code runs a fixed query, or guards and runs the model's SQL (a separate model call, up to three attempts), on this event's data only. A last model call writes the reply from the rows.</figcaption></figure>
 <h3>2.1 Fixed queries first</h3>
 <p>Most questions in an event app are the same few questions with different filters: what is late, who owns what, how much is left in a category. I wrote nine fixed queries by hand, from budget summary to task lists and members.</p>
@@ -92,7 +92,7 @@
 </code></pre>
 <p>That turn took 5.9 seconds and about 8,100 input and 700 output tokens.</p>
 <h3>2.5 How the score moved</h3>
-<figure><img src="https://tmkhang1999.github.io/posts/text-to-sql-lessons/figures/fig3-dev-history.png" alt="Figure 3" loading="lazy">
+<figure><img src="https://tmkhang1999.github.io/posts/text-to-sql-lessons/figures/dev-history.png" alt="Figure 3" loading="lazy">
 <figcaption>Figure 3: Development history on the first development set (250 messages, tuned on throughout). Code, model and grader changed at different steps, so the steps are not clean estimates of what each change did.</figcaption></figure>
 <p>With the same model (gpt-4o-mini), fixed queries and the action step took the first set from 20% to 52%. Switching to gpt-6-luna took it to 79%, the largest single step. Grounding and the checks added the rest, to 89%. Both the model and the system around it mattered.</p>
 <hr />
@@ -105,7 +105,7 @@
 </ul>
 <h3>3.1 The rule</h3>
 <p>At first the model decided when to ask, and it asked on 16 of 216 clear messages. A little reasoning in the action step brought that to 2 of 216, at about 1.5 seconds per message. Then I moved the rest of the decision into code.</p>
-<figure><img src="https://tmkhang1999.github.io/posts/text-to-sql-lessons/figures/fig4-ask-or-answer.png" alt="Figure 4" loading="lazy">
+<figure><img src="https://tmkhang1999.github.io/posts/text-to-sql-lessons/figures/ask-or-answer.png" alt="Figure 4" loading="lazy">
 <figcaption>Figure 4: The core ask-or-answer rule. Code picks the branch; the model only writes the answer or the question.</figcaption></figure>
 <ol>
 <li><strong>One clear reading: answer, and say which reading was taken.</strong> A reading is clear when the previous turn was about that name, when a follow-up names nothing new and the previous turn had one subject, or when role words follow a shared name ("Linh ben nhan su"). Because the reply states its reading, the user sees a wrong guess at once and can correct it.</li>
@@ -115,7 +115,7 @@
 <p>Answering for every candidate is reasonable because the chat only reads data. In a system that writes data or moves money, I would ask more often.</p>
 <h3>3.2 Options instead of a typed answer</h3>
 <p>A question back costs the user one more message, and that message can be unclear again ("the other Mai"). When the candidates are known from the data, the chat sends them as options the page shows as buttons.</p>
-<figure><img src="https://tmkhang1999.github.io/posts/text-to-sql-lessons/figures/fig5-options.png" alt="Figure 5" loading="lazy">
+<figure><img src="https://tmkhang1999.github.io/posts/text-to-sql-lessons/figures/options.png" alt="Figure 5" loading="lazy">
 <figcaption>Figure 5: Options the user can tap instead of typing, from saved test runs. Left: a vague first message gets the parts of the event with something to report, written by code without a model call. Right: one option per person who shares the name, with their role.</figcaption></figure>
 <p>The options always come from code, never from the model. A tap sends back the option's key, and the server applies what that option meant when it was offered, so the model does not have to read a second free-text reply. In a scripted test (16 short conversations), all 6 questions about a shared first name came with options, and all 5 picks the script made were answered with the right figure. That is a small check, but it removes one common way for the user's second message to go wrong.</p>
 <h3>3.3 What it fixed and what it did not</h3>
@@ -127,16 +127,16 @@
 <p>Every test message is labelled with the kinds of reply that count as correct: an answer, an answer under a stated assumption, a question back, "this is not stored", a refusal of a write request, or small talk. A response is <strong>correct</strong> when it is one of these kinds and its content matches the event's data. I also count <strong>wrong stated as fact</strong>, an incorrect answer the user has no reason to doubt (my limit is 6%), and <strong>correct or safe</strong>, which adds questions back and plain replies that do not mislead.</p>
 <h3>4.2 Four events, and why a held-out set does not stay held out</h3>
 <p>I built four synthetic events, each with its own people, tasks and messages, written with ChatGPT from persona cards (an HR manager, a finance lead, an agency coordinator) with quotas per question type. They cover most of the questions I expect from PlanZ users and give a repeatable test without customer data. They do not show how the chat does with real users.</p>
-<figure><img src="https://tmkhang1999.github.io/posts/text-to-sql-lessons/figures/fig6-lifecycle.png" alt="Figure 6" loading="lazy">
+<figure><img src="https://tmkhang1999.github.io/posts/text-to-sql-lessons/figures/lifecycle.png" alt="Figure 6" loading="lazy">
 <figcaption>Figure 6: The four test events and how each was used. A set stops being a test set once its failures shape the code.</figcaption></figure>
 <p>The held-out event shows the main trap. Measured without reading its messages, it scored 81 to 82%. Then I read its failures and fixed them, and it went to 88 and 91%. That number is no longer an estimate for a new event. <a href="https://papers.neurips.cc/paper_files/paper/2015/hash/bad5f33780c42f2588878a9d07405083-Abstract.html" target="_blank" rel="noopener">Dwork et al. (2015)</a> explain why: each decision based on a holdout score leaks information from it.</p>
 <p>So the fourth event is three times larger (360 messages) and has a strict rule: run it, read the counts, and stop. Its first run scored 80% (95% interval 76 to 84%), close to the held-out event before I read it. Wrong stated as fact was 9%, above my 6% limit. That is the result I trust most, but it is one synthetic event with one schema, and its messages come in conversations, so the interval is likely too narrow.</p>
-<figure><img src="https://tmkhang1999.github.io/posts/text-to-sql-lessons/figures/fig7-question-types.png" alt="Figure 7" loading="lazy">
+<figure><img src="https://tmkhang1999.github.io/posts/text-to-sql-lessons/figures/question-types.png" alt="Figure 7" loading="lazy">
 <figcaption>Figure 7: Correct responses per question type on the test event (first run, 360 messages). Overviews and counts are the weak types. "Write request (declined)" means the chat correctly refused to change data.</figcaption></figure>
 <p>The 80% includes small talk, data the event does not store, and write requests, where the chat did well (70 of 72). On the eight types that ask about the event's data, it was 218 of 288 (76%). For someone deciding whether to rely on the chat instead of the app's screens, that is the more useful number.</p>
 <h3>4.3 The same system gets different scores</h3>
 <p>Before I trusted any change, I measured how much a score moves when nothing changes.</p>
-<figure><img src="https://tmkhang1999.github.io/posts/text-to-sql-lessons/figures/fig8-noise.png" alt="Figure 8" loading="lazy">
+<figure><img src="https://tmkhang1999.github.io/posts/text-to-sql-lessons/figures/noise.png" alt="Figure 8" loading="lazy">
 <figcaption>Figure 8: Two sources of variation, each measured twice on about 120 messages: the same answers graded twice, and the same code run twice. The lines join two observed scores; they are not intervals.</figcaption></figure>
 <p>Grading the same 120 answers twice gave 96 and then 102 correct. Running the same code twice gave 102 and 104, with 8 messages correct in one run only, and only 30 of 119 answers worded the same. So each version now runs twice, and I compare it with the previous one message by message, with a sign test. Several changes that looked like gains of 3 to 5 points did not survive this.</p>
 <p>The references can be wrong too. On the held-out event, two answer keys written independently differed on 32 of 120 messages, mostly extra detail or a second fair reading. <a href="https://aclanthology.org/2024.acl-short.34/" target="_blank" rel="noopener">Wretblad et al. (2024)</a> found worse noise in BIRD, enough to change which systems ranked best.</p>
