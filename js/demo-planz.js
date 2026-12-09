@@ -1,7 +1,7 @@
-/* PlanZ agent replay.
-   A scripted walk through the LangGraph agents in the public early version of the
-   PlanZ backend (tmkhang1999/PlanAsk). No model calls: every
-   step below is written by hand from that repo's graphs, prompts and example files.
+/* PlanAsk (PlanZ V2) agent replay.
+   A scripted walk through the three flows of tmkhang1999/PlanAsk (/try, /schedule, /chat).
+   No model calls: every step below is written by hand from that repo's README, docs,
+   code and saved eval runs.
    Mounts into <div class="demo" data-demo="planz">; anything inside (the fallback
    image) is replaced. Plain JS, no dependencies. */
 (function () {
@@ -11,162 +11,168 @@
   var instanceCount = 0;
 
   /* ---------- Script data ----------
-     Graph nodes use the real node names from the repo (noted per node). Each node has
-     a grid cell for the wide layout and one for the narrow (phone) layout.
-     kind: 'tool' = separate endpoint, drawn dashed; 'text' = a plain label, no box. */
+     PlanAsk (PlanZ V2). Node roles follow the README figures: role 'code' = plain code
+     (lavender), 'out' = the answer (mint), 'note' = a question back or plain reply
+     (butter), no role = a model call (peach). Code outputs come from running PlanAsk's own
+     code (intake check) or from a saved held-out run (chat, h61-t1, qa-heldout-gpt6luna);
+     the budget numbers come from docs/architecture.md. Model steps are described in plain
+     words, not quoted. kind: 'tool' = dashed box, 'text' = a plain label. */
   var TASKS = [
     {
       id: 'suggest',
       title: 'Suggest an event',
-      agent: 'Event Suggester',
-      request: 'Plan a product launch in Ho Chi Minh City for 120 guests next month.',
-      graphLabel: 'Event Suggester graph. Classify request, then either a general reply, ' +
-        'or extract details and then suggest options.',
+      agent: '/try, Event Suggester',
+      request: 'Wedding in Ha Noi, 300 guests, budget 15-20tr.',
+      graphLabel: 'Event Suggester. Classify the request, extract details, intake check in code, ' +
+        'then suggest options. General questions get a plain reply.',
       nodes: [
-        { id: 'classify', label: 'Classify request', wide: [0, 0], narrow: [0, 0] },   // classify_query
-        { id: 'extract', label: 'Extract details', wide: [1, 0], narrow: [0, 1] },     // extract_event_details
-        { id: 'suggest', label: 'Suggest options', wide: [2, 0], narrow: [0, 2] },     // generate_event_suggestions
-        { id: 'general', label: 'General reply', wide: [0, 1], narrow: [1, 1] }        // handle_general_query
+        { id: 'classify', label: 'Classify', wide: [0, 0], narrow: [0, 0] },
+        { id: 'extract', label: 'Extract details', wide: [1, 0], narrow: [0, 1] },
+        { id: 'intake', label: 'Intake check', role: 'code', wide: [2, 0], narrow: [0, 2] },
+        { id: 'suggest', label: 'Suggest options', wide: [3, 0], narrow: [0, 3] },
+        { id: 'general', label: 'Plain reply', role: 'note', wide: [0, 1], narrow: [1, 1] }
       ],
       edges: [
         { from: 'start', to: 'classify' },
         { from: 'classify', to: 'extract', label: 'event' },
         { from: 'classify', to: 'general', label: 'general' },
-        { from: 'extract', to: 'suggest' }
+        { from: 'extract', to: 'intake' },
+        { from: 'intake', to: 'suggest' }
       ],
       steps: [
         {
-          kind: 'Plan', node: 'classify', from: 'start',
-          text: 'Is this a general question or an event request? Also note the language.',
-          code: '{"category": "EVENT_RELATED", "language": "English"}'
+          kind: 'Model', node: 'classify', from: 'start',
+          text: 'Is this a general question or an event request? An event request, so it goes on.'
         },
         {
-          kind: 'Result', node: 'extract', from: 'classify',
-          text: 'Pull out only the details the user gave. Everything else stays empty (null).',
-          code: '{"purpose": "Product launch", "guests": "120",\n "deadline": "Next month", "location": "Ho Chi Minh City",\n "budget": null, "duration": null, "theme": null, "activities": null}'
+          kind: 'Model', node: 'extract', from: 'classify',
+          text: 'Pull out only the details the user gave. The rest stays empty.',
+          code: '{"purpose": "Wedding", "guests": "300", "budget": "15-20tr",\n "location": "Ha Noi", "deadline": null}'
         },
         {
-          kind: 'Plan', node: 'suggest', from: 'extract',
-          text: 'Keep the given details as they are. For each empty one, suggest three options, guided by the two most similar examples.'
+          kind: 'Code', node: 'intake', from: 'extract',
+          text: 'Code finds the wedding template and reads every detail. 15-20tr is a range, so it checks the upper end against the cost of the feast alone.',
+          code: 'template: wedding_north\nbudget floor: 150,000,000 VND (feast, 500,000 per guest)\nshort by: 130,000,000 VND\noptions: at most 40 guests, or a budget of 150,000,000\nnext detail to ask: date (ready: false)'
+        },
+        {
+          kind: 'Model', node: 'suggest', from: 'intake',
+          text: 'Keep the given details as they are and suggest options for the empty ones.'
         },
         {
           kind: 'Answer', node: 'suggest',
-          text: 'Alright, let\'s plan your product launch in Ho Chi Minh City for 120 guests next month. Please select one option for each question below.',
-          code: '{"How long should the event last?": ["Half-day", "Full day", "Evening"],\n "Do you have any specific theme in mind?": ["Modern and sleek", "Tech showcase", "Local culture"],\n "Any specific activities or entertainment?": ["Live product demo", "Networking hour", "Photo booth"]}'
+          text: 'The form goes back with the intake block from code: ask for the date next, and show the budget warning with its two options.'
         }
       ]
     },
     {
       id: 'schedule',
       title: 'Build a schedule',
-      agent: 'Event Planner',
-      request: 'Product launch, 120 guests, Ho Chi Minh City, next month, half-day, tech showcase, budget $10,000.',
-      graphLabel: 'Event Planner graph. A first request goes to check budget, write schedule, ' +
-        'then sum up event. New information goes to read new info, then update tables. ' +
-        'Budget categories and task dependencies are separate tools.',
+      agent: '/schedule, Event Planner',
+      request: 'Company offsite, budget 15,000 USD.',
+      graphLabel: 'Event Planner. Budget advice, write schedule, then two checks in code: ' +
+        'check schedule and fit budget, each able to send the plan back for a revision. Then sum up.',
       nodes: [
-        { id: 'budget', label: 'Check budget', wide: [0, 0], narrow: [0, 0] },         // recommend_new_budget
-        { id: 'schedule', label: 'Write schedule', wide: [1, 0], narrow: [0, 1] },     // generate_schedules
-        { id: 'summary', label: 'Sum up event', wide: [2, 0], narrow: [0, 2] },        // summarize_event
-        { id: 'info', label: 'Read new info', wide: [0, 1], narrow: [1, 0] },          // process_additional_info
-        { id: 'update', label: 'Update tables', wide: [1, 1], narrow: [1, 1] },        // apply_table_updates
-        { id: 'tools', label: 'Separate tools', kind: 'text', wide: [0, 2], narrow: [0.5, 3] },
-        { id: 'category', label: 'Budget categories', kind: 'tool', wide: [1, 2], narrow: [0, 3.6] },  // BudgetCategorizer
-        { id: 'depend', label: 'Task dependencies', kind: 'tool', wide: [2, 2], narrow: [1, 3.6] }     // DependencyDetector
+        { id: 'budget', label: 'Budget advice', wide: [0, 0], narrow: [0, 0] },
+        { id: 'schedule', label: 'Write schedule', wide: [1, 0], narrow: [0, 1] },
+        { id: 'check', label: 'Check schedule', role: 'code', wide: [2, 0], narrow: [0, 2] },
+        { id: 'fit', label: 'Fit budget', role: 'code', wide: [3, 0], narrow: [0, 3] },
+        { id: 'summary', label: 'Sum up', wide: [4, 0], narrow: [0, 4] }
       ],
       edges: [
         { from: 'start', to: 'budget' },
-        { from: 'start', to: 'info' },
         { from: 'budget', to: 'schedule' },
-        { from: 'schedule', to: 'summary' },
-        { from: 'info', to: 'update' }
+        { from: 'schedule', to: 'check' },
+        { from: 'check', to: 'fit' },
+        { from: 'fit', to: 'summary' },
+        { from: 'check', to: 'schedule', label: 'revise', lane: 1 },
+        { from: 'fit', to: 'schedule', label: 'revise', lane: 2 }
       ],
       steps: [
         {
-          kind: 'Plan', node: 'budget', from: 'start',
-          text: 'A first request, so start with the budget. Compare it with typical costs for this kind of event; keep it if it is fair.',
-          code: '{"original_budget": "$10,000", "new_budget": null, "currency": "USD"}'
+          kind: 'Model', node: 'budget', from: 'start',
+          text: 'Compare the budget with typical costs. The user\'s budget always stays; an estimate is only advice.'
         },
         {
-          kind: 'Result', node: 'schedule', from: 'budget',
-          text: 'Write three task tables. Each row has a task, effort, deadline and budget, and the last row is the total.',
-          code: 'Before the event day: Venue booking, Speaker invitations, Catering arrangement\nOn the event day: Stage and sound setup, Guest check-in, Product demo\nAfter the event day: Vendor payments, Feedback survey'
+          kind: 'Model', node: 'schedule', from: 'budget',
+          text: 'Write tasks for before, during and after the event, each with an effort, a deadline and a cost.'
         },
         {
-          kind: 'Result', node: 'summary', from: 'schedule',
-          text: 'Pick a category and write a short summary of the plan.',
-          code: '{"category": "Corporate",\n "command": "Plan a half-day product launch in Ho Chi Minh City for 120 guests next month, with a budget of $10,000."}'
+          kind: 'Code', node: 'check', from: 'schedule',
+          text: 'Check every row: costs that are not numbers, deadlines that cannot be read or fall on the wrong side of the event, tasks already due, duplicates. Code fixes exact duplicates itself; the rest goes back to the model, up to 2 rounds.'
+        },
+        {
+          kind: 'Code', node: 'fit', from: 'check',
+          text: 'The plan uses 1,150 of 15,000 USD. Under 30% of the budget usually means tasks left at 0, so the model gets one round to price them. Code keeps the round only if the total goes up, stays within budget and no line goes down.',
+          code: 'budget check: within_budget, warning: far_under_budget\nafter one round: 7,950 of 15,000 USD\nbudget fit: priced_after_revision'
+        },
+        {
+          kind: 'Model', node: 'summary', from: 'fit',
+          text: 'Pick a category and write a short summary of the plan.'
         },
         {
           kind: 'Answer', node: 'summary',
-          text: 'The summary, category, currency and the three tables go back to the app.'
-        },
-        {
-          kind: 'Tool', node: 'category',
-          text: 'A separate endpoint gives each task a budget category from a set list.',
-          code: '{"0": "Venue", "1": "Staffing", "2": "Food and Drinks"}'
-        },
-        {
-          kind: 'Tool', node: 'depend',
-          text: 'Another endpoint finds the one task each task depends on most.',
-          code: '{"1": null, "2": 1, "3": 1}'
+          text: 'The tables, the budget check and the absolute due dates go back to the app.'
         }
       ]
     },
     {
-      id: 'database',
+      id: 'chat',
       title: 'Ask about an event',
-      agent: 'Event Database',
-      request: 'Show the in-progress tasks of everyone on our product launch.',
-      graphLabel: 'Event Database graph. Classify question, then write SQL, run query and answer in words. ' +
-        'A query that does not run goes to pick tables and back to write SQL. ' +
-        'Non-project questions go straight to the answer.',
+      agent: '/chat, text-to-SQL',
+      request: 'what have I got due next week on production',
+      graphLabel: 'Chat. Grounding in code, then one action step picks a query spec, its own SQL, ' +
+        'or a question back. Specs become SQL in code; model SQL passes a guard. ' +
+        'The query runs on project views, rows are checked, then the answer is written.',
       nodes: [
-        { id: 'classify', label: 'Classify question', wide: [0, 1], narrow: [0, 0] },  // classify
-        { id: 'write', label: 'Write SQL', wide: [1, 1], narrow: [0, 1] },             // generate_query
-        { id: 'run', label: 'Run query', wide: [2, 1], narrow: [0, 2] },               // execute_query
-        { id: 'answer', label: 'Answer in words', wide: [3, 1], narrow: [0, 3] },      // generate_answer
-        { id: 'pick', label: 'Pick tables', wide: [1.5, 0], narrow: [1, 1.5] }         // select_relevant_schemas
+        { id: 'ground', label: 'Grounding', role: 'code', wide: [0, 0], narrow: [0, 0] },
+        { id: 'action', label: 'Action step', wide: [1, 0], narrow: [0, 1] },
+        { id: 'build', label: 'Build SQL', role: 'code', wide: [2, 0], narrow: [0, 2] },
+        { id: 'run', label: 'Run and check', role: 'code', wide: [3, 0], narrow: [0, 3] },
+        { id: 'answer', label: 'Answer', role: 'out', wide: [4, 0], narrow: [0, 4] },
+        { id: 'guard', label: 'SQL guard', role: 'code', wide: [2, 1], narrow: [1, 2.5] },
+        { id: 'ask', label: 'Ask back', kind: 'tool', role: 'note', wide: [1, 1], narrow: [1, 1] }
       ],
       edges: [
-        { from: 'start', to: 'classify' },
-        { from: 'classify', to: 'write' },
-        { from: 'write', to: 'run' },
+        { from: 'start', to: 'ground' },
+        { from: 'ground', to: 'action' },
+        { from: 'action', to: 'build', label: 'spec' },
+        { from: 'build', to: 'run' },
         { from: 'run', to: 'answer' },
-        { from: 'run', to: 'pick', label: 'retry' },
-        { from: 'pick', to: 'write' },
-        { from: 'classify', to: 'answer', label: 'non-project', lane: true }
+        { from: 'action', to: 'guard', label: 'SQL' },
+        { from: 'guard', to: 'run' },
+        { from: 'action', to: 'ask' }
       ],
       steps: [
         {
-          kind: 'Plan', node: 'classify', from: 'start',
-          text: 'Sort the question into one type: general, budget, task, milestone or non-project. Ask back if it is unclear.',
-          code: '{"question_type": "task_request", "requires_clarification": false}'
+          kind: 'Code', node: 'ground', from: 'start',
+          text: 'Look up the words of the message in this event\'s own data and hand the matches to the model.',
+          code: '\'next week\' = 2026-12-07 to 2026-12-13\nexpense \'C\u1ecdc s\u00e2n kh\u1ea5u \u0111\u1ee3t 1\' (106,000,000, stage and sound)'
         },
         {
-          kind: 'Tool', node: 'write', from: 'classify',
-          text: 'A task question, so first look up the names of people with tasks on this event, to match any name the user gives.',
-          code: 'SELECT DISTINCT u.first_name, u.last_name\nFROM planz_users u\nJOIN planz_tasks t ON u.id = t.assigned_to\nWHERE t.project_id = %s'
+          kind: 'Model', node: 'action', from: 'ground',
+          text: 'One model call decides. A plain task question, so it returns a typed query spec, not SQL.',
+          code: '{"subject": "tasks", "person": "me",\n "category": "S\u00e2n kh\u1ea5u, \u00e2m thanh, \u00e1nh s\u00e1ng v\u00e0 LED",\n "date_from": "2026-12-07", "date_to": "2026-12-13"}'
         },
         {
-          kind: 'Plan', node: 'write',
-          text: 'Write one read-only MySQL query, guided by the two most similar examples. It must filter by this project.',
-          code: 'SELECT title, deadline, description,\n  CONCAT(\'{workspace_link}\', id) AS task_link,\n  COUNT(*) OVER () AS total_in_progress_tasks\nFROM planz_tasks\nWHERE status_id = 2 AND project_id = X\n  AND deleted = 0 ORDER BY deadline ASC;'
+          kind: 'Code', node: 'build', from: 'action',
+          text: 'Code writes the SQL itself, binds every value as a parameter, and counts tasks he leads and tasks he helps on.',
+          code: 'WHERE t.project_id = :project_id AND t.deleted = 0\n  AND (t.assigned_to = :uid\n       OR FIND_IN_SET(:uid_text, t.collaborators) > 0)\n  AND t.budget_id IN (:c0)\n  AND DATE(t.deadline) BETWEEN :dfrom AND :dto'
         },
         {
-          kind: 'Tool', node: 'run', from: 'write',
-          text: 'Check that the query only reads (SELECT), then run it on the event database. Each row also has a deadline, description and link.',
-          code: '[{"title": "Venue booking"},\n {"title": "Speaker invitations"},\n {"title": "Stage and sound setup"}]'
+          kind: 'Code', node: 'run', from: 'build',
+          text: 'Run it on views limited to this event. The rows pass the checks, so nothing goes back to the model.',
+          code: 'Power distribution plan, leads, Dec 7\nDuy\u1ec7t s\u01a1 \u0111\u1ed3 \u00e1nh s\u00e1ng, helps, Dec 8\nCh\u1ed1t v\u1ecb tr\u00ed b\u00e0n FOH, helps, Dec 9'
         },
         {
           kind: 'Answer', node: 'answer', from: 'run',
-          text: 'Total in-progress tasks: 3. Venue booking, Speaker invitations, and Stage and sound setup. Each title links to its task page.'
+          text: 'You lead 1 task due next week in production and also help on 2. Each task follows with its deadline, status and people.'
         }
       ]
     }
   ];
 
-  var CAPTION = 'Scripted replay based on the public early version of the PlanZ backend. No model calls.';
+  var CAPTION = 'Scripted replay of PlanAsk, the V2 backend. Peach steps call a model, lavender steps are plain code, mint is the answer. ' +
+    'Code outputs and the chat answer come from PlanAsk\'s code and a saved test run; nothing is called here.';
 
   // Timing (ms). One thing moves at a time: edge, then text, then the code block.
   var T = { gap: 380, edge: 620, tick: 22, chunk: 3, code: 320, after: 260, firstDelay: 300 };
@@ -218,10 +224,11 @@
   function layoutGraph(task, width) {
     var narrow = width < 480;
     var mode = narrow ? 'narrow' : 'wide';
-    var hasLane = task.edges.some(function (e) { return e.lane; });
+    var lanes = 0;
+    task.edges.forEach(function (e) { if (e.lane) lanes = Math.max(lanes, laneNo(e)); });
     var g = narrow
-      ? { ml: 2, mr: 2 + (hasLane ? 20 : 0), mt: 22, mb: 2, gapX: 16, gapY: 26 }
-      : { ml: 34, mr: 2, mt: 2, mb: 2 + (hasLane ? 30 : 0), gapX: 44, gapY: 30 };
+      ? { ml: 2, mr: 2 + (lanes ? 20 + 12 * (lanes - 1) : 0), mt: 22, mb: 2, gapX: 16, gapY: 26 }
+      : { ml: 34, mr: 2, mt: 2, mb: 2 + (lanes ? 30 + 16 * (lanes - 1) : 0), gapX: 44, gapY: 30 };
 
     var maxC = 0, maxR = 0;
     task.nodes.forEach(function (n) {
@@ -258,6 +265,8 @@
     };
   }
 
+  function laneNo(e) { return e.lane === true ? 1 : (e.lane | 0); }
+
   function avg(list, fn) {
     if (!list.length) return 0;
     var t = 0;
@@ -287,17 +296,19 @@
     var sc = { x: sb.x + sb.w / 2, y: sb.y + sb.h / 2 };
     if (e.lane) {
       // Routed around the main path: below it (wide) or to its right (narrow).
+      // Lane k sits one track further out, and meets the target a little off centre.
+      var k = laneNo(e) - 1;
       if (L.narrow) {
-        var x = L.laneX, x1 = sb.x + sb.w + 3, x2 = tb.x + tb.w + 3;
+        var x = L.laneX - 12 * k, x1 = sb.x + sb.w + 3, x2 = tb.x + tb.w + 3, ty = tc.y + 8 * k;
         return {
-          d: 'M' + x1 + ' ' + sc.y + ' L' + x + ' ' + sc.y + ' L' + x + ' ' + tc.y + ' L' + x2 + ' ' + tc.y,
+          d: 'M' + x1 + ' ' + sc.y + ' L' + x + ' ' + sc.y + ' L' + x + ' ' + ty + ' L' + x2 + ' ' + ty,
           mid: null
         };
       }
-      var y = L.laneY, y1 = sb.y + sb.h + 3, y2 = tb.y + tb.h + 3;
+      var y = L.laneY + 16 * k, y1 = sb.y + sb.h + 3, y2 = tb.y + tb.h + 3, tx = tc.x - 10 * k;
       return {
-        d: 'M' + sc.x + ' ' + y1 + ' L' + sc.x + ' ' + y + ' L' + tc.x + ' ' + y + ' L' + tc.x + ' ' + y2,
-        mid: { x: (sc.x + tc.x) / 2, y: y - 6, anchor: 'middle' }
+        d: 'M' + sc.x + ' ' + y1 + ' L' + sc.x + ' ' + y + ' L' + tx + ' ' + y + ' L' + tx + ' ' + y2,
+        mid: { x: (sc.x + tx) / 2, y: y - 4, anchor: 'middle' }
       };
     }
     var a = clipToBox(sb, tc.x, tc.y, 3);
@@ -371,7 +382,7 @@
     var panel = h('div', { class: 'dp-panel' }, [request, graphWrap, controls, list, live]);
     var caption = h('p', { class: 'dp-caption', text: CAPTION });
 
-    var region = h('section', { class: 'dp-region', 'aria-label': 'PlanZ agent replay' }, [picker, panel]);
+    var region = h('section', { class: 'dp-region', 'aria-label': 'PlanAsk agent replay' }, [picker, panel]);
     container.innerHTML = '';
     container.classList.add('dp');
     container.appendChild(region);
@@ -429,9 +440,9 @@
       var nodeLayer = s('g', { class: 'dp-nodes', 'aria-hidden': 'true' });
       task.nodes.forEach(function (n) {
         var b = L.boxes[n.id];
-        var grp = s('g', { class: 'dp-node' + (n.kind ? ' is-' + n.kind : '') });
+        var grp = s('g', { class: 'dp-node' + (n.kind ? ' is-' + n.kind : '') + (n.role ? ' is-' + n.role : '') });
         if (n.kind !== 'text') {
-          grp.appendChild(s('rect', { x: b.x + 0.75, y: b.y + 0.75, width: b.w - 1.5, height: b.h - 1.5, rx: 9 }));
+          grp.appendChild(s('rect', { x: b.x + 0.75, y: b.y + 0.75, width: b.w - 1.5, height: b.h - 1.5, rx: 5 }));
         }
         var lines = n.kind === 'text' ? [n.label] : nodeLines(n.label, b.w);
         var cx = b.x + b.w / 2, cy = b.y + b.h / 2;

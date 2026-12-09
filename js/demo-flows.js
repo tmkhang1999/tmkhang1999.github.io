@@ -117,7 +117,8 @@
   P.base = function (node, key, val) { this.resets.push(function () { put(node, key, val); }); };
 
   /* A box with a label. o.top puts the label at the top left (panels); o.sub adds a
-     muted second line; o.cls adds classes (df-opt = dashed, optional step). */
+     muted second line; o.cls adds classes (df-opt = dashed, optional step; r-model,
+     r-code, r-out, r-note, r-infra = the role fill it takes when lit). */
   P.node = function (b, label, sub, o) {
     o = o || {};
     var g = this.g('df-node' + (o.cls ? ' ' + o.cls : ''), o.parent);
@@ -135,8 +136,8 @@
     this.resets.push(function () { put(g, '.is-on', false); });
     return n;
   };
-  P.chip = function (b, label) {
-    var n = this.node(b, null, null, { cls: 'df-chip', rx: b[3] / 2 });
+  P.chip = function (b, label, role) {
+    var n = this.node(b, null, null, { cls: 'df-chip' + (role ? ' ' + role : ''), rx: b[3] / 2 });
     this.text(n.cx, n.cy + 4.5, label, '', 'middle', n.g);
     return n;
   };
@@ -328,8 +329,8 @@
       ink.push(S.path(squiggle(f[0] + 28, f[0] + f[2] - 10 - (i % 3) * 8, y - 1, 11 + i * 7), 'df-ink'));
     }
 
-    var q = S.node(c.q, 'Queue', 'RabbitMQ');
-    var cr = W ? S.node(c.cr, 'Crop', 'form parts') : S.node(c.cr, 'Crop form parts');
+    var q = S.node(c.q, 'Queue', 'RabbitMQ', { cls: 'r-infra' });
+    var cr = W ? S.node(c.cr, 'Crop', 'form parts', { cls: 'r-code' }) : S.node(c.cr, 'Crop form parts', null, { cls: 'r-code' });
     var lab = k.lab;
     S.text(lab[0], lab[1], 'Redis circuit breaker', '', lab[2]);
     if (k.tie) S.path(k.tie, 'df-line df-dash');
@@ -342,11 +343,11 @@
     S.base(lever, '.is-on', false);
     var openAngle = h ? -35 : 35;
 
-    var m = S.node(c.m, 'Qwen3-VL-8B', 'LoRA, on vLLM');
+    var m = S.node(c.m, 'Qwen3-VL-8B', 'LoRA, on vLLM', { cls: 'r-model' });
     S.rect(c.lane, 'df-lane', null, 10);
     S.text(c.laneTitle[0], c.laneTitle[1], 'Retry queues', 'm', 'end');
     var qn = ['Short', 'Medium', 'Long', 'Dead letter'], qNodes = [];
-    for (i = 0; i < 4; i++) qNodes.push(S.chip(c.qs[i], qn[i]));
+    for (i = 0; i < 4; i++) qNodes.push(S.chip(c.qs[i], qn[i], 'r-note'));
     for (i = 0; i < 3; i++) {
       var A = c.qs[i], B = c.qs[i + 1];
       if (A[1] === B[1]) S.path('M' + (A[0] + A[2]) + ' ' + (A[1] + 12) + ' H' + B[0], 'df-track');
@@ -355,7 +356,7 @@
     }
 
     // Fields panel: 14 rows fill in one by one
-    var pn = S.node(c.panel, '14 fields', null, { top: true });
+    var pn = S.node(c.panel, '14 fields', null, { top: true, cls: 'r-out' });
     var vals = [], px = c.panel[0];
     for (i = 0; i < 14; i++) {
       var ry = rowY(i);
@@ -366,9 +367,9 @@
     var okMark = S.check(c.panel[0] + c.panel[2] - 14, uy);
     S.text(c.scLab[0], c.scLab[1], 'Second check', 'm', c.scLab[2]);
     S.text(c.ifLab[0], c.ifLab[1], 'If unsure', 'm', c.ifLab[2]);
-    var rr = S.node(c.rr, 'Re-read', 'by the model');
-    var rv = S.node(c.rv, 'Review', 'by a person');
-    var sv = S.node(c.sv, 'Saved');
+    var rr = S.node(c.rr, 'Re-read', 'by the model', { cls: 'r-model' });
+    var rv = S.node(c.rv, 'Review', 'by a person', { cls: 'r-note' });
+    var sv = S.node(c.sv, 'Saved', null, { cls: 'r-out' });
 
     S.base(vals[UNSURE], '.df-amber', false);
     S.base(flag, 'opacity', 0);
@@ -440,8 +441,8 @@
     S.doc(c.job, false);
     S.text(c.jobLab[0], c.jobLab[1], 'Job post', 'b', c.jobLab[2]);
 
-    var ex = S.node(c.ex, 'Extract fields', 'LLM');
-    var sp = S.node(c.sp, 'Meaning space', null, { top: true });
+    var ex = S.node(c.ex, 'Extract fields', 'LLM', { cls: 'r-model' });
+    var sp = S.node(c.sp, 'Meaning space', null, { top: true, cls: 'r-code' });
     S.text(c.sp[0] + c.sp[2] - 12, c.sp[1] + c.sp[3] - 10, 'pgvector', 'm', 'end', sp.g);
     var a = c.area, jx = a[0] + 0.55 * a[2], jy = a[1] + 0.5 * a[3];
     var ring = S.el('circle', { cx: r1(jx), cy: r1(jy), r: c.ring, 'class': 'df-ring' });
@@ -454,8 +455,8 @@
       else if (Math.sqrt((px - jx) * (px - jx) + (py - jy) * (py - jy)) < c.ring - 4) hits.push(pt);
     }
     var job = S.el('circle', { cx: r1(jx), cy: r1(jy), r: 5.5, 'class': 'df-pt-job' });
-    var kw = S.chip(c.chips[0], 'Keywords'), mn = S.chip(c.chips[1], 'Meaning');
-    var ru = S.node(c.ru, 'Rule checks', null, { top: true });
+    var kw = S.chip(c.chips[0], 'Keywords', 'r-code'), mn = S.chip(c.chips[1], 'Meaning', 'r-code');
+    var ru = S.node(c.ru, 'Rule checks', null, { top: true, cls: 'r-code' });
     var rn = ['Skills', 'Languages', 'Experience'], ticks = [];
     for (i = 0; i < 3; i++) {
       var rx = c.rows[i][0], rc = c.rows[i][1];
@@ -465,10 +466,10 @@
     }
 
     // Weighted score
-    var sc = S.node(c.sc, 'Weighted score', null, { top: true });
+    var sc = S.node(c.sc, 'Weighted score', null, { top: true, cls: 'r-code' });
     S.path('M' + c.bar[0] + ' ' + c.bar[2] + ' H' + c.bar[1], 'df-bar-track', sc.g);
     var bar = S.path('M' + c.bar[0] + ' ' + c.bar[2] + ' H' + r1(c.bar[0] + 0.78 * (c.bar[1] - c.bar[0])), 'df-bar', sc.g);
-    var rk = S.node(c.rk, 'LLM rerank', null, { top: true, cls: 'df-opt' });
+    var rk = S.node(c.rk, 'LLM rerank', null, { top: true, cls: 'df-opt r-model' });
     S.text(c.rkSub[0], c.rkSub[1], W ? 'Optional, with a reason' : 'Optional', 'm', 'start', rk.g);
     var reason = [];
     for (i = 0; i < c.reason.length; i++) {
@@ -476,7 +477,7 @@
     }
 
     // Top 10 shortlist: two columns of five
-    var top = S.node(c.top, 'Top 10', null, { top: true });
+    var top = S.node(c.top, 'Top 10', null, { top: true, cls: 'r-out' });
     var rows = [];
     for (i = 0; i < 10; i++) {
       var col = c.cols[i < 5 ? 0 : 1], ty = c.top0 + (i % 5) * c.topStep;
@@ -553,26 +554,26 @@
     S.text(c.pill[0] + c.pill[2] / 2, c.pill[1] + 17.5, 'Prototype', 'b', 'middle', pill);
     S.rect(c.frame, 'df-frame', null, 14);
     S.text(c.k8s[0], c.k8s[1], 'Kubernetes', 'm');
-    S.node(c.cam, 'Camera', 'stream');
-    S.node(c.det, 'Face detector', 'DeepStream');
-    S.node(c.rq, 'Redis queue');
-    S.node(c.wk, 'Worker');
-    S.node(c.se, 'Search server', 'GPU vector match');
-    S.node(c.id, 'Identity');
+    S.node(c.cam, 'Camera', 'stream', { cls: 'r-infra' });
+    S.node(c.det, 'Face detector', 'DeepStream', { cls: 'r-model' });
+    S.node(c.rq, 'Redis queue', null, { cls: 'r-infra' });
+    S.node(c.wk, 'Worker', null, { cls: 'r-code' });
+    S.node(c.se, 'Search server', 'GPU vector match', { cls: 'r-code' });
+    S.node(c.id, 'Identity', null, { cls: 'r-out' });
     S.rect(c.tri, 'df-tri df-mine', null, 10);
     S.text(c.triLab[0], c.triLab[1], 'NVIDIA Triton', 'b');
     S.text(c.par[0], c.par[1], 'Parallel copies', 'm', c.par[2]);
-    var bt = S.node(c.bt, null);
+    var bt = S.node(c.bt, null, null, { cls: 'r-code' });
     S.text(c.btLab[0][0], c.btLab[0][1], 'Dynamic', 'b', c.btLab[0][2], bt.g);
     S.text(c.btLab[1][0], c.btLab[1][1], 'batching', 'b', c.btLab[1][2], bt.g);
     var sqs = [];
     for (i = 0; i < 4; i++) sqs.push(S.rect([c.sq[i][0], c.sq[i][1], 12, 12], 'df-sq', null, 3));
     var bracket = S.rect(c.br, 'df-bracket', null, 5);
-    var cp = [S.node(c.cp[0], 'Face features', 'ONNX'), S.node(c.cp[1], 'Face features', 'ONNX')];
+    var cp = [S.node(c.cp[0], 'Face features', 'ONNX', { cls: 'r-model' }), S.node(c.cp[1], 'Face features', 'ONNX', { cls: 'r-model' })];
 
-    S.node(c.repo, 'Model repository', 'S3 storage');
+    S.node(c.repo, 'Model repository', 'S3 storage', { cls: 'r-infra' });
     S.text(c.loadLab[0], c.loadLab[1], 'Load / unload while running', '', c.loadLab[2]);
-    var sd = S.node(c.sd, 'Service discovery', null, { cls: 'df-mine' });
+    var sd = S.node(c.sd, 'Service discovery', null, { cls: 'df-mine r-infra' });
 
     for (i = 0; i < 4; i++) S.base(sqs[i], 'opacity', 0);
     S.base(bracket, 'opacity', 0);
@@ -636,12 +637,12 @@
     }
     S.text(c.yoloLab[0], c.yoloLab[1], 'YOLOv5 face boxes', 'b', c.yoloLab[2]);
 
-    var fn = S.node(c.fn, 'Face features', 'FaceNet');
-    var cl = S.node(c.cl, 'Classifier', 'Who is it');
-    var tr = S.node(c.tr, 'Tracking', 'Checked in once');
+    var fn = S.node(c.fn, 'Face features', 'FaceNet', { cls: 'r-model' });
+    var cl = S.node(c.cl, 'Classifier', 'Who is it', { cls: 'r-model' });
+    var tr = S.node(c.tr, 'Tracking', 'Checked in once', { cls: 'r-code' });
     var again = S.text(c.again[0], c.again[1], 'Already in', 'm', c.again[2]);
 
-    var list = S.node(c.list, 'Check-in', null, { top: true });
+    var list = S.node(c.list, 'Check-in', null, { top: true, cls: 'r-out' });
     var rows = [], rx = c.rowX;
     for (i = 0; i < 3; i++) {
       var y = c.rows[i], rg = S.g('', list.g);

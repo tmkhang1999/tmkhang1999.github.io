@@ -20,78 +20,84 @@
   max-width: 720px;
   font-size: var(--fs-small, 0.8125rem);
   line-height: 1.5;
-  color: var(--muted, #94a3b8);
+  color: var(--muted, #625C56);
   text-align: center;
 }
 
 /* Text */
-.df-t { font-size: var(--fs-small, 13px); font-weight: var(--fw-regular, 400); fill: var(--text, #cbd5e1); }
+.df-t { font-size: var(--fs-small, 13px); font-weight: var(--fw-regular, 400); fill: var(--text, #3D3833); }
 .df-t.b { font-weight: var(--fw-bold, 700); }
-.df-t.m { fill: var(--muted, #94a3b8); }
+.df-t.m { fill: var(--muted, #625C56); }
 .df-t.big { font-size: var(--fs-body, 16px); }
 
-/* Boxes: faint outline, cyan with a soft fill when active */
+/* Boxes: faint outline; when active, ink outline and the fill of the step's role.
+   Roles match the site tokens: r-model peach, r-code lavender, r-out mint,
+   r-note butter (a person or a caution), r-infra (queues, storage, cameras). */
 .df-box {
   fill: transparent;
-  stroke: var(--faint, #8795ab);
+  stroke: var(--faint, #6E675F);
   stroke-opacity: 0.55;
   stroke-width: 1.5;
   transition: stroke 300ms ease-out, fill 300ms ease-out, stroke-opacity 300ms ease-out;
 }
-.df-node.is-on .df-box { stroke: var(--accent, #38bdf8); stroke-opacity: 1; fill: rgba(56, 189, 248, 0.10); }
+.df-node.is-on .df-box { stroke: var(--ink, #292724); stroke-opacity: 1; fill: var(--infra, #E4DFD7); }
+.df-node.is-on.r-model .df-box { fill: var(--peach, #F8B79B); }
+.df-node.is-on.r-code .df-box { fill: var(--lavender, #D9CBEF); }
+.df-node.is-on.r-out .df-box { fill: var(--mint, #A7DFC1); }
+.df-node.is-on.r-note .df-box { fill: var(--butter, #F7E4A1); }
 .df-node .df-t { transition: fill 300ms ease-out; }
-.df-node.is-on .df-t.b { fill: var(--ink, #f1f5f9); }
+.df-node.is-on .df-t, .df-node.is-on .df-t.b, .df-node.is-on .df-t.m { fill: var(--on-fill, #292724); }
 .df-opt .df-box { stroke-dasharray: 5 4; }
 
 /* Lines */
-.df-track { fill: none; stroke: var(--faint, #8795ab); stroke-opacity: 0.45; stroke-width: 1.5; }
+.df-track { fill: none; stroke: var(--faint, #6E675F); stroke-opacity: 0.45; stroke-width: 1.5; }
 .df-dash { stroke-dasharray: 4 4; }
 .df-ghost { fill: none; stroke: none; }
-.df-lit { fill: none; stroke: var(--accent, #38bdf8); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.df-arrow { fill: none; stroke: var(--faint, #8795ab); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.df-dot { fill: var(--accent, #38bdf8); }
+.df-lit { fill: none; stroke: var(--ink, #292724); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.df-arrow { fill: none; stroke: var(--faint, #6E675F); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.df-dot { fill: var(--accent, #A34730); }
 
-.df-line { fill: none; stroke: var(--faint, #8795ab); stroke-opacity: 0.6; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.df-line { fill: none; stroke: var(--faint, #6E675F); stroke-opacity: 0.6; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .df-thick { stroke-width: 3; }
-.df-ink { fill: none; stroke: var(--text, #cbd5e1); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.df-paper { fill: transparent; stroke: var(--faint, #8795ab); stroke-opacity: 0.55; stroke-width: 1.5; }
-.df-pin { fill: var(--faint, #8795ab); }
-.df-check { fill: none; stroke: var(--accent, #38bdf8); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.df-ink { fill: none; stroke: var(--text, #3D3833); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.df-paper { fill: transparent; stroke: var(--faint, #6E675F); stroke-opacity: 0.55; stroke-width: 1.5; }
+.df-pin { fill: var(--faint, #6E675F); }
+.df-check { fill: none; stroke: var(--mark-green, #28664D); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* OCR */
-.df-val { fill: none; stroke: var(--accent, #38bdf8); stroke-width: 2; stroke-linecap: round; transition: stroke 300ms ease-out; }
-.df-val.df-amber { stroke: var(--amber, #fbbf24); stroke-dasharray: 3 3; }
-.df-flag { fill: none; stroke: var(--amber, #fbbf24); stroke-width: 1.5; }
-.df-lane { fill: none; stroke: var(--faint, #8795ab); stroke-opacity: 0.4; stroke-width: 1.5; stroke-dasharray: 4 4; }
-.df-lever { fill: none; stroke: var(--text, #cbd5e1); stroke-width: 2; stroke-linecap: round; transition: stroke 300ms ease-out; }
-.df-lever.is-on { stroke: var(--accent, #38bdf8); }
+.df-val { fill: none; stroke: var(--mark-green, #28664D); stroke-width: 2; stroke-linecap: round; transition: stroke 300ms ease-out; }
+.df-val.df-amber { stroke: var(--gold, #8C6A10); stroke-dasharray: 3 3; }
+.df-flag { fill: none; stroke: var(--gold, #8C6A10); stroke-width: 1.5; }
+.df-lane { fill: none; stroke: var(--faint, #6E675F); stroke-opacity: 0.4; stroke-width: 1.5; stroke-dasharray: 4 4; }
+.df-lever { fill: none; stroke: var(--text, #3D3833); stroke-width: 2; stroke-linecap: round; transition: stroke 300ms ease-out; }
+.df-lever.is-on { stroke: var(--mark-green, #28664D); }
 
 /* CV-JD */
-.df-pt { fill: var(--faint, #8795ab); transition: fill 300ms ease-out; }
-.df-pt.is-hit { fill: var(--accent, #38bdf8); }
-.df-pt-job { fill: var(--ink, #f1f5f9); stroke: var(--accent, #38bdf8); stroke-width: 2; }
-.df-ring { fill: rgba(56, 189, 248, 0.06); stroke: var(--accent, #38bdf8); stroke-width: 1.5; stroke-dasharray: 4 3; }
-.df-cb { fill: none; stroke: var(--faint, #8795ab); stroke-opacity: 0.7; stroke-width: 1.5; }
-.df-bar-track { fill: none; stroke: var(--faint, #8795ab); stroke-opacity: 0.3; stroke-width: 4; stroke-linecap: round; }
-.df-bar { fill: none; stroke: var(--accent, #38bdf8); stroke-width: 4; stroke-linecap: round; }
-.df-rank { fill: var(--accent, #38bdf8); }
-.df-row { fill: none; stroke: var(--text, #cbd5e1); stroke-opacity: 0.8; stroke-width: 2; stroke-linecap: round; }
+.df-pt { fill: var(--faint, #6E675F); transition: fill 300ms ease-out; }
+.df-pt.is-hit { fill: var(--mark-purple, #685193); }
+.df-pt-job { fill: var(--ink, #292724); stroke: var(--mark-purple, #685193); stroke-width: 2; }
+.df-ring { fill: none; stroke: var(--mark-purple, #685193); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.df-cb { fill: none; stroke: var(--faint, #6E675F); stroke-opacity: 0.7; stroke-width: 1.5; }
+.df-bar-track { fill: none; stroke: var(--faint, #6E675F); stroke-opacity: 0.3; stroke-width: 4; stroke-linecap: round; }
+.df-bar { fill: none; stroke: var(--mark-green, #28664D); stroke-width: 4; stroke-linecap: round; }
+.df-rank { fill: var(--mark-green, #28664D); }
+.df-row { fill: none; stroke: var(--text, #3D3833); stroke-opacity: 0.8; stroke-width: 2; stroke-linecap: round; }
 .df-chip .df-box { stroke-opacity: 0.45; }
 
 /* Viettel */
-.df-frame { fill: none; stroke: var(--faint, #8795ab); stroke-opacity: 0.5; stroke-width: 1.5; stroke-dasharray: 6 5; }
-.df-tri { fill: rgba(255, 255, 255, 0.02); stroke: var(--faint, #8795ab); stroke-opacity: 0.55; stroke-width: 1.5; }
-.df-sq { fill: var(--accent, #38bdf8); fill-opacity: 0.85; }
-.df-bracket { fill: none; stroke: var(--accent, #38bdf8); stroke-width: 1.5; }
-.df-pill-box { fill: transparent; stroke: var(--accent, #38bdf8); stroke-width: 1.5; }
-.df-pill .df-t { fill: var(--accent-hi, #7dd3fc); }
+.df-frame { fill: none; stroke: var(--faint, #6E675F); stroke-opacity: 0.5; stroke-width: 1.5; stroke-dasharray: 6 5; }
+.df-tri { fill: var(--tint); stroke: var(--faint, #6E675F); stroke-opacity: 0.55; stroke-width: 1.5; }
+.df-sq { fill: var(--mark-blue, #245E91); fill-opacity: 0.85; }
+.df-bracket { fill: none; stroke: var(--ink, #292724); stroke-width: 1.5; }
+.df-pill-box { fill: transparent; stroke: var(--ink, #292724); stroke-width: 1.5; }
+.df-pill .df-t { fill: var(--ink, #292724); }
 
 /* Pionero */
-.df-fbox { fill: none; stroke: var(--accent, #38bdf8); stroke-width: 1.5; }
+.df-fbox { fill: none; stroke: var(--accent, #A34730); stroke-width: 1.5; }
 
 @media (prefers-reduced-motion: reduce) {
   .df-svg * { transition: none !important; }
 }
 
-/* Viettel: Khang's parts keep a cyan outline; the rest is system context */
-.df-tri.df-mine, .df-mine .df-box { stroke: var(--accent, #38bdf8); stroke-opacity: 1; }
+/* Viettel: Khang's parts get a heavier ink outline; the rest is system context */
+.df-tri.df-mine, .df-mine .df-box { stroke: var(--ink, #292724); stroke-opacity: 1; stroke-width: 2.5; }

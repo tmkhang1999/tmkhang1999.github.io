@@ -45,9 +45,11 @@
 .dp-pick:hover { border-color: var(--faint); }
 
 .dp-pick[aria-pressed="true"] {
-  border-color: var(--accent);
-  background: rgba(56, 189, 248, 0.10);
+  border-color: var(--ink);
+  background: var(--surface-2);
+  box-shadow: var(--shadow-hard);
 }
+
 
 .dp-pick-title {
   font-size: var(--fs-body);
@@ -107,7 +109,7 @@
 
 .dp-edge-on {
   fill: none;
-  stroke: var(--accent);
+  stroke: var(--ink);
   stroke-width: 1.5;
   opacity: 0;
 }
@@ -115,7 +117,7 @@
 .dp-edge-on.is-on { opacity: 1; }
 
 .dp-arrow { fill: var(--faint); fill-opacity: 0.7; }
-.dp-arrow-on { fill: var(--accent); }
+.dp-arrow-on { fill: var(--ink); }
 
 .dp-edge-label {
   font-size: var(--fs-small);
@@ -143,15 +145,20 @@
 .dp-node.is-tool rect { stroke-dasharray: 4 3; }
 .dp-node.is-text text { fill: var(--muted); }
 
-.dp-node.is-visited rect { stroke: var(--accent); stroke-opacity: 0.45; }
-
-.dp-node.is-active rect {
-  stroke: var(--accent);
-  stroke-opacity: 1;
-  fill: rgba(56, 189, 248, 0.10);
-}
-
-.dp-node.is-active text { fill: var(--ink); }
+/* Role colours as in the PlanAsk README figures: peach = model call, lavender = plain
+   code, mint = the answer, butter = a question back. A visited step keeps its colour;
+   the active one also gets a heavier ink outline. */
+.dp-node.is-visited rect,
+.dp-node.is-active rect { stroke: var(--ink); stroke-opacity: 1; fill: var(--peach); }
+.dp-node.is-code.is-visited rect,
+.dp-node.is-code.is-active rect { fill: var(--lavender); }
+.dp-node.is-out.is-visited rect,
+.dp-node.is-out.is-active rect { fill: var(--mint); }
+.dp-node.is-note.is-visited rect,
+.dp-node.is-note.is-active rect { fill: var(--butter); }
+.dp-node.is-active rect { stroke-width: 2.5; }
+.dp-node.is-visited text,
+.dp-node.is-active text { fill: var(--on-fill); }
 
 .dp-dot { fill: var(--accent); opacity: 0; }
 .dp-dot.is-on { opacity: 1; }
@@ -178,8 +185,8 @@
 }
 
 .dp-btn:hover { border-color: var(--faint); color: var(--ink); }
-.dp-btn-main { border-color: var(--accent); color: var(--accent-hi); }
-.dp-btn-main:hover { border-color: var(--accent-hi); color: var(--ink); }
+.dp-btn-main { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+.dp-btn-main:hover { border-color: var(--ink); color: var(--bg); opacity: 0.9; }
 .dp-btn[aria-disabled="true"] { opacity: 0.5; cursor: default; }
 .dp-btn[aria-disabled="true"]:hover { border-color: var(--line); color: var(--text); }
 
@@ -206,7 +213,7 @@
   transition: border-color 300ms ease-out;
 }
 
-.dp-step.is-current { border-left-color: var(--accent); }
+.dp-step.is-current { border-left-color: var(--ink); border-left-width: 3px; }
 
 .dp-step-head {
   margin: 0;
@@ -239,7 +246,7 @@
   font-size: var(--fs-small);
   line-height: 1.5;
   color: var(--text);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--surface-2);
   border: 1px solid var(--line);
   border-radius: 8px;
   white-space: pre-wrap;
