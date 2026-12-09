@@ -1831,3 +1831,6 @@ details.section-toggle > summary:hover .section-label { color: var(--accent); }
 .role-chip.r-code::before { background: var(--lavender); }
 .role-chip.r-out::before { background: var(--mint); }
 .role-chip.r-note::before { background: var(--butter); }
+
+/* Emoji markers on section headings (allowed on portfolio pages); kept small and decorative */
+.emo { font-size: 0.9em; margin-right: 2px; }
