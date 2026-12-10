@@ -68,6 +68,8 @@
 .df-val { fill: none; stroke: var(--mark-green, #28664D); stroke-width: 2; stroke-linecap: round; transition: stroke 300ms ease-out; }
 .df-val.df-amber { stroke: var(--gold, #8C6A10); stroke-dasharray: 3 3; }
 .df-flag { fill: none; stroke: var(--gold, #8C6A10); stroke-width: 1.5; }
+.df-cut { fill: var(--faint, #6E675F); fill-opacity: 0.3; stroke: none; }
+.df-ground { fill: none; stroke: var(--accent, #A34730); stroke-width: 1.2; stroke-dasharray: 3 2; }
 .df-lane { fill: none; stroke: var(--faint, #6E675F); stroke-opacity: 0.4; stroke-width: 1.5; stroke-dasharray: 4 4; }
 .df-lever { fill: none; stroke: var(--text, #3D3833); stroke-width: 2; stroke-linecap: round; transition: stroke 300ms ease-out; }
 .df-lever.is-on { stroke: var(--mark-green, #28664D); }

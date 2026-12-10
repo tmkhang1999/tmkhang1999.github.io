@@ -127,7 +127,7 @@
           </p>
         </div>
         <div class="demo" data-demo="ocr">
-          <a href="images/projects/ocr-workflow.svg" class="research-thumb"><img src="images/projects/ocr-workflow.svg" data-full="images/projects/ocr-workflow.svg" data-group="projects" data-caption="Medical-form OCR: reading handwritten Japanese vaccination forms" width="700" height="428" alt="Workflow of a handwritten-form reader: form images are uploaded and queued, cropped into parts, and read by a vision-language model on a vLLM server guarded by a Redis circuit breaker; confidence is checked per field, an unsure field is re-read by the model and, if it remains unsure, reviewed by a person, then saved; failed jobs retry after short, medium and long delays, then go to a dead-letter queue" loading="lazy"></a>
+          <a href="images/projects/ocr-workflow.svg" class="research-thumb"><img src="images/projects/ocr-workflow.svg" data-full="images/projects/ocr-workflow.svg" data-group="projects" data-caption="Medical-form OCR: reading handwritten Japanese vaccination forms" width="700" height="428" alt="Workflow of a handwritten-form reader: form images are uploaded and queued, their header and footer are cropped off, and a vision-language model on a vLLM server finds each field box with visual grounding and reads it, guarded by a Redis circuit breaker; confidence is checked per field, an unsure field is re-read by the model and, if it remains unsure, reviewed by a person, then saved; failed jobs retry after short, medium and long delays, then go to a dead-letter queue" loading="lazy"></a>
         </div>
       </article>
 

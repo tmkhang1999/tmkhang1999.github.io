@@ -276,7 +276,7 @@
 
   function buildOcr(S, W) {
     var c = W ? {
-      formLab: [54, 30], form: [12, 44, 84, 132], rowStep: 18, row0: 32,
+      formLab: [54, 30], form: [12, 44, 84, 132], rowStep: 16, row0: 32, band: [22, 14],
       q: [112, 88, 76, 44], fq: 'M96 110 H112',
       cr: [204, 88, 80, 44], qc: 'M188 110 H204',
       brk: { x: 304, y: 110, dir: 'h', a: 'M284 110 H294', b: 'M314 110 H324', ghost: 'M284 110 H324',
@@ -291,7 +291,7 @@
       toRr: function (y) { return 'M538 ' + y + ' H552 V292 H544'; },
       rrRv: 'M440 292 H412', rvSv: 'M300 292 H284'
     } : {
-      formLab: [58, 20], form: [12, 30, 92, 104], rowStep: 15, row0: 22,
+      formLab: [58, 20], form: [12, 30, 92, 104], rowStep: 12, row0: 28, band: [20, 10],
       q: [128, 64, 160, 44], fq: 'M104 86 H128',
       cr: [12, 250, 276, 44], qc: 'M264 108 V250',
       brk: { x: 264, y: 314, dir: 'v', a: 'M264 294 V304', b: 'M264 324 V334', ghost: 'M264 294 V334',
@@ -322,15 +322,21 @@
     S.text(c.formLab[0], c.formLab[1], 'Handwritten form', 'b', 'middle');
     S.rect(f, 'df-paper', null, 6);
     S.path('M' + (f[0] + 10) + ' ' + (f[1] + 14) + ' H' + (f[0] + 46), 'df-line df-thick');
-    var ink = [];
+    var ink = [], fieldBox = [];
     for (var i = 0; i < 6; i++) {
       var y = f[1] + c.row0 + i * c.rowStep;
       S.path('M' + (f[0] + 10) + ' ' + y + ' H' + (f[0] + 22), 'df-line');
       ink.push(S.path(squiggle(f[0] + 28, f[0] + f[2] - 10 - (i % 3) * 8, y - 1, 11 + i * 7), 'df-ink'));
+      fieldBox.push(S.rect([f[0] + 6, y - 7, f[2] - 12, 12], 'df-ground', null, 2));
     }
+    // Header and footer: greyed out when the crop step trims them away
+    var cut = [
+      S.rect([f[0] + 1, f[1] + 1, f[2] - 2, c.band[0] - 1], 'df-cut', null, 0),
+      S.rect([f[0] + 1, f[1] + f[3] - c.band[1], f[2] - 2, c.band[1] - 1], 'df-cut', null, 0)
+    ];
 
     var q = S.node(c.q, 'Queue', 'RabbitMQ', { cls: 'r-infra' });
-    var cr = W ? S.node(c.cr, 'Crop', 'form parts', { cls: 'r-code' }) : S.node(c.cr, 'Crop form parts', null, { cls: 'r-code' });
+    var cr = W ? S.node(c.cr, 'Crop', 'top, bottom', { cls: 'r-code' }) : S.node(c.cr, 'Crop header and footer', null, { cls: 'r-code' });
     var lab = k.lab;
     S.text(lab[0], lab[1], 'Redis circuit breaker', '', lab[2]);
     if (k.tie) S.path(k.tie, 'df-line df-dash');
@@ -343,7 +349,7 @@
     S.base(lever, '.is-on', false);
     var openAngle = h ? -35 : 35;
 
-    var m = S.node(c.m, 'Qwen3-VL-8B', 'LoRA, on vLLM', { cls: 'r-model' });
+    var m = S.node(c.m, 'Qwen3-VL-8B', 'ground + read', { cls: 'r-model' });
     S.rect(c.lane, 'df-lane', null, 10);
     S.text(c.laneTitle[0], c.laneTitle[1], 'Retry queues', 'm', 'end');
     var qn = ['Short', 'Medium', 'Long', 'Dead letter'], qNodes = [];
@@ -379,6 +385,7 @@
     S.travel(tRetry, 450); S.on(qNodes[0], 250);
     S.travel(tRetry, 450, { back: true });
     S.travel(tQc, 350); S.on(cr, 200);
+    S.reveal(cut, 350);
     S.step(300, function (e) {
       put(lever, 'transform', 'rotate(' + r1(openAngle * e) + ' ' + S.X(t1[0]) + ' ' + t1[1] + ')');
       put(lever, '.is-on', true);
@@ -389,6 +396,7 @@
       put(lever, '.is-on', true);
     });
     S.travel(tQm, 450); S.on(m, 250);
+    S.reveal(fieldBox, 600);
     S.travel(tMp, 350); S.on(pn);
     for (i = 0; i < 14; i++) S.draw(vals[i], 120);
     S.reveal(flag, 300); S.cls(vals[UNSURE], 'df-amber', true);
@@ -680,9 +688,9 @@
       build: buildOcr,
       caption: 'Drawn sample form, no real data. About 2,000 images an hour.',
       label: 'Animated workflow of the handwritten form reader. A drawn form image goes into a ' +
-        'RabbitMQ queue and is cropped into parts. A Redis circuit breaker on the link to the model server opens, the job ' +
+        'RabbitMQ queue and its header and footer are cropped off. A Redis circuit breaker on the link to the model server opens, the job ' +
         'waits in the queue, and the breaker closes again. Qwen3-VL-8B, fine-tuned with LoRA and ' +
-        'served on vLLM, reads 14 fields one by one. An uncertain field gets a second check: the ' +
+        'served on vLLM, finds each field box on the form with visual grounding and reads the 14 fields one by one. An uncertain field gets a second check: the ' +
         'model re-reads it and, if it is unsure again, a person reviews it, then it is saved. ' +
         'Failed jobs go to RabbitMQ retry queues with short, medium and long delays, then a ' +
         'dead-letter queue. About 2,000 images an hour.'
