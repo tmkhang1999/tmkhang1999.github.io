@@ -105,7 +105,7 @@
         <div class="research-content">
           <p class="research-meta">Jean Monnet University, 2025. Mentor Damien Muselet</p>
           <h2 class="research-heading"><a href="https://tmkhang1999.github.io/HyRES-Residual-Enhanced-Hybrid-Image-Compression/" class="research-title" target="_blank" rel="noopener">HyRES: sharper compressed images that keep a normal JPEG inside</a></h2>
-          <p class="research-body">JPEG opens everywhere but loses detail when files are small. With Dinh Hoang Dai, I added a small neural network to a JPEG, reaching <strong>2.1 dB higher quality (PSNR)</strong> than JPEG at the same file size on Kodak.</p>
+          <p class="research-body">JPEG opens in ordinary viewers but loses detail at small file sizes. With Dinh Hoang Dai, I coded that lost detail while keeping a JPEG base. The measured Phase 1 model reached <strong>37.41 dB at 1.563 bpp</strong> on Kodak, 2.1 dB above JPEG at the same size.</p>
           <p class="research-links">
             <a href="https://tmkhang1999.github.io/HyRES-Residual-Enhanced-Hybrid-Image-Compression/" class="research-link" target="_blank" rel="noopener"><i class="fas fa-globe" aria-hidden="true"></i>Page</a>
             <a href="https://github.com/tmkhang1999/HyRES-Residual-Enhanced-Hybrid-Image-Compression" class="research-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>Code</a>
@@ -120,7 +120,7 @@
         <div class="research-content">
           <p class="research-meta">Mentored by Dr. Thang Nguyen, FPT Software AI Center, 2023 to 2024</p>
           <h2 class="research-heading"><a href="https://github.com/tmkhang1999/TextMAE-Image-Compression" class="research-title" target="_blank" rel="noopener">TextMAE: compressing images by sending only the important parts</a></h2>
-          <p class="research-body">Image formats spend equal effort on every region, even smooth sky a network could fill in. With Khoi Tran, I built a method that sends only the informative patches and a <strong>one-sentence</strong> caption, and two networks rebuild the rest.</p>
+          <p class="research-body">With Khoi Tran, I tested a codec that sends selected image patches and a <strong>one-sentence</strong> caption to help rebuild the rest. The two-image study is exploratory: its reported bit rates cannot be verified because patch-position costs may be missing.</p>
           <p class="research-links">
             <a href="https://github.com/tmkhang1999/TextMAE-Image-Compression" class="research-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>Code</a>
           </p>
@@ -141,7 +141,7 @@
         <div class="research-content">
           <p class="research-meta">Dispelix &amp; University of Eastern Finland, 2025</p>
           <h3 class="research-heading"><a href="reports/4C_Industrial_Project_Final_Report.pdf" class="research-title">Dispelix: checking AR display parts with a many-wavelength camera</a></h3>
-          <p class="research-body">Checking AR display parts by eye can miss small defects. In a team of four, we evaluated a camera pipeline on five defect types, and in a four-operator repeatability study, measurement variation stayed <strong>under 12%</strong>.</p>
+          <p class="research-body">In a team of four, we measured defects in AR waveguide gratings with 51-band images and tested repeatability across four operators. The final report found Gage R&amp;R of <strong>11.68% RMSE, 8.75% SAM and 9.61% uniformity</strong>.</p>
           <p class="research-links">
             <a href="reports/4C_Industrial_Project_Final_Report.pdf" class="research-link"><i class="fas fa-file-pdf" aria-hidden="true"></i>PDF</a>
             <a href="https://github.com/46code/IC_Grating_Defect_Metrology_in_AR_Waveguided_Display" class="research-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>Code</a>
@@ -170,7 +170,7 @@
         <div class="research-content">
           <p class="research-meta">3D Computer Vision, Jean Monnet University, 2025</p>
           <h3 class="research-heading"><a href="reports/3D_Computer_Vision_Final_Report.pdf" class="research-title">3D stereo: building a point cloud from many photos</a></h3>
-          <p class="research-body">Classical stereo struggles on plain surfaces and unknown camera positions. With Anirban Das, I coded the full pipeline, and after manual alignment the fused Middlebury Chess cloud was <strong>0.043 m</strong> from the true shape (Chamfer distance).</p>
+          <p class="research-body">With Anirban Das, I built a stereo pipeline for Middlebury Chess and ETH3D. The three Chess clouds averaged <strong>0.111 m</strong> Chamfer distance; after manual alignment, the fused cloud measured <strong>0.043 m</strong> against fused ground truth.</p>
           <p class="research-links">
             <a href="reports/3D_Computer_Vision_Final_Report.pdf" class="research-link"><i class="fas fa-file-pdf" aria-hidden="true"></i>PDF</a>
             <a href="https://github.com/tmkhang1999/3D-Multi-View-Stereo-Reconstruction" class="research-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>Code</a>
@@ -180,12 +180,12 @@
 
       <article class="research-item" id="light-sources">
         <a href="reports/Spectrally_Optimal_Light_Sources.pdf" class="research-thumb" tabindex="-1">
-          <img src="images/research/lightsource-thumb2.jpg" width="700" height="428" alt="An Ishihara plate with the numeral 42 under daylight, under an LED mix that hides it and under one that makes it stand out" loading="lazy">
+          <img src="images/research/lightsource-thumb2.jpg" width="700" height="428" alt="Rendered Ishihara plate under daylight and two LED mixes with lower and higher predicted numeral contrast" loading="lazy">
         </a>
         <div class="research-content">
           <p class="research-meta">Color Science Lab, University of Eastern Finland, 2025</p>
-          <h3 class="research-heading"><a href="reports/Spectrally_Optimal_Light_Sources.pdf" class="research-title">Light sources: LED mixes that hide or reveal a number</a></h3>
-          <p class="research-body">Light can hide or reveal the number on a colour-vision test. I measured the plate and ten LED channels, then found LED mixes that cut the number's colour difference from 31.8 under daylight to <strong>7.5</strong>, or raised it to 57.7.</p>
+          <h3 class="research-heading"><a href="reports/Spectrally_Optimal_Light_Sources.pdf" class="research-title">Light sources: LED mixes that change numeral contrast</a></h3>
+          <p class="research-body">I measured an Ishihara plate and ten LED channels, then searched for mixes that changed its predicted numeral-background colour difference from <strong>31.8 under D65 to 7.5 or 57.7</strong>. The emitted spectra were measured; visibility on the physical plate was not tested.</p>
           <p class="research-links">
             <a href="reports/Spectrally_Optimal_Light_Sources.pdf" class="research-link"><i class="fas fa-file-pdf" aria-hidden="true"></i>PDF</a>
             <a href="https://github.com/tmkhang1999/Spectrally-Optimal-Light-Sources" class="research-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>Code</a>
