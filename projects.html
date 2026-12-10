@@ -86,10 +86,15 @@
           </p>
         </div>
         <figure class="planz-preview">
+          <div class="planz-example" aria-label="Scripted PlanAsk example">
+            <span class="planz-example-label">Example question</span>
+            <p>“What have I got due next week on production?”</p>
+            <span class="planz-example-note">PlanAsk grounds “next week” and “production” in the event data, checks the query, then answers from the returned tasks.</span>
+          </div>
           <a href="images/projects/planask-pipeline.svg" aria-label="Open the PlanAsk pipeline diagram">
             <img src="images/projects/planask-pipeline.svg" width="990" height="400" alt="A question goes through code-based grounding, one model decision, a guarded query and a checked answer" loading="lazy">
           </a>
-          <figcaption>One question, from shorthand to a checked answer.</figcaption>
+          <figcaption>Scripted V2 example. The diagram shows how the answer is checked; open the demo below to follow each step.</figcaption>
         </figure>
           <dl class="project-metrics" aria-label="PlanAsk evaluation and operating metrics">
             <div><dt>Development set</dt><dd>89% <span>right, 250 messages</span></dd></div>
