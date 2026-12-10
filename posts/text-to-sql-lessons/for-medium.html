@@ -158,7 +158,7 @@
 <figcaption>Figure 14: The same answer, graded twice. The example is illustrative: the text describes the failure but does not quote an answer.</figcaption></figure>
 <figure><img src="https://tmkhang1999.github.io/posts/text-to-sql-lessons/figures/grader-agreement.png" alt="Figure 15" loading="lazy">
 <figcaption>Figure 15: Grader agreement in one round. Top: two graders from the same family almost always agree, while a Claude and a ChatGPT grader agree on 71% of answers. Bottom: giving every grading sheet the event's data raised agreement on every field from 75% to 93%.</figcaption></figure>
-<p>My lesson: two graders from one family agreeing says little about whether the grade is right. Give graders the facts the system had, and compare them with another family. I have not yet checked them against human graders.</p>
+<p>My lesson: two graders from one family agreeing says little about whether the grade is right. Give graders the facts the system had, and compare them with another family. I re-read 30 graded answers myself and agreed with the grades; I have not run a study with independent human graders.</p>
 <hr />
 <h2>5. What failed</h2>
 <p>I learned more from the ideas that failed than from the ones that worked:</p>
@@ -186,7 +186,7 @@
 <ul>
 <li>All four events are synthetic, written with ChatGPT from persona cards, not real logs.</li>
 <li>One test event with one schema says little about other domains.</li>
-<li>Final responses are graded by LLMs, mostly from one family, not yet checked against human graders.</li>
+<li>Final responses are graded by LLMs, mostly from one family. I re-read 30 of them myself, but have not run a study with independent human graders.</li>
 </ul>
 <h2>Conclusion</h2>
 <p>In this evaluation, a small model answered most messages about an event's data correctly, in informal Vietnamese and English, when code did the work that needs exact names, numbers and permissions, and the model did the work that needs language. It is still below my targets: 80% on the first run of a separate test event and 83% later, against 85%, with 9% wrong answers stated as fact, against 6%. V2 runs in PlanZ with real users, but I have not yet evaluated it on their messages.</p>
