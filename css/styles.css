@@ -1839,21 +1839,21 @@ details.section-toggle > summary:hover .section-label { color: var(--accent); }
 .hero-glance {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin: 0 0 24px;
+  gap: 10px;
+  margin: 0 0 18px;
   max-width: 860px;
 }
 .glance-item {
-  padding: 14px 16px;
+  padding: 10px 12px;
   border: 1px solid var(--line);
-  border-top: 4px solid var(--lavender);
+  border-top: 3px solid var(--lavender);
   border-radius: var(--radius);
   background: var(--surface);
 }
 .glance-item:nth-child(2) { border-top-color: var(--mint); }
 .glance-item:nth-child(3) { border-top-color: var(--butter); }
 .glance-label { color: var(--muted); font-size: var(--fs-small); font-weight: var(--fw-bold); }
-.glance-item p { margin: 8px 0 0; line-height: 1.45; }
+.glance-item p { margin: 4px 0 0; font-size: var(--fs-small); line-height: 1.35; }
 .glance-item strong { color: var(--ink); }
 @media (max-width: 991px) {
   .hero-glance { grid-template-columns: 1fr; }
@@ -1863,23 +1863,23 @@ details.section-toggle > summary:hover .section-label { color: var(--accent); }
 .project-metrics {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-  margin: 20px 0;
+  gap: 8px;
+  margin: 16px 0;
 }
 .project-metrics > div {
   min-width: 0;
-  padding: 14px;
+  padding: 9px 11px;
   border: 1px solid var(--line);
-  border-top: 4px solid var(--lavender);
+  border-top: 3px solid var(--lavender);
   border-radius: var(--radius);
   background: var(--surface);
 }
 .project-metrics > div:nth-child(2) { border-top-color: var(--mint); }
 .project-metrics > div:nth-child(3) { border-top-color: var(--butter); }
 .project-metrics > div:nth-child(4) { border-top-color: var(--peach); }
-.project-metrics dt { color: var(--muted); font-size: var(--fs-small); }
-.project-metrics dd { margin: 7px 0 0; color: var(--ink); font-size: var(--fs-card); font-weight: var(--fw-bold); line-height: 1.3; }
-.project-metrics dd span { display: block; color: var(--muted); font-size: var(--fs-small); font-weight: var(--fw-regular); }
+.project-metrics dt { color: var(--muted); font-size: var(--fs-small); line-height: 1.25; }
+.project-metrics dd { margin: 4px 0 0; color: var(--ink); font-size: var(--fs-body); font-weight: var(--fw-bold); line-height: 1.2; }
+.project-metrics dd span { display: block; color: var(--muted); font-size: var(--fs-small); font-weight: var(--fw-regular); line-height: 1.25; }
 .project-evidence { margin: 0 0 10px; padding-left: 20px; color: var(--text); }
 .project-evidence li { margin-bottom: 8px; line-height: var(--lh-body); }
 .project-evidence strong { color: var(--ink); }
