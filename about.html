@@ -167,7 +167,7 @@
               <li>Used LangSmith traces to diagnose failed runs; structured outputs and retries cut failures from about 15% to about 5% (estimate from monitoring).</li>
               <li>Rebuilt the chat as <a href="https://github.com/tmkhang1999/PlanAsk" class="link-text" target="_blank" rel="noopener">PlanAsk</a> (V2), with project-scoped, read-only SQL, checks on model decisions and questions back when names are ambiguous.</li>
               <li>Built a 250-message development set and a separate 360-message test event. Two LLM reviewers graded answers against a rubric: 89% correct on development messages, 80% on the new event's first run.</li>
-              <li>Recorded step-level traces, errors, latency, token use, estimated cost and feedback. On the new event, chat-model calls cost about $0.001 per message and median response time was 5.6 seconds; V2 is not yet deployed to customers.</li>
+              <li>Recorded step-level traces, errors, latency, token use, estimated cost and feedback. On the new event, chat-model calls cost about $0.001 per message and median response time was 5.6 seconds. V2 now runs in PlanZ with real users, below both of my targets.</li>
             </ul>
             <p class="xp-sub" id="document-ai">Medical-form OCR, handwritten Japanese vaccination forms</p>
             <ul class="timeline-details">
