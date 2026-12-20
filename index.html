@@ -6,9 +6,8 @@
   <title>Khang Tran | Machine Learning Engineer</title>
   <meta name="description" content="Khang Tran is a Machine Learning Engineer in Paris. He builds computer vision and LLM systems, from research models to AI tools in production.">
   <meta name="author" content="Khang Tran">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#FAF8F4" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#242321" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#1C1A19">
   <link rel="canonical" href="https://tmkhang1999.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Khang Tran">
@@ -25,7 +24,7 @@
 
   <!-- Bootstrap CSS only for the grid, navbar and utility classes; no Bootstrap JS or jQuery is needed -->
   <link href="/css/bootstrap.min.css?v=1.1" rel="stylesheet">
-  <link href="/css/styles.css?v=6.7" rel="stylesheet">
+  <link href="/css/styles.css?v=7.4" rel="stylesheet">
   <script src="https://kit.fontawesome.com/fa08c37f04.js" crossorigin="anonymous" defer></script>
 </head>
 
@@ -46,31 +45,36 @@
   </nav>
 
   <main id="main" tabindex="-1">
-  <section class="hero-section">
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-md-auto mb-4 mb-md-0 text-center">
-          <img src="images/about/self.jpg?v=2" alt="Khang Tran" class="profile-photo" width="155" height="155">
-        </div>
-        <div class="col pl-md-5">
-          <h1 class="hero-name">Khang Tran</h1>
-          <p class="hero-title">Computer vision research &amp; AI systems</p>
-          <div class="hero-status"><span class="status-dot" aria-hidden="true"></span>Paris, France. Open to Machine Learning and Research Engineer roles.</div>
-          <p class="hero-bio">I enjoy computer vision, from detection and OCR to image enhancement and vision-language models. I also build AI systems around models, from agents and retrieval to tools people use at work. I am curious about the system design that makes both kinds of work useful.</p>
-          <div class="hero-glance" aria-label="Background and interests">
-            <div class="glance-item"><span class="glance-label">BSc</span><p>Computer Science<br><strong>Summa Cum Laude</strong></p></div>
-            <div class="glance-item"><span class="glance-label">MSc</span><p>Computational Colour &amp; Spectral Imaging<br><strong>Erasmus Mundus</strong></p></div>
-            <div class="glance-item"><span class="glance-label">Direction</span><p>Bring research and system design closer together.</p></div>
+  <section class="hero-section hero-cosmic">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-head">
+          <img src="images/about/self.jpg?v=2" alt="Khang Tran" class="profile-photo" width="88" height="88">
+          <div>
+            <h1 class="hero-name">Khang Tran</h1>
+            <p class="hero-title">Computer vision research &amp; AI systems</p>
           </div>
-          <div class="icon-row">
+        </div>
+        <div class="hero-status"><span class="status-dot" aria-hidden="true"></span>Paris, France. Open to Machine Learning and Research Engineer roles.</div>
+        <p class="hero-bio">I enjoy computer vision, from detection and OCR to image enhancement and vision-language models. I also build AI systems around models, from agents and retrieval to tools people use at work. I am curious about the system design that makes both kinds of work useful.</p>
+        <ul class="hero-proof" aria-label="What I have built">
+          <li><span class="kw">LLM agents</span> A chat assistant that turns plain questions into database queries. It runs in production with real users.</li>
+          <li><span class="kw">OCR &amp; vision-language models</span> A system that reads handwritten medical forms: about 2,000 forms an hour, with at least 92% of fields correct.</li>
+          <li><span class="kw">Computer vision research</span> Co-authored an image-quality paper that won Best Student Paper at IS&amp;T Electronic Imaging 2026.</li>
+        </ul>
+        <div class="icon-row">
             <a href="mailto:khangtm99@gmail.com" class="icon-link primary"><i class="fas fa-envelope" aria-hidden="true"></i>Email</a>
             <a href="https://www.linkedin.com/in/khangtm99/" class="icon-link" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
             <a href="https://github.com/tmkhang1999" class="icon-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a>
           </div>
-        </div>
       </div>
+      <figure class="hero-sky">
+        <svg id="hero-sky" role="group" aria-label="My path so far, from SUNY Oswego in 2019 to my CIAI thesis in 2026"></svg>
+        <figcaption id="sky-tip" class="sky-tip" aria-live="polite">Hover or tap a star to see what happened there.</figcaption>
+      </figure>
     </div>
   </section>
+  <script src="/js/cosmic-hero.js?v=3" defer></script>
 
   <div class="container">
 
@@ -78,14 +82,32 @@
       <h2 class="section-label" id="work-title"><span class="emo" aria-hidden="true">&#x1F9EA;</span> Selected work</h2>
       <div class="research-list">
 
+      <article class="research-item" id="vitex">
+        <a href="/about.html#vitex" class="research-thumb" tabindex="-1">
+          <img class="thumb-whole" src="images/projects/planask-pipeline.svg?v=2" width="990" height="400" alt="How the PlanZ chat answers: code finds names and dates, one model step picks the query, a guard allows one read-only query, and code checks the answer" loading="lazy">
+        </a>
+        <div class="research-content">
+          <p class="research-meta">Vitex Software, 2023 to 2026</p>
+          <h3 class="research-heading"><a href="/about.html#vitex" class="research-title">LLM agents and OCR in production at Vitex</a></h3>
+          <p class="research-body">I built the AI chat of PlanZ, an event-planning app. It turns plain questions into database queries, runs with real users, and answered <strong>80%</strong> of a new test event correctly. I also built an OCR system that reads about <strong>2,000 handwritten forms an hour</strong>.</p>
+          <p class="research-links">
+            <a href="https://www.planz.ai/en/" class="research-link" target="_blank" rel="noopener"><i class="fas fa-globe" aria-hidden="true"></i>PlanZ</a>
+            <a href="https://github.com/tmkhang1999/PlanAsk" class="research-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>Code</a>
+            <a href="/posts/text-to-sql-lessons/" class="research-link"><i class="fas fa-file-alt" aria-hidden="true"></i>Write-up</a>
+            <a href="https://medium.com/@khangtm99/building-a-reliable-database-chat-around-a-small-language-model-9caedf89adcc" class="research-link" target="_blank" rel="noopener" aria-label="Medium article for PlanAsk"><i class="fab fa-medium" aria-hidden="true"></i>Medium</a>
+            <a href="/projects.html#planz" class="research-link"><i class="fas fa-chart-bar" aria-hidden="true"></i>Evaluation &amp; details</a>
+          </p>
+        </div>
+      </article>
+
       <article class="research-item" id="ciai">
         <a href="https://tmkhang1999.github.io/CIAI/" class="research-thumb" target="_blank" rel="noopener" tabindex="-1">
-          <img src="images/research/ciai-thumb.jpg?v=7" width="700" height="428" alt="A scene from the Multi-Illumination Dataset, split diagonally: the dark input photo on the right and the surface the model recovers from it on the left, brighter and evenly lit" loading="lazy">
+          <img src="images/research/ciai-thumb.jpg?v=8" width="700" height="428" alt="A scene from the Multi-Illumination Dataset, split diagonally: the dark input photo on the right and the surface the model recovers from it on the left, brighter and evenly lit" loading="lazy">
         </a>
         <div class="research-content">
           <p class="research-meta">MSc thesis, 2026</p>
-          <h3 class="research-heading"><a href="https://tmkhang1999.github.io/CIAI/" class="research-title" target="_blank" rel="noopener">CIAI: keeping surface brightness steady when the light changes</a></h3>
-          <p class="research-body">At 3DUniversum, image enhancement raised a question: how can a model separate a surface from the light and shadows on it? I explored intrinsic image decomposition and trained on paired views of the same scene under different lighting. In a matched ablation, material-luminance variation fell by <strong>39%</strong>, with lower albedo error.</p>
+          <h3 class="research-heading"><a href="https://tmkhang1999.github.io/CIAI/" class="research-title" target="_blank" rel="noopener">CIAI: a vision model that keeps surface brightness steady when the light changes</a></h3>
+          <p class="research-body">A photo mixes an object&rsquo;s own surface with the light and shadow on it. I trained a computer vision model on photo pairs of the same scene under different light, so it learns to separate the two. In a matched test, the predicted surface brightness changed <strong>39% less</strong>.</p>
           <p class="research-links">
             <a href="https://tmkhang1999.github.io/CIAI/" class="research-link" target="_blank" rel="noopener"><i class="fas fa-globe" aria-hidden="true"></i>Page</a>
             <a href="https://github.com/tmkhang1999/CIAI" class="research-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>Code</a>
@@ -100,7 +122,7 @@
         <div class="research-content">
           <p class="research-meta">DXOMARK, 2025. Best Student Paper, EI 2026</p>
           <h3 class="research-heading"><a href="https://library.imaging.org/ei/articles/38/12/GENAI-179" class="research-title" target="_blank" rel="noopener">DXOMARK paper: scoring portrait noise and texture one by one</a></h3>
-          <p class="research-body">Portrait quality is hard to describe with one score: a photo can be clean but lose detail. At DXOMARK, I fine-tuned DeQA-Score to judge noise and texture separately against expert ratings. Rank correlations reached <strong>0.91 and 0.93</strong>; I co-authored the resulting award-winning paper.</p>
+          <p class="research-body">I fine-tuned a vision-language model (DeQA-Score) to score portrait noise and texture separately. Its scores matched expert ratings closely (rank correlation <strong>0.91 and 0.93</strong>), and I co-authored the paper, which won Best Student Paper at EI 2026.</p>
           <p class="research-links">
             <a href="https://library.imaging.org/ei/articles/38/12/GENAI-179" class="research-link" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i>Paper</a>
             <a href="images/research/ei2026-award.jpg" class="research-link"><i class="fas fa-award" aria-hidden="true"></i>Certificate</a>
@@ -108,23 +130,6 @@
         </div>
       </article>
 
-      <article class="research-item" id="vitex">
-        <a href="/about.html#vitex" class="research-thumb" tabindex="-1">
-          <img class="pos-left-top" src="images/projects/planz.jpg" width="800" height="395" alt="PlanZ landing page" loading="lazy">
-        </a>
-        <div class="research-content">
-          <p class="research-meta">Vitex Software, 2023 to 2026</p>
-          <h3 class="research-heading"><a href="/about.html#vitex" class="research-title">Production AI at Vitex: event planning and form reading</a></h3>
-          <p class="research-body">I led PlanZ's production AI backend, then rebuilt its chat as PlanAsk. It answered <strong>89%</strong> of 250 development messages correctly and <strong>80%</strong> on a new test event. I also built a reader for handwritten medical forms.</p>
-          <p class="research-links">
-            <a href="https://www.planz.ai/en/" class="research-link" target="_blank" rel="noopener"><i class="fas fa-globe" aria-hidden="true"></i>PlanZ</a>
-            <a href="https://github.com/tmkhang1999/PlanAsk" class="research-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>Code</a>
-            <a href="/posts/text-to-sql-lessons/" class="research-link"><i class="fas fa-file-alt" aria-hidden="true"></i>Write-up</a>
-            <a href="https://medium.com/@khangtm99/building-a-reliable-database-chat-around-a-small-language-model-9caedf89adcc" class="research-link" target="_blank" rel="noopener" aria-label="Medium article for PlanAsk"><i class="fab fa-medium" aria-hidden="true"></i>Medium</a>
-            <a href="/projects.html#planz" class="research-link"><i class="fas fa-chart-bar" aria-hidden="true"></i>Evaluation &amp; details</a>
-          </p>
-        </div>
-      </article>
 
       </div>
       <p class="research-links">

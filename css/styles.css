@@ -1,4 +1,4 @@
-/* Portfolio stylesheet, v6.0 (warm palette, light + dark auto).
+/* Portfolio stylesheet, v7.0 (warm palette, night only: cosmic trail redesign).
    Rules: 5 font sizes and 2 weights site-wide, all set through the tokens below.
    Outfit for everything; JetBrains Mono only for dates (.news-date and friends).
    Old class names are kept so every page keeps working while it is rebuilt. */
@@ -65,33 +65,35 @@
   --dur: 180ms;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #242321;           /* warm charcoal */
-    --surface: #2C2A27;
-    --surface-2: #34312D;
-    --tint: rgba(247, 243, 237, 0.035);
-    --tint-2: rgba(247, 243, 237, 0.07);
-    --line: rgba(247, 243, 237, 0.13);
-    --outline: rgba(247, 243, 237, 0.55);
-    --ink: #F7F3ED;          /* cream */
-    --text: #E2DCD3;
-    --muted: #B3ABA0;
-    --faint: #A1998E;
-    --accent: #F8B79B;       /* peach reads as text on charcoal */
-    --accent-hi: #FBD3C1;
-    --accent-soft: rgba(248, 183, 155, 0.14);
-    --accent-line: rgba(248, 183, 155, 0.6);
-    --gold: #F7E4A1;
-    --infra: #CFC8BE;
-    --mark-green: #A7DFC1;
-    --mark-purple: #D9CBEF;
-    --mark-blue: #B5CDE6;
-    --link-line: rgba(247, 243, 237, 0.4);
-    --nav-bg: rgba(36, 35, 33, 0.92);
-    --shadow-hard: 2px 3px 0 #11100F;
-    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.35);
-  }
+/* Night only (Dec 2026): the site is always the cosmic night palette, whatever the
+   visitor's system scheme. These values override the paper tokens above, which stay
+   as a reference for figures and the old light look. */
+:root {
+  color-scheme: dark;
+  --bg: #1C1A19;           /* warm night */
+  --surface: #262422;
+  --surface-2: #2E2B29;
+  --tint: rgba(247, 243, 237, 0.035);
+  --tint-2: rgba(247, 243, 237, 0.07);
+  --line: rgba(247, 243, 237, 0.13);
+  --outline: rgba(247, 243, 237, 0.55);
+  --ink: #F7F3ED;          /* cream */
+  --text: #E2DCD3;
+  --muted: #B3ABA0;
+  --faint: #A1998E;
+  --accent: #F8B79B;       /* peach reads as text on charcoal */
+  --accent-hi: #FBD3C1;
+  --accent-soft: rgba(248, 183, 155, 0.14);
+  --accent-line: rgba(248, 183, 155, 0.6);
+  --gold: #F7E4A1;
+  --infra: #CFC8BE;
+  --mark-green: #A7DFC1;
+  --mark-purple: #D9CBEF;
+  --mark-blue: #B5CDE6;
+  --link-line: rgba(247, 243, 237, 0.4);
+  --nav-bg: rgba(28, 26, 25, 0.92);
+  --shadow-hard: 2px 3px 0 #0E0D0C;
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 
 /* Phones: titles step down, still the same five steps */
@@ -1960,3 +1962,63 @@ details.section-toggle > summary:hover .section-label { color: var(--accent); }
   font-size:.88rem; font-weight:600; text-decoration:none; }
 .experience-jump a:hover, .experience-jump a:focus-visible { border-color:var(--accent-line); color:var(--accent-hi); }
 #vision-research, #image-quality, #agent-systems, #document-ai, #face-recognition { scroll-margin-top:92px; }
+
+/* ---------- Home hero: cosmic trail (Dec 2026) ----------
+   Text on the left, the career route as a flight path between stars on the right.
+   The sky is drawn by js/cosmic-hero.js at the panel's pixel size. */
+.hero-cosmic { padding: 88px 0 40px; }
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+}
+.hero-head { display: flex; align-items: center; gap: 18px; margin-bottom: 14px; }
+.hero-head .profile-photo { width: 88px; height: 88px; flex: none; }
+.hero-head .hero-name { margin: 0; }
+.hero-head .hero-title { margin: 2px 0 0; }
+.hero-proof { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 8px; }
+/* Block flow, not flex: strong words must stay inline inside the sentence */
+.hero-proof li { position: relative; padding-left: 21px; color: var(--text); }
+.hero-proof li::before {
+  content: ""; position: absolute; left: 0; top: 0.55em; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--peach); box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.hero-proof strong { color: var(--ink); }
+/* Skill keyword first, so a recruiter who only scans still sees what each line is about */
+.hero-proof .kw {
+  display: inline-block; margin-right: 6px; padding: 1px 9px; border-radius: 999px;
+  background: var(--accent-soft); border: 1px solid var(--accent-line);
+  color: var(--ink); font-size: var(--fs-small); font-weight: var(--fw-bold); line-height: 1.6;
+}
+.hero-sky { margin: 0; }
+.hero-sky svg { display: block; width: 100%; aspect-ratio: 1 / 1; max-height: 560px; overflow: hidden; }
+.sky-tip {
+  min-height: 3.2em; margin-top: 6px; padding-left: 12px;
+  border-left: 2px solid var(--line); color: var(--muted); font-size: var(--fs-small);
+  transition: border-color var(--dur), color var(--dur);
+}
+.sky-tip.on { border-left-color: var(--peach); color: var(--ink); }
+.sky-stop { cursor: pointer; outline: none; }
+.sky-stop:focus-visible circle:last-of-type { stroke: var(--peach); stroke-width: 3; }
+.sky-name { font-family: var(--font); font-size: 15px; font-weight: var(--fw-bold); fill: var(--ink); }
+.sky-top { font-size: 17px; }
+.sky-year { font-family: var(--font-date); font-size: 13px; fill: var(--muted); }
+@keyframes sky-twinkle { 50% { opacity: 0.2; } }
+@media (max-width: 991px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .hero-sky svg { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 576px) {
+  .hero-cosmic { padding-top: 76px; }
+  .hero-head .profile-photo { width: 64px; height: 64px; }
+  .hero-sky svg { aspect-ratio: 1 / 1; }
+  .sky-name { font-size: 13px; }
+  .sky-top { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-sky circle { animation: none !important; }
+}
+
+/* Wide diagrams in a card thumb: show the whole figure instead of cropping it */
+img.thumb-whole { object-fit: contain !important; background: #242321; }
