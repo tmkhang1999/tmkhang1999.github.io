@@ -28,7 +28,7 @@ PAGE = """<!DOCTYPE html>
   <title>{title} | Khang Tran</title>
   <meta name="description" content="{desc}">
   <meta name="author" content="Khang Tran">
-  <meta name="theme-color" content="#0f172a">
+  <meta name="theme-color" content="#1C1A19">
   {robots}<link rel="canonical" href="{canonical}">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Khang Tran">

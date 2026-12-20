@@ -6,9 +6,8 @@
   <title>Projects | Khang Tran</title>
   <meta name="description" content="Engineering projects by Khang Tran, including an AI assistant for event planning, a handwritten form reader and CV matching.">
   <meta name="author" content="Khang Tran">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#FAF8F4" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#242321" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#1C1A19">
   <link rel="canonical" href="https://tmkhang1999.github.io/projects.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Khang Tran">
@@ -25,7 +24,7 @@
 
   <!-- Bootstrap CSS only for the grid, navbar and utility classes; no Bootstrap JS or jQuery is needed -->
   <link href="/css/bootstrap.min.css?v=1.1" rel="stylesheet">
-  <link href="/css/styles.css?v=6.7" rel="stylesheet">
+  <link href="/css/styles.css?v=7.4" rel="stylesheet">
   <script src="https://kit.fontawesome.com/fa08c37f04.js" crossorigin="anonymous" defer></script>
   <link href="/css/demo-planz.css?v=4" rel="stylesheet">
   <link href="/css/demo-flows.css?v=4" rel="stylesheet">
@@ -74,10 +73,10 @@
 
       <article class="research-item is-project is-planz" id="planz">
         <div class="research-content">
-          <p class="research-meta">Vitex Software. PlanAsk V2 runs in PlanZ; test results measured offline</p>
-          <h2 class="research-heading plain">PlanAsk: reliable answers from an event team's own data</h2>
-          <p class="research-body">Event teams ask about tasks, people and budgets in shorthand Vietnamese or English. I built PlanZ's production AI backend (V1), then rebuilt its chat as PlanAsk (V2), using code to ground queries and check answers around a small model.</p>
-          <p class="project-limits">V1 handled hundreds of production requests a day. V2 now runs in PlanZ with real users. The scores come from synthetic, LLM-graded test messages, not production traffic; 9% on the new event were wrong answers stated as fact. Cost was measured on gpt-6-luna and excludes embeddings.</p>
+          <p class="research-meta">Vitex Software. PlanAsk, now running in PlanZ with real users</p>
+          <h2 class="research-heading plain">LLM agent that answers questions from an event team's own data</h2>
+          <p class="research-body">Event teams ask about tasks, people and budgets in shorthand Vietnamese or English. I built PlanAsk, the chat of the PlanZ event app: code finds the names and dates in a question, one small-model step picks the query, and code checks the answer before it is sent. It replaced the first backend I built, which handled hundreds of production requests a day.</p>
+          <p class="project-limits">Scores come from synthetic, LLM-graded test messages, not production traffic; 9% on the new event were wrong answers stated as fact.</p>
           <p class="research-links">
             <a href="https://www.planz.ai/en/" class="research-link" target="_blank" rel="noopener"><i class="fas fa-globe" aria-hidden="true"></i>PlanZ</a>
             <a href="https://github.com/tmkhang1999/PlanAsk" class="research-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>Code</a>
@@ -91,8 +90,8 @@
             <p>“What have I got due next week on production?”</p>
             <span class="planz-example-note">PlanAsk grounds “next week” and “production” in the event data, checks the query, then answers from the returned tasks.</span>
           </div>
-          <a href="images/projects/planask-pipeline.svg" aria-label="Open the PlanAsk pipeline diagram">
-            <img src="images/projects/planask-pipeline.svg" width="990" height="400" alt="A question goes through code-based grounding, one model decision, a guarded query and a checked answer" loading="lazy">
+          <a href="images/projects/planask-pipeline.svg?v=2" aria-label="Open the PlanAsk pipeline diagram">
+            <img src="images/projects/planask-pipeline.svg?v=2" width="990" height="400" alt="A question goes through code-based grounding, one model decision, a guarded query and a checked answer" loading="lazy">
           </a>
           <figcaption>Scripted V2 example. The diagram shows how the answer is checked; open the demo below to follow each step.</figcaption>
         </figure>
@@ -106,12 +105,12 @@
           <summary>Evaluation, safeguards &amp; interactive demo</summary>
           <div class="project-deep-content">
             <ul class="project-evidence">
-              <li><strong>Evaluation.</strong> I built repeatable development and separate-event test sets, then used two LLM reviewers per answer with a written rubric and a third when they disagreed.</li>
+              <li><strong>Evaluation.</strong> I built repeatable development and separate-event test sets, then used two LLM reviewers per answer with a written rubric and a third when they disagreed. Cost was measured on gpt-6-luna and excludes embeddings.</li>
               <li><strong>Observability.</strong> I used LangSmith to trace V1 failures; V2 records model steps, code checks, errors, latency, tokens, estimated cost and user feedback.</li>
               <li><strong>Guardrails.</strong> Model-written SQL is limited to one read-only query on project-scoped views. The chat asks when a name is ambiguous and checks rows before answering.</li>
             </ul>
             <div class="demo" data-demo="planz">
-              <a href="images/projects/planask-pipeline.svg" class="research-thumb"><img src="images/projects/planask-pipeline.svg" data-full="images/projects/planask-pipeline.svg" data-group="projects" data-caption="PlanAsk: how one chat message is answered" width="990" height="400" alt="Pipeline of the PlanAsk chat: a message goes through grounding in code, then one model call picks a query spec, model-written SQL, a question back or a plain reply. Model SQL passes a guard; the query runs on project-scoped views and the rows are checked before the answer." loading="lazy"></a>
+              <a href="images/projects/planask-pipeline.svg?v=2" class="research-thumb"><img src="images/projects/planask-pipeline.svg?v=2" data-full="images/projects/planask-pipeline.svg?v=2" data-group="projects" data-caption="PlanAsk: how one chat message is answered" width="990" height="400" alt="Pipeline of the PlanAsk chat: a message goes through grounding in code, then one model call picks a query spec, model-written SQL, a question back or a plain reply. Model SQL passes a guard; the query runs on project-scoped views and the rows are checked before the answer." loading="lazy"></a>
             </div>
           </div>
         </details>
