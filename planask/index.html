@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#1C1A19">
+  <title>PlanAsk product demo and interactive replay | Khang Tran</title>
+  <meta name="description" content="A replay of saved PlanAsk runs: an event brief becomes a plan, the plan becomes a live project, and a team member asks questions that the LLM agent answers with SQL on the project's data.">
+  <link rel="canonical" href="https://tmkhang1999.github.io/planask/">
+  <link rel="icon" type="image/png" href="/favicons/wolf.png">
+  <link href="/css/bootstrap.min.css?v=1.1" rel="stylesheet">
+  <link href="/css/styles.css?v=7.4" rel="stylesheet">
+  <link href="/planask/demo.css?v=9" rel="stylesheet">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <nav class="navbar fixed-top site-navbar" aria-label="Main">
+    <div class="container d-flex justify-content-between align-items-center h-100">
+      <a href="/index.html" class="site-nav-brand" aria-label="Khang Tran, home page">kt.</a>
+      <div class="site-nav-links">
+        <a href="/index.html" class="site-nav-link site-nav-home">Home</a>
+        <a href="/research.html" class="site-nav-link">Research</a>
+        <a href="/projects.html" class="site-nav-link active">Projects</a>
+        <a href="/about.html" class="site-nav-link">Experience</a>
+        <a href="/gallery.html" class="site-nav-link">Gallery</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main" tabindex="-1">
+  <div class="container page-wrap pa">
+
+    <header class="pa-head">
+      <p class="pa-kicker">LLM agent &middot; text-to-SQL &middot; built at Vitex for the PlanZ event app</p>
+      <h1 class="page-title">PlanAsk: from event plans to informed decisions</h1>
+      <p class="page-lede">PlanAsk helps event teams build a plan and ask questions about their own tasks, people and budgets in English or Vietnamese. I built the AI backend at Vitex Software.</p>
+      <section class="pa-film" id="video" aria-labelledby="h-video">
+        <h2 id="h-video" class="pa-film-title">Product demo <span>2:12</span></h2>
+        <video controls playsinline preload="none" poster="/planask/media/planask-poster.jpg" width="1920" height="1080" aria-label="PlanAsk product walkthrough with English on-screen captions">
+          <source src="/planask/media/planask-demo.mp4" type="video/mp4">
+          <a href="/planask/media/planask-demo.mp4">Download the product demo</a>
+        </video>
+        <p class="pa-film-note">Illustrative event and sample chat replies. English narration and on-screen captions. Metrics are from a recorded test run.</p>
+        <div class="pa-film-links">
+          <a class="pa-btn pa-btn-main" href="#interactive-demo">Explore the interactive replay</a>
+          <a class="pa-btn" href="https://github.com/tmkhang1999/PlanAsk">View source code</a>
+          <a class="link-text" href="/planask/media/planask.en.srt" download>English captions (.srt)</a>
+          <a class="link-text" href="/posts/text-to-sql-lessons/">Technical write-up</a>
+        </div>
+      </section>
+      <ul class="pa-stats" aria-label="Results on a new test event">
+        <li><strong>80%</strong> graded correct (96/120)</li>
+        <li><strong>$1.04</strong> model tokens per 1,000 messages</li>
+        <li><strong>5.6 s</strong> median reply</li>
+        <li><strong>38</strong> test conversations</li>
+      </ul>
+      <div class="pa-why">
+        <div class="pa-why-card">
+          <p class="pa-why-q">The problem</p>
+          <p>An event of 350 guests means hundreds of tasks, vendors and budget lines. When someone asks "what's blocking the rider review?" or "how much have we spent on stage?", the answer sits in a tool they have to filter, or with the one project manager everyone pings.</p>
+        </div>
+        <div class="pa-why-card">
+          <p class="pa-why-q">Who it is for</p>
+          <p>Event agencies and in-house event teams on PlanZ: planners who need a first plan fast, and everyone on the team, from finance to the stage lead, who needs a straight answer about the live project, often in a second language.</p>
+        </div>
+        <div class="pa-why-card">
+          <p class="pa-why-q">What it changes</p>
+          <p>A plan with tasks, deadlines and a budget in seconds, checked by code. Answers based on project data, with a median reply time of 5.6 seconds in the recorded evaluation. When the system finds an ambiguous name, it can ask for clarification.</p>
+        </div>
+      </div>
+      <h2 id="interactive-demo">Interactive replay</h2>
+      <p class="pa-honest">This page replays saved runs. Every message, query, row and answer below was recorded from PlanAsk's own code on gpt-6-luna, the production model; nothing here calls a model.</p>
+      <div class="pa-controls">
+        <button type="button" class="pa-btn pa-btn-main" id="pa-play">Play the whole story</button>
+        <button type="button" class="pa-btn" id="pa-speed" aria-pressed="false">Speed: 1x</button>
+      </div>
+    </header>
+
+    <section class="pa-act" id="act-brief" aria-labelledby="h-brief">
+      <div class="pa-act-head">
+        <span class="pa-step">1</span>
+        <h2 id="h-brief">Brief: one line in, the gaps asked back</h2>
+        <button type="button" class="pa-replay" data-act="brief">Replay</button>
+      </div>
+      <div class="pa-grid-2">
+        <div class="pa-card">
+          <p class="pa-label">Event planner types</p>
+          <div class="pa-bubble pa-user" id="brief-text" aria-live="polite"></div>
+          <p class="pa-label pa-mt">Intake check <span class="pa-role pa-role-code">code, no model</span></p>
+          <table class="pa-slots" id="brief-slots"></table>
+        </div>
+        <div class="pa-card">
+          <p class="pa-label">Suggester asks what is missing <span class="pa-role pa-role-model">model</span> <span class="pa-time" id="brief-time"></span></p>
+          <div id="brief-questions" class="pa-questions"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pa-act" id="act-plan" aria-labelledby="h-plan">
+      <div class="pa-act-head">
+        <span class="pa-step">2</span>
+        <h2 id="h-plan">Plan: tasks, deadlines and budget, checked by code</h2>
+        <button type="button" class="pa-replay" data-act="plan">Replay</button>
+      </div>
+      <div class="pa-card">
+        <p class="pa-label">Planner writes the schedule <span class="pa-role pa-role-model">model</span> <span class="pa-time" id="plan-time"></span></p>
+        <div class="pa-plan" id="plan-tables"></div>
+        <div class="pa-checks" id="plan-checks"></div>
+      </div>
+    </section>
+
+    <div class="pa-bridge" id="bridge">
+      <p><strong>Weeks later, the event is a live project.</strong> <span id="bridge-counts"></span></p>
+      <p class="pa-note">The live project is the evaluation's held-out test event: a made-up company, team and budget written for testing, not the plan above. Its data was written in Vietnamese and translated into English for this page; the questions were then run again on the English copy.</p>
+    </div>
+
+    <section class="pa-act" id="act-ask" aria-labelledby="h-ask">
+      <div class="pa-act-head">
+        <span class="pa-step">3</span>
+        <h2 id="h-ask">Ask: Daniel, the English-speaking stage lead, asks about the project</h2>
+        <button type="button" class="pa-replay" data-act="ask">Replay</button>
+      </div>
+      <div class="pa-ask">
+        <div class="pa-card pa-sheet-card">
+          <div class="pa-tabs" role="tablist" id="sheet-tabs"></div>
+          <div class="pa-sheet" id="sheet" tabindex="0" aria-label="Project data"></div>
+        </div>
+        <div class="pa-card pa-chat-card">
+          <ol class="pa-pipe" id="pipe" aria-label="Steps of the current answer"></ol>
+          <div class="pa-chat" id="chat" aria-live="polite"></div>
+          <details class="pa-under" id="under" open>
+            <summary>Under the hood</summary>
+            <div id="under-body"><p class="pa-note">Press play to see what the agent found, the query it ran and the rows it read.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="pa-end">
+      <p>The video reports 96 of 120 replies graded correct in 38 conversations from a recorded held-out run. A second grading of the same replies found 102 correct. Model token costs use the historical test rates. A separate 360-message evaluation also scored 80%: synthetic messages graded by two LLM reviewers with a written rubric, not production traffic; 9% of its answers were wrong answers stated as fact. The answers replayed here come from the English rerun and were checked by hand against the event data; two answers from those conversations are left out (one counted tasks finished late as still late, one replied in Vietnamese to an English message). On screen, the steps of one reply are paced evenly; only the total reply time is recorded.</p>
+      <p><a class="link-text" href="https://github.com/tmkhang1999/PlanAsk" target="_blank" rel="noopener">Code on GitHub</a> &middot; <a class="link-text" href="/projects.html#planz">Evaluation details</a> &middot; <a class="link-text" href="/posts/text-to-sql-lessons/">Technical write-up</a> &middot; <a class="link-text" href="https://github.com/tmkhang1999/PlanAsk/blob/main/docs/results.md">Benchmark records</a> &middot; <a class="link-text" href="/projects.html">All projects</a></p>
+    </section>
+
+  </div>
+  </main>
+
+  <footer class="footer-bottom">
+    <p>
+      Khang Tran, 2026 &middot;
+      <a class="link-text" href="https://github.com/tmkhang1999" target="_blank" rel="noopener">GitHub</a> &middot;
+      <a class="link-text" href="https://www.linkedin.com/in/khangtm99/" target="_blank" rel="noopener">LinkedIn</a> &middot;
+      <a class="link-text" href="mailto:khangtm99@gmail.com">Email</a>
+    </p>
+  </footer>
+  <script src="/planask/data.js?v=2"></script>
+  <script src="/planask/demo.js?v=7" defer></script>
+</body>
+</html>

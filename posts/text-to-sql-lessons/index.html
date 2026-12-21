@@ -38,6 +38,7 @@
     <article class="post">
       <p class="post-meta">Khang Tran &middot; December 2026 &middot; 27 min read &middot; <a class="link-text" href="/projects.html#planz">PlanZ project</a></p>
 <h1>Building a reliable database chat around a small language model</h1>
+<p><a class="link-text" href="https://tmkhang1999.github.io/planask/">Watch the 2:12 PlanAsk product demo and explore the saved-run replay.</a></p>
 <p><em>What I learned about query design, ambiguous questions and measuring correctness, from an event-planning assistant that answers in Vietnamese and English.</em></p>
 <p>An event manager should be able to ask which tasks are overdue, who owns them, or how much is left in the decor budget, without opening three screens and counting rows by hand. That was the idea behind the database chat of PlanZ, an event-planning product of Vitex Software used by teams in Vietnam. The chat reads one event's tasks, expenses, budget categories, milestones and members, and answers in Vietnamese or English. It never changes the data.</p>
 <p>I worked on PlanZ's AI backend from 2023 to 2026. Its first chat ran in production; the version in this article is the second one, released as <a href="https://github.com/tmkhang1999/PlanAsk" target="_blank" rel="noopener">PlanAsk</a>. I designed and built the query layer, the checks on the model, the SQL safeguards and the evaluation protocol. LLM graders, two per answer, graded the final responses, because there was no annotation team.</p>

@@ -1,0 +1,278 @@
+1
+00:00:00,000 --> 00:00:01,930
+Emma’s team has spent
+just half the budget
+
+2
+00:00:01,930 --> 00:00:03,333
+for their company party.
+
+3
+00:00:03,333 --> 00:00:06,333
+So ordering a few more
+prizes should be fine, right?
+
+4
+00:00:06,333 --> 00:00:08,613
+PlanZ helps teams organize events.
+
+5
+00:00:08,613 --> 00:00:10,743
+PlanAsk, its AI assistant,
+
+6
+00:00:10,743 --> 00:00:12,867
+helps them plan and track progress.
+
+7
+00:00:12,867 --> 00:00:14,817
+It started with an annual company party
+
+8
+00:00:14,817 --> 00:00:16,900
+for 350 guests.
+
+9
+00:00:16,900 --> 00:00:19,070
+Emma picks a duration, a theme,
+
+10
+00:00:19,070 --> 00:00:21,867
+an awards ceremony, and a lucky draw.
+
+11
+00:00:21,867 --> 00:00:24,007
+PlanAsk turns those
+choices into a schedule
+
+12
+00:00:24,007 --> 00:00:26,200
+with deadlines and estimated costs.
+
+13
+00:00:26,200 --> 00:00:27,510
+Then the bills arrive.
+
+14
+00:00:27,510 --> 00:00:29,410
+Emma has 66 expenses to check
+
+15
+00:00:29,410 --> 00:00:31,433
+against 11 budget categories.
+
+16
+00:00:31,433 --> 00:00:33,473
+Emma could group
+the expenses in a spreadsheet
+
+17
+00:00:33,473 --> 00:00:34,643
+and check each total.
+
+18
+00:00:34,643 --> 00:00:35,743
+Or she could ask,
+
+19
+00:00:35,743 --> 00:00:37,413
+“Which categories are over budget,
+
+20
+00:00:37,413 --> 00:00:38,700
+and by how much?”
+
+21
+00:00:38,700 --> 00:00:41,320
+The SQL agent reads the event database.
+
+22
+00:00:41,320 --> 00:00:43,020
+It groups expenses by category
+
+23
+00:00:43,020 --> 00:00:45,267
+and compares each total with its budget.
+
+24
+00:00:45,267 --> 00:00:49,047
+Gifts and prizes are
+16.9 million dong over.
+
+25
+00:00:49,047 --> 00:00:51,800
+Design and printing
+are 6.7 million over.
+
+26
+00:00:51,800 --> 00:00:53,680
+Now Emma knows to check with finance
+
+27
+00:00:53,680 --> 00:00:55,667
+before she approves more prizes.
+
+28
+00:00:55,667 --> 00:00:56,987
+What about the schedule?
+
+29
+00:00:56,987 --> 00:00:58,667
+James, the team lead,
+
+30
+00:00:58,667 --> 00:01:00,667
+asks how many tasks are overdue.
+
+31
+00:01:00,667 --> 00:01:01,933
+Twenty-six.
+
+32
+00:01:01,933 --> 00:01:03,443
+So who has the most?
+
+33
+00:01:03,443 --> 00:01:06,023
+PlanAsk remembers he
+means overdue tasks.
+
+34
+00:01:06,023 --> 00:01:07,833
+Alex Brooks has six.
+
+35
+00:01:07,833 --> 00:01:09,713
+James tells Emma that
+Alex from production
+
+36
+00:01:09,713 --> 00:01:10,933
+could use a hand.
+
+37
+00:01:10,933 --> 00:01:12,983
+In her own chat, Emma asks,
+
+38
+00:01:12,983 --> 00:01:15,767
+“Which of Alex’s overdue tasks
+haven’t started?”
+
+39
+00:01:15,767 --> 00:01:17,617
+There are two people named Alex.
+
+40
+00:01:17,617 --> 00:01:18,767
+Instead of guessing,
+
+41
+00:01:18,767 --> 00:01:20,833
+PlanAsk lets Emma choose.
+
+42
+00:01:20,833 --> 00:01:22,193
+She picks Alex Brooks.
+
+43
+00:01:22,193 --> 00:01:23,883
+Now she can help with the lighting quote
+
+44
+00:01:23,883 --> 00:01:25,433
+and the opening act review.
+
+45
+00:01:25,433 --> 00:01:28,273
+So how can AI query the database
+without changing it?
+
+46
+00:01:28,273 --> 00:01:29,933
+And what does that cost?
+
+47
+00:01:29,933 --> 00:01:31,743
+James asked for a count by owner.
+
+48
+00:01:31,743 --> 00:01:33,393
+A query builder handled that.
+
+49
+00:01:33,393 --> 00:01:35,063
+For Emma’s budget comparison,
+
+50
+00:01:35,063 --> 00:01:37,233
+the model generated SQL.
+
+51
+00:01:37,233 --> 00:01:39,313
+A guard checks the query before it runs.
+
+52
+00:01:39,313 --> 00:01:41,683
+No inserts, edits, or deletes.
+
+53
+00:01:41,683 --> 00:01:43,433
+Only this event’s data.
+
+54
+00:01:43,433 --> 00:01:45,363
+PlanAsk checks the result, too.
+
+55
+00:01:45,363 --> 00:01:47,183
+Six overdue tasks for Alex,
+
+56
+00:01:47,183 --> 00:01:49,033
+but only two that haven’t started.
+
+57
+00:01:49,033 --> 00:01:50,833
+Our test covered 38 conversations
+
+58
+00:01:50,833 --> 00:01:52,293
+in English and Vietnamese,
+
+59
+00:01:52,293 --> 00:01:54,833
+including follow-ups
+and ambiguous questions.
+
+60
+00:01:54,833 --> 00:01:56,643
+Of 120 replies,
+
+61
+00:01:56,643 --> 00:01:58,423
+96 were graded correct.
+
+62
+00:01:58,423 --> 00:01:59,953
+Median response time?
+
+63
+00:01:59,953 --> 00:02:01,693
+5.6 seconds.
+
+64
+00:02:01,693 --> 00:02:03,233
+Estimated model cost?
+
+65
+00:02:03,233 --> 00:02:06,000
+About a dollar per thousand messages.
+
+66
+00:02:06,000 --> 00:02:08,250
+Now Emma knows when to pause a purchase,
+
+67
+00:02:08,250 --> 00:02:12,000
+and James knows who needs a hand.
