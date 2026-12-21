@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img">
+<title>Learning AI</title><desc>A small animated illustration of learning ai.</desc>
+<style>
+@media (prefers-reduced-motion:no-preference) {
+ .move { transform-box: fill-box; transform-origin: center; animation: tilt 9s ease-in-out infinite; animation-delay: var(--delay); }
+ .up { animation-name: bounce; }
+ .wink { animation-name: blink; }
+ .rise { animation-name: steam; }
+ .turn { animation-name: turn; }
+ @keyframes tilt { 0%,12%,100% {transform: rotate(0)} 3%,9% {transform:rotate(8deg)} 6% {transform:rotate(-8deg)} }
+ @keyframes bounce { 0%,10%,100% {transform:translateY(0)} 3% {transform:translateY(-13px)} 6% {transform:translateY(1px)} 8% {transform:translateY(-5px)} }
+ @keyframes blink { 0%,4%,9%,100% {transform:scaleY(1)} 2%,7% {transform:scaleY(.08)} }
+ @keyframes steam { 0%,13%,100% {opacity:1} 10% {transform:translateY(-9px);opacity:0} 11%{transform:translateY(2px);opacity:0} }
+ @keyframes turn { 0%,100% {transform:rotate(0)} 12%,99% {transform:rotate(360deg)} }
+}
+</style>
+<g stroke="#19182B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<g style="--delay:7s"><path d="M50 38Q30 26 15 31v41q14-5 35 6 21-11 35-6V31Q70 26 50 38Z" fill="#FBF3DB"/>
+<path d="M50 39v38M24 47l8 13 8-12m-16-1 16 1" fill="none"/><g fill="#C6B9FF"><circle cx="24" cy="47" r="4"/><circle cx="32" cy="60" r="4"/><circle cx="40" cy="48" r="4"/></g>
+<g class="move" transform-origin="center"><path d="M58 54l17-32 8 5-18 31-9 5Z" fill="#FFDB91"/><path d="M58 54l7 4" /></g></g>
+</g></svg>

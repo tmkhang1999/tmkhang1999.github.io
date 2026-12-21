@@ -2,13 +2,13 @@
 
 Live site: https://tmkhang1999.github.io/
 
-This is the portfolio of Khang Tran, a Machine Learning Engineer in Paris. It shows research, projects, work experience and a photo gallery. The site is plain HTML, CSS and a little JavaScript. There is no build step.
+This is the portfolio of Khang Tran, a Machine Learning Engineer. It shows research, projects, work experience and a photo gallery. The site is plain HTML, CSS and a little JavaScript. There is no build step.
 
 ## Pages
 
 | File | What it shows |
 |---|---|
-| `index.html` | Home: short intro, one line of achievements, selected work, news, education, contact |
+| `index.html` | Home: career constellation, CV, interactive projects, interests, news, education and contact |
 | `research.html` | Research projects and course reports |
 | `projects.html` | Industry and personal projects, with animated demos (`js/demo-planz.js`, `js/demo-flows.js`) |
 | `about.html` | Experience (work, education, awards, skills) |
@@ -30,7 +30,7 @@ Then open http://localhost:8000 in a browser. Stop the server with Ctrl+C. Pages
 
 ```
 css/        bootstrap.min.css (grid and utilities) and styles.css (all site styles)
-js/         lightbox.js (photo viewer on the gallery and experience pages)
+js/         cosmic-hero.js and selected-work.js (home), lightbox.js (photo viewer), project demos
 images/     photos, logos and project icons, grouped by page
 favicons/   site icon and web manifest
 reports/    PDF reports linked from the research page

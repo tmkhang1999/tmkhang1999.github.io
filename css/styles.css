@@ -1,4 +1,4 @@
-/* Portfolio stylesheet, v7.0 (warm palette, night only: cosmic trail redesign).
+/* Portfolio stylesheet, v8.0 (indigo night).
    Rules: 5 font sizes and 2 weights site-wide, all set through the tokens below.
    Outfit for everything; JetBrains Mono only for dates (.news-date and friends).
    Old class names are kept so every page keeps working while it is rebuilt. */
@@ -65,37 +65,36 @@
   --dur: 180ms;
 }
 
-/* Night only (Dec 2026): the site is always the cosmic night palette, whatever the
-   visitor's system scheme. These values override the paper tokens above, which stay
-   as a reference for figures and the old light look. */
+/* Indigo night for the portfolio. Product figures keep their own role colours. */
 :root {
   color-scheme: dark;
-  --bg: #1C1A19;           /* warm night */
-  --surface: #262422;
-  --surface-2: #2E2B29;
-  --tint: rgba(247, 243, 237, 0.035);
-  --tint-2: rgba(247, 243, 237, 0.07);
-  --line: rgba(247, 243, 237, 0.13);
-  --outline: rgba(247, 243, 237, 0.55);
-  --ink: #F7F3ED;          /* cream */
-  --text: #E2DCD3;
-  --muted: #B3ABA0;
-  --faint: #A1998E;
-  --accent: #F8B79B;       /* peach reads as text on charcoal */
-  --accent-hi: #FBD3C1;
-  --accent-soft: rgba(248, 183, 155, 0.14);
-  --accent-line: rgba(248, 183, 155, 0.6);
-  --gold: #F7E4A1;
+  --bg: #19182B;
+  --surface: #232239;
+  --surface-2: #2C2B46;
+  --tint: rgba(235, 231, 255, .035);
+  --tint-2: rgba(235, 231, 255, .07);
+  --line: rgba(222, 216, 255, .17);
+  --outline: rgba(222, 216, 255, .55);
+  --ink: #FCF8F1;
+  --text: #E1DEEF;
+  --muted: #B9B7CF;
+  --faint: #AAA8C4;
+  --accent: #C6B9FF;
+  --accent-hi: #E2DAFF;
+  --accent-fill: #C6B9FF;
+  --accent-soft: rgba(198, 185, 255, .14);
+  --accent-line: rgba(198, 185, 255, .6);
+  --on-fill: #19182B;
+  --gold: #FFDB91;
   --infra: #CFC8BE;
   --mark-green: #A7DFC1;
   --mark-purple: #D9CBEF;
   --mark-blue: #B5CDE6;
-  --link-line: rgba(247, 243, 237, 0.4);
-  --nav-bg: rgba(28, 26, 25, 0.92);
-  --shadow-hard: 2px 3px 0 #0E0D0C;
-  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --link-line: rgba(222, 216, 255, .4);
+  --nav-bg: rgba(25, 24, 43, .95);
+  --shadow-hard: 2px 3px 0 #100F20;
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, .35);
 }
-
 /* Phones: titles step down, still the same five steps */
 @media (max-width: 576px) {
   :root {
@@ -1966,7 +1965,7 @@ details.section-toggle > summary:hover .section-label { color: var(--accent); }
 /* ---------- Home hero: cosmic trail (Dec 2026) ----------
    Text on the left, the career route as a flight path between stars on the right.
    The sky is drawn by js/cosmic-hero.js at the panel's pixel size. */
-.hero-cosmic { padding: 88px 0 40px; }
+.hero-cosmic { padding: 24px 0; }
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -1977,30 +1976,17 @@ details.section-toggle > summary:hover .section-label { color: var(--accent); }
 .hero-head .profile-photo { width: 88px; height: 88px; flex: none; }
 .hero-head .hero-name { margin: 0; }
 .hero-head .hero-title { margin: 2px 0 0; }
-.hero-proof { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 8px; }
-/* Block flow, not flex: strong words must stay inline inside the sentence */
-.hero-proof li { position: relative; padding-left: 21px; color: var(--text); }
-.hero-proof li::before {
-  content: ""; position: absolute; left: 0; top: 0.55em; width: 9px; height: 9px; border-radius: 50%;
-  background: var(--peach); box-shadow: 0 0 0 3px var(--accent-soft);
-}
-.hero-proof strong { color: var(--ink); }
-/* Skill keyword first, so a recruiter who only scans still sees what each line is about */
-.hero-proof .kw {
-  display: inline-block; margin-right: 6px; padding: 1px 9px; border-radius: 999px;
-  background: var(--accent-soft); border: 1px solid var(--accent-line);
-  color: var(--ink); font-size: var(--fs-small); font-weight: var(--fw-bold); line-height: 1.6;
-}
 .hero-sky { margin: 0; }
-.hero-sky svg { display: block; width: 100%; aspect-ratio: 1 / 1; max-height: 560px; overflow: hidden; }
+.hero-sky svg { display: block; width: 100%; aspect-ratio: 1.52; max-height: 360px; overflow: hidden; }
 .sky-tip {
   min-height: 3.2em; margin-top: 6px; padding-left: 12px;
   border-left: 2px solid var(--line); color: var(--muted); font-size: var(--fs-small);
   transition: border-color var(--dur), color var(--dur);
 }
-.sky-tip.on { border-left-color: var(--peach); color: var(--ink); }
+.sky-tip.on { border-left-color: var(--gold); color: var(--ink); }
 .sky-stop { cursor: pointer; outline: none; }
-.sky-stop:focus-visible circle:last-of-type { stroke: var(--peach); stroke-width: 3; }
+.sky-stop:focus-visible circle:last-of-type { stroke: var(--gold); stroke-width: 3; }
+.sky-name, .sky-year { paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
 .sky-name { font-family: var(--font); font-size: 15px; font-weight: var(--fw-bold); fill: var(--ink); }
 .sky-top { font-size: 17px; }
 .sky-year { font-family: var(--font-date); font-size: 13px; fill: var(--muted); }
@@ -2010,7 +1996,7 @@ details.section-toggle > summary:hover .section-label { color: var(--accent); }
   .hero-sky svg { aspect-ratio: 4 / 3; }
 }
 @media (max-width: 576px) {
-  .hero-cosmic { padding-top: 76px; }
+  .hero-cosmic { padding-top: 32px; }
   .hero-head .profile-photo { width: 64px; height: 64px; }
   .hero-sky svg { aspect-ratio: 1 / 1; }
   .sky-name { font-size: 13px; }
@@ -2022,3 +2008,86 @@ details.section-toggle > summary:hover .section-label { color: var(--accent); }
 
 /* Wide diagrams in a card thumb: show the whole figure instead of cropping it */
 img.thumb-whole { object-fit: contain !important; background: #242321; }
+
+/* Home: four projects, with the evidence next to each question. */
+.hero-copy .hero-title { color: var(--accent); font-size: var(--fs-card); }
+.hero-copy .hero-bio { max-width: 46ch; color: var(--text); margin: 20px 0 16px; }
+.hero-copy .hero-status { margin-left: 4px; color: var(--muted); }
+.hero-copy .icon-link.primary { border-color: var(--accent); }
+.work-links { display: flex; flex-wrap: wrap; column-gap: 22px; align-items: center; }
+.work-links a, #zoom-pair { font-size: var(--fs-small); font-weight: 700; padding: 10px 0; }
+.work-links a:first-child, #zoom-pair { color: var(--accent); }
+.work-links a:hover, #zoom-pair:hover { color: var(--gold); }
+.social { margin-top: 6px; }
+.social a { text-decoration: none; }
+.social a:hover { text-decoration: underline; }
+#work-title, #personal-title { display: flex; align-items: center; gap: 12px; }
+#work-title::before, #personal-title::before {
+  content: ""; width: 20px; height: 20px; background: var(--gold);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+.feature, .study-pair {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px 5%; border-bottom: 1px solid var(--line); margin-bottom: 32px; padding-bottom: 32px;
+}
+.feature { grid-template-columns: 41% minmax(0, 1fr); align-items: center; }
+.feature:last-of-type { margin-bottom: 8px; }
+.showcase h3 { font-size: var(--fs-section); margin-bottom: 16px; text-wrap: balance; }
+.showcase article p { margin-bottom: 10px; }
+.showcase article strong { color: var(--gold); }
+.orbit-label { font: var(--fs-small)/1.5 var(--font-date); color: var(--accent); }
+.showcase img, .film-slot video { width: 100%; height: auto; display: block; border-radius: var(--radius); }
+.film-slot, .comparison, .portrait-pair {
+  position: relative; border-radius: var(--radius); overflow: hidden; background: var(--surface);
+  outline: 1px solid var(--line);
+}
+.film-slot { aspect-ratio: 16/9; }
+.film-slot:focus-within, .comparison:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+.study-pair article { display: flex; flex-direction: column; }
+.study-pair .work-links { margin-top: auto; }
+.comparison, .portrait-pair { aspect-ratio: 700/428; }
+.comparison img, .portrait-pair img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+.comparison { --pos: 50%; }
+.input-shot { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.comparison input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; }
+.split { position: absolute; inset: 0 auto 0 var(--pos); width: 2px; background: white; }
+.split::after {
+  content: "\2194"; position: absolute; top: 50%; transform: translate(-50%, -50%);
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  color: var(--bg); background: var(--ink); font-size: var(--fs-card); font-weight: bold;
+}
+.media-note { display: flex; gap: 10px; justify-content: space-between; align-items: center; color: var(--muted); font-size: var(--fs-small); min-height: 44px; margin: 0; }
+#zoom-pair { background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; }
+.portrait-pair.zoomed { display: flex; gap: 2px; }
+.portrait-pair.zoomed img { display: none; }
+.portrait-pair.zoomed::before, .portrait-pair.zoomed::after {
+  content: ""; flex: 1; background: url('/images/research/deqa-thumb.jpg?v=2') 9% 34% / 360% auto no-repeat;
+}
+.portrait-pair.zoomed::after { background-position: 80% 34%; }
+.interests { list-style: none; display: grid; grid-template-columns: repeat(9, 1fr); gap: 8px; padding: 0; margin-bottom: 8px; }
+.interests li { text-align: center; color: var(--text); font-size: var(--fs-small); }
+.interests img { display: block; width: min(100%, 90px); height: auto; margin: 0 auto 6px; }
+#off-duty .work-links { justify-content: center; }
+@media (min-width: 768px) and (max-width: 991px) {
+  .hero-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .hero-sky svg { aspect-ratio: 1; }
+  .hero-head .profile-photo { width: 62px; height: 62px; }
+  .hero-copy .hero-title { font-size: var(--fs-body); }
+  .hero-copy .icon-link { padding: 0 9px; }
+  .study-pair h3 { min-height: 2.6em; }
+  .study-pair .orbit-label { min-height: 3em; }
+  .feature .work-links { column-gap: 12px; }
+}
+@media (max-width: 991px) {
+  .interests { grid-template-columns: repeat(3, 1fr); row-gap: 18px; }
+}
+@media (max-width: 767px) {
+  .hero-sky svg { aspect-ratio: 1.16; min-height: 292px; }
+  .hero-copy .hero-title { font-size: var(--fs-body); }
+  .hero-copy .icon-link { padding: 0 9px; }
+  .hero-copy .icon-row { gap: 6px; }
+  .feature, .study-pair { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .study-pair article + article { border-top: 1px solid var(--line); padding-top: 28px; }
+  .showcase .media-note { line-height: 1.4; }
+  .sky-tip { min-height: 4.8em; }
+}

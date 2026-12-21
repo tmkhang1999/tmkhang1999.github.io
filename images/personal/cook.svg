@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img">
+<title>Cooking</title><desc>A small animated illustration of cooking.</desc>
+<style>
+@media (prefers-reduced-motion:no-preference) {
+ .move { transform-box: fill-box; transform-origin: center; animation: tilt 9s ease-in-out infinite; animation-delay: var(--delay); }
+ .up { animation-name: bounce; }
+ .wink { animation-name: blink; }
+ .rise { animation-name: steam; }
+ .turn { animation-name: turn; }
+ @keyframes tilt { 0%,12%,100% {transform: rotate(0)} 3%,9% {transform:rotate(8deg)} 6% {transform:rotate(-8deg)} }
+ @keyframes bounce { 0%,10%,100% {transform:translateY(0)} 3% {transform:translateY(-13px)} 6% {transform:translateY(1px)} 8% {transform:translateY(-5px)} }
+ @keyframes blink { 0%,4%,9%,100% {transform:scaleY(1)} 2%,7% {transform:scaleY(.08)} }
+ @keyframes steam { 0%,13%,100% {opacity:1} 10% {transform:translateY(-9px);opacity:0} 11%{transform:translateY(2px);opacity:0} }
+ @keyframes turn { 0%,100% {transform:rotate(0)} 12%,99% {transform:rotate(360deg)} }
+}
+</style>
+<g stroke="#19182B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<g style="--delay:2s"><g class="move rise" stroke="#FCF8F1" fill="none"><path d="M34 32q-6-4 0-10m16 10q5-4 0-13m16 13q6-4 0-10"/></g>
+<path d="M23 51H11v8h13m53-8h12v8H76" fill="#F9D180"/>
+<path fill="#F4B6CF" d="M20 41h60v20q0 17-17 17H37Q20 78 20 61Z"/>
+<rect x="17" y="37" width="66" height="8" rx="4" fill="#FFF6EA"/><g fill="#19182B" stroke="none"><ellipse cx="40" cy="55" rx="3.3" ry="4.3"/><ellipse cx="60" cy="55" rx="3.3" ry="4.3"/></g><path d="M46 59q4 6 8 0" fill="none" stroke-width="2.5"/><path stroke="#ED8995" stroke-width="4" d="M30 60h4m32 0h4"/></g>
+</g></svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img">
+<title>Astronomy</title><desc>A small animated illustration of astronomy.</desc>
+<style>
+@media (prefers-reduced-motion:no-preference) {
+ .move { transform-box: fill-box; transform-origin: center; animation: tilt 9s ease-in-out infinite; animation-delay: var(--delay); }
+ .up { animation-name: bounce; }
+ .wink { animation-name: blink; }
+ .rise { animation-name: steam; }
+ .turn { animation-name: turn; }
+ @keyframes tilt { 0%,12%,100% {transform: rotate(0)} 3%,9% {transform:rotate(8deg)} 6% {transform:rotate(-8deg)} }
+ @keyframes bounce { 0%,10%,100% {transform:translateY(0)} 3% {transform:translateY(-13px)} 6% {transform:translateY(1px)} 8% {transform:translateY(-5px)} }
+ @keyframes blink { 0%,4%,9%,100% {transform:scaleY(1)} 2%,7% {transform:scaleY(.08)} }
+ @keyframes steam { 0%,13%,100% {opacity:1} 10% {transform:translateY(-9px);opacity:0} 11%{transform:translateY(2px);opacity:0} }
+ @keyframes turn { 0%,100% {transform:rotate(0)} 12%,99% {transform:rotate(360deg)} }
+}
+</style>
+<g stroke="#19182B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<g style="--delay:3s"><g class="move"><circle cx="50" cy="49" r="29" fill="#C6B9FF"/>
+<path d="M22 41Q2 54 9 60C21 73 107 34 90 30Q84 25 74 28" stroke="#FFDB91" stroke-width="5" fill="none"/>
+<g transform="translate(2 5) scale(.93)"><g fill="#19182B" stroke="none"><ellipse cx="40" cy="55" rx="3.3" ry="4.3"/><ellipse cx="60" cy="55" rx="3.3" ry="4.3"/></g><path d="M46 59q4 6 8 0" fill="none" stroke-width="2.5"/><path stroke="#ED8995" stroke-width="4" d="M30 60h4m32 0h4"/></g></g><path fill="#FFDB91" d="M18 10l3 8 8 3-8 3-3 8-3-8-8-3 8-3Zm64 50 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" stroke-width="1.5"/></g>
+</g></svg>

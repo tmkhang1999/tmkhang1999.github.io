@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<title>Which fields need review?</title>
+<desc>Two fields on a drawn sample form. Dose 2 is clear. A batch number with an unclear digit needs human review.</desc>
+<style>
+@media (prefers-reduced-motion:no-preference) {
+ .scan {animation:read 8s ease-in-out infinite}
+ .answer {animation:check 8s ease-out infinite}
+ @keyframes read {0%,8%{transform:translateY(0)} 20%,85%{transform:translateY(78px)} 95%,100%{transform:translateY(0)}}
+ @keyframes check {0%,12%{opacity:.55} 25%,100%{opacity:1}}
+}
+</style>
+<rect width="640" height="360" rx="14" fill="#292743"/>
+<g fill="#FCF8F1" stroke="#151426" stroke-width="3">
+<rect x="42" y="40" width="228" height="280" rx="10"/>
+<rect x="355" y="107" width="245" height="62" rx="10" fill="#BCE3DC"/>
+<rect x="355" y="185" width="245" height="62" rx="10" fill="#FFDB91"/>
+</g>
+<g fill="#19182B" font-size="24" font-weight="600">
+<text x="64" y="83">Sample form</text>
+<text x="64" y="146">Dose</text><text x="64" y="224">Batch</text>
+<g font-family="Georgia,serif" font-size="30" font-style="italic">
+<text x="197" y="149" transform="rotate(-8 197 149)">2</text>
+<text x="156" y="226" transform="rotate(-6 156 226)">B</text>
+<path d="M183 207q10 -10 12 0l-14 16q17 -8 19 -15l-7 17" stroke="#19182B" stroke-width="3" fill="none"/>
+<text x="202" y="225">4</text>
+</g>
+<text x="380" y="147">Dose 2</text>
+<text class="answer" x="380" y="224">Check batch ID</text>
+</g>
+<g stroke="#19182B" opacity=".3" stroke-width="2"><path d="M64 99H248M64 170H248M64 248H248M64 280H201"/></g>
+<g stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4">
+<rect class="scan" x="146" y="110" width="98" height="56" rx="6" stroke="#7462A5"/>
+<path d="M282 138h58l-10 -10m10 10 -10 10M282 216h58l-10 -10m10 10 -10 10" stroke="#C6B9FF"/>
+<path d="M550 138l8 8 17 -18" stroke="#19182B"/>
+</g>
+<text x="355" y="82" font-size="24" fill="#FCF8F1">After the second pass</text>
+</svg>
