@@ -1664,14 +1664,12 @@ main > .container > .page-section:last-child { margin-bottom: 16px; }
   .research-item.is-project .demo { padding: 16px; }
 }
 
-/* Wide screens: text left, demo right. The 770px column leaves 730px inside the
-   padding, so the flow drawings (max 720px) keep their full size. PlanZ has no
-   is-split class and stays full width, because its replay needs the room. */
+/* Keep the copy and demonstration aligned with the PlanZ columns. */
 @media (min-width: 1200px) {
   .research-item.is-project.is-split {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 770px;
-    column-gap: 36px;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 24px;
     align-items: start;
   }
   .research-item.is-project.is-split .demo { padding: 20px; }
@@ -1861,34 +1859,22 @@ details.section-toggle > summary:hover .section-label { color: var(--accent); }
 }
 
 /* PlanAsk: results remain easy to scan, with methods and limits beside them. */
-.project-metrics {
+.benchmarks {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-  margin: 16px 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  padding: 18px 0;
+  border-block: 1px solid var(--line);
 }
-.project-metrics > div {
-  min-width: 0;
-  padding: 9px 11px;
-  border: 1px solid var(--line);
-  border-top: 3px solid var(--lavender);
-  border-radius: var(--radius);
-  background: var(--surface);
+.benchmarks h3 { font-size: var(--fs-body); margin: 0 0 6px; }
+.benchmarks strong { color: var(--gold); }
+.benchmarks p { margin: 0; color: var(--text); text-wrap: pretty; }
+@media (max-width: 767px) {
+  .benchmarks { grid-template-columns: 1fr; gap: 16px; }
 }
-.project-metrics > div:nth-child(2) { border-top-color: var(--mint); }
-.project-metrics > div:nth-child(3) { border-top-color: var(--butter); }
-.project-metrics > div:nth-child(4) { border-top-color: var(--peach); }
-.project-metrics dt { color: var(--muted); font-size: var(--fs-small); line-height: 1.25; }
-.project-metrics dd { margin: 4px 0 0; color: var(--ink); font-size: var(--fs-body); font-weight: var(--fw-bold); line-height: 1.2; }
-.project-metrics dd span { display: block; color: var(--muted); font-size: var(--fs-small); font-weight: var(--fw-regular); line-height: 1.25; }
 .project-evidence { margin: 0 0 10px; padding-left: 20px; color: var(--text); }
 .project-evidence li { margin-bottom: 8px; line-height: var(--lh-body); }
 .project-evidence strong { color: var(--ink); }
-.project-limits { margin: 0 0 18px; color: var(--muted); font-size: var(--fs-small); line-height: 1.5; }
-@media (max-width: 767px) {
-  .project-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
 /* Keep the PlanAsk overview short so the next project is visible sooner. */
 .project-deep-dive { width: 100%; }
 .project-deep-dive > summary {
@@ -1918,28 +1904,33 @@ details.section-toggle > summary:hover .section-label { color: var(--accent); }
   color: var(--ink); font-size: var(--fs-small); text-decoration: none;
 }
 .project-index a:hover, .project-index a:focus-visible { border-color: var(--ink); text-decoration: underline; }
-.research-item.is-project { scroll-margin-top: 72px; }
+.work-page { padding-top: 34px; }
+.work-page .page-lede { margin-bottom: 16px; }
+.work-page .project-index { margin-bottom: 2px; }
 .diagram-key { margin-bottom: 12px; color: var(--muted); font-size: var(--fs-small); }
 .diagram-key > summary { cursor: pointer; min-height: 28px; }
 .diagram-key .role-key { margin: 10px 0 0; }
 @media (max-width: 576px) {
-  .project-index { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 5px; }
-  .project-index a { flex: 0 0 auto; }
+  .work-page { padding-top: 24px; }
+  .project-index { gap: 6px; }
+  .project-index a { padding-inline: 9px; }
+  .work-page .research-item { padding-block: 22px; }
 }
 
 /* PlanAsk overview: explanation and a small pipeline share one row. */
 .planz-preview {
-  display: block; margin: 0; min-width: 0; padding: 14px;
+  display: block; margin: 0; min-width: 0;
   border: 1.5px solid var(--outline); border-radius: var(--radius);
   box-shadow: var(--shadow-hard); background: var(--surface);
 }
 .planz-preview a { display: block; }
-.planz-preview img { display: block; width: 100%; height: auto; }
+.planz-preview { padding: clamp(16px, 2vw, 26px); }
+.planz-preview blockquote { color: var(--ink); font-size: var(--fs-card); line-height: 1.3; font-weight: 600; margin: 10px 0 20px; }
+.planz-preview .research-meta, .planz-preview strong { color: var(--accent); }
+.planz-preview .budget-track { height: 7px; background: linear-gradient(to right, var(--accent) 53.1%, var(--line) 53.1%); border-radius: 6px; margin: 7px 0; }
+.budget-track + p { color: var(--muted); font-size: var(--fs-small); }
+.planz-preview .spend { font-size: var(--fs-body); }
 .planz-preview figcaption { margin-top: 8px; color: var(--muted); font-size: var(--fs-small); }
-.planz-example { margin-bottom: 12px; padding: 10px 12px; border-left: 3px solid var(--accent); background: var(--surface); }
-.planz-example-label { color: var(--muted); font-size: var(--fs-small); font-weight: var(--fw-bold); }
-.planz-example p { margin: 3px 0; color: var(--ink); font-size: var(--fs-body); font-weight: var(--fw-bold); line-height: 1.3; }
-.planz-example-note { color: var(--muted); font-size: var(--fs-small); line-height: 1.35; }
 @media (min-width: 992px) {
   .research-item.is-project.is-planz {
     display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -1947,10 +1938,10 @@ details.section-toggle > summary:hover .section-label { color: var(--accent); }
   }
   .research-item.is-planz .research-content { max-width: none; }
   .research-item.is-planz .planz-preview { display: block; }
-  .research-item.is-planz .project-metrics,
+  .research-item.is-planz .benchmarks,
   .research-item.is-planz .project-deep-dive { grid-column: 1 / -1; }
 }
-.research-item.is-planz .project-metrics { margin: 0; }
+
 
 
 /* Direct links into the long experience timeline. */
@@ -2176,4 +2167,27 @@ img.thumb-whole { object-fit: contain !important; background: #242321; }
 #room-switch, #zoom-pair { flex: 0 0 auto; }
 @media (max-width: 380px) {
   .media-note { flex-wrap: wrap; gap: 0 10px; }
+}
+
+/* Research previews use the original comparison photographs. */
+.room-preview { position: relative; --pos: 50%; }
+.room-preview::after {
+  content: ""; position: absolute; inset: 0 auto 0 50%;
+  border-left: 2px solid white;
+}
+.portrait-preview { display: flex; height: 100%; gap: 2px; }
+.portrait-preview img { width: calc(50% - 1px); }
+.study-details summary { color: var(--accent); cursor: pointer; padding: 8px 0; }
+.research-heading { text-wrap: balance; }
+.research-item:not(.is-project) .research-content { max-width: 74ch; }
+.research-item:not(.is-project) .research-meta { color: var(--accent); }
+@media (min-width: 992px) {
+  .research-item:not(.is-project) .research-thumb { width: 31%; height: auto; aspect-ratio: 700/428; }
+}
+@media (max-width: 640px) {
+  .research-item:not(.is-project) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .research-item:not(.is-project) .research-content { display: contents; }
+  .research-item:not(.is-project) .research-meta { grid-row: 1; margin: 0; }
+  .research-item:not(.is-project) .research-heading { grid-row: 2; margin: 0; }
+  .research-item:not(.is-project) .research-body { margin: 0; }
 }

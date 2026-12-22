@@ -24,7 +24,7 @@
 
   <!-- Bootstrap CSS only for the grid, navbar and utility classes; no Bootstrap JS or jQuery is needed -->
   <link href="/css/bootstrap.min.css?v=1.1" rel="stylesheet">
-  <link href="/css/styles.css?v=8.5" rel="stylesheet">
+  <link href="/css/styles.css?v=8.6" rel="stylesheet">
   <script src="https://kit.fontawesome.com/fa08c37f04.js" crossorigin="anonymous" defer></script>
   <link href="/css/demo-planz.css?v=4" rel="stylesheet">
   <link href="/css/demo-flows.css?v=4" rel="stylesheet">
@@ -47,38 +47,24 @@
   </nav>
 
   <main id="main" tabindex="-1">
-  <div class="container page-wrap">
+  <div class="container page-wrap work-page">
 
     <h1 class="page-title">Projects</h1>
-    <p class="page-lede">At Vitex, I built tools that help teams plan events, query project data, digitise handwritten forms and shortlist candidates.</p>
+    <p class="page-lede">I build AI tools for event planning, handwritten records and candidate search.</p>
     <nav class="project-index" aria-label="Jump to a project">
-      <a href="#planz">AI agents &amp; RAG</a>
+      <a href="#planz">Event agents &amp; SQL</a>
       <a href="#ocr">Medical OCR</a>
       <a href="#cv-jd">CV matching</a>
-      <a href="#viettel">Model serving</a>
-      <a href="#pionero">Face attendance</a>
+      <a href="#earlier">Earlier work</a>
     </nav>
-    <details class="diagram-key">
-      <summary>Diagram colour key</summary>
-      <p class="role-key" aria-label="Colour key for the diagrams">
-        <span class="role-chip r-model">Model step</span>
-        <span class="role-chip r-code">Code or data</span>
-        <span class="role-chip r-out">Output</span>
-        <span class="role-chip r-note">A person or a caution</span>
-        <span class="role-chip r-infra">Queue, storage, camera</span>
-      </p>
-    </details>
-
     <div class="research-list">
 
       <article class="research-item is-project is-planz" id="planz">
         <div class="research-content">
-          <p class="research-meta">Vitex Software &middot; Multi-agent systems and RAG</p>
+          <p class="research-meta">Vitex Software · LangGraph · RAG · OpenAI API</p>
           <h2 class="research-heading plain">PlanZ · Multi-agent event planning and text-to-SQL</h2>
-          <p class="research-body">I led AI development for PlanZ. LangGraph coordinates agents that turn an event brief into a schedule and budget. Retrieval helps planners find suppliers.</p>
-          <p class="research-body">The first backend handled hundreds of requests a day. Staff feedback and LangSmith traces helped me identify failed runs. With structured outputs and retries, the estimated share of runs that failed fell from 15% to 5%.</p>
-          <p class="research-body">With PlanAsk, teams can query tasks, deadlines and expenses directly from the event database. I built this English and Vietnamese chat assistant around <strong>gpt-6-luna via the OpenAI API</strong>. Code resolves names and checks read-only SQL against the current event.</p>
-          <p class="project-limits">In the first run on a new simulated event, LLM reviewers graded 288 of 360 replies correct. The assistant stated 31 wrong answers as fact. The speed and token costs below come from a separate 120-message run shown in the demo.</p>
+          <p class="research-body">I led development of the AI backend. LangGraph agents turn an event brief into a schedule and budget. Retrieval helps planners find suppliers.</p>
+          <p class="research-body">I built <strong>PlanAsk</strong> so teams can ask about deadlines, owners and spending in English or Vietnamese. It checks read-only SQL against the current event before running it.</p>
           <p class="research-links">
             <a href="https://www.planz.ai/en/" class="research-link" target="_blank" rel="noopener"><i class="fas fa-globe" aria-hidden="true"></i>PlanZ</a>
             <a href="/planask/" class="research-link"><i class="fas fa-play-circle" aria-hidden="true"></i>Watch demo</a>
@@ -87,29 +73,31 @@
           </p>
         </div>
         <figure class="planz-preview">
-          <div class="planz-example" aria-label="Scripted PlanAsk example">
-            <span class="planz-example-label">Example question</span>
-            <p>“What have I got due next week on production?”</p>
-            <span class="planz-example-note">PlanAsk grounds “next week” and “production” in the event data, checks the query, then answers from the returned tasks.</span>
-          </div>
-          <a href="images/projects/planask-pipeline.svg?v=2" aria-label="Open the PlanAsk pipeline diagram">
-            <img src="images/projects/planask-pipeline.svg?v=2" width="990" height="400" alt="A question goes through code-based grounding, one model decision, a guarded query and a checked answer" loading="lazy">
-          </a>
-          <figcaption>This example shows how PlanAsk checks a query. Open the replay below to follow each step.</figcaption>
+          <p class="research-meta">PlanAsk · Recorded test conversation</p>
+          <blockquote>“How much have we spent on stage, sound, lights and LED altogether vs budget?”</blockquote>
+          <div class="spend"><span>148.6M VND spent</span><strong>53.1%</strong></div>
+          <div class="budget-track" aria-hidden="true"></div>
+          <p>131.4M VND left of the 280M VND budget</p>
+          <figcaption><a href="/planask/#interactive-demo">Replay the database query &rarr;</a></figcaption>
         </figure>
-          <dl class="project-metrics" aria-label="PlanAsk evaluation and operating metrics">
-            <div><dt>Development set</dt><dd>89% <span>right, 250 messages</span></dd></div>
-            <div><dt>New test event</dt><dd>80% <span>right, 360 messages</span></dd></div>
-            <div><dt>Model tokens</dt><dd>$1.04 <span>per 1,000 messages, estimated</span></dd></div>
-            <div><dt>Response time</dt><dd>5.6 s <span>median, demo test</span></dd></div>
-          </dl>
+        <div class="benchmarks">
+          <section>
+            <h3>Answer quality · New simulated event</h3>
+            <p><strong>80% correct</strong> · LLM reviewers accepted 288 of 360 replies on the first run. The agent stated 31 wrong answers as fact.</p>
+          </section>
+          <section>
+            <h3>Speed and cost · 120-message demo test</h3>
+            <p><strong>5.6 s</strong> median reply · <strong>$1.04</strong> estimated model cost per 1,000 messages on gpt-6-luna, excluding embeddings and hosting.</p>
+          </section>
+        </div>
         <details class="project-deep-dive">
-          <summary>Evaluation, safeguards &amp; interactive demo</summary>
+          <summary>Evaluation, SQL checks and interactive demo</summary>
           <div class="project-deep-content">
             <ul class="project-evidence">
-              <li><strong>Evaluation.</strong> I built repeatable development and separate-event test sets, then used two LLM reviewers per answer with a written rubric and a third when they disagreed. Cost was measured on gpt-6-luna and excludes embeddings.</li>
-              <li><strong>Observability.</strong> I used LangSmith to trace V1 failures; V2 records model steps, code checks, errors, latency, tokens, estimated cost and user feedback.</li>
-              <li><strong>Guardrails.</strong> Model-written SQL is limited to one read-only query on project-scoped views. The chat asks when a name is ambiguous and checks rows before answering.</li>
+              <li>I tuned the agent on 250 messages, where it scored 89%. Two LLM reviewers graded each test reply against a rubric. A third resolved disagreements.</li>
+              <li>Reviewers graded 96 of the 120 demo replies correct. I used the token rates at the time of that run to estimate cost.</li>
+              <li><a href="images/projects/planask-pipeline.svg?v=2">View the SQL workflow</a>. PlanAsk asks for clarification when names overlap. It accepts a single read-only query on event-specific views and checks the returned rows before answering.</li>
+              <li>On the original production backend, LangSmith traces and staff feedback guided fixes that reduced estimated run failures from 15% to 5%. This measures execution failures. The newer version logs each check, latency, cost and user feedback.</li>
             </ul>
             <div class="demo" data-demo="planz">
               <a href="images/projects/planask-pipeline.svg?v=2" class="research-thumb"><img src="images/projects/planask-pipeline.svg?v=2" data-full="images/projects/planask-pipeline.svg?v=2" data-group="projects" data-caption="PlanAsk: how one chat message is answered" width="990" height="400" alt="Pipeline of the PlanAsk chat: a message goes through grounding in code, then one model call picks a query spec, model-written SQL, a question back or a plain reply. Model SQL passes a guard; the query runs on project-scoped views and the rows are checked before the answer." loading="lazy"></a>
@@ -120,9 +108,10 @@
 
       <article class="research-item is-project is-split" id="ocr">
         <div class="research-content">
-          <p class="research-meta">Vitex Software, 2025</p>
+          <p class="research-meta">Vitex Software · 2025</p>
           <h2 class="research-heading plain">OCR for handwritten vaccination records</h2>
-          <p class="research-body">Staff used to retype 14 fields per Japanese vaccination form. I fine-tuned Qwen3-VL-8B with LoRA and served it with vLLM. The pipeline reads about <strong>2,000 forms an hour</strong> with at least <strong>92% field accuracy</strong>. It checks uncertain fields again and sends unresolved entries to staff for review.</p>
+          <p class="research-body">Staff used to retype 14 fields per Japanese form. I fine-tuned Qwen3-VL-8B with LoRA and served it with vLLM. A second pass checks uncertain fields and sends unresolved entries to staff.</p>
+          <p class="research-body">The pipeline processes <strong>about 2,000 forms an hour</strong> with <strong>at least 92% field accuracy</strong>.</p>
           <p class="research-links">
             <a href="/about.html#vitex" class="research-link"><i class="fas fa-briefcase" aria-hidden="true"></i>Details</a>
           </p>
@@ -134,9 +123,9 @@
 
       <article class="research-item is-project is-split" id="cv-jd">
         <div class="research-content">
-          <p class="research-meta">Vitex Software, 2025</p>
-          <h2 class="research-heading plain">CV-JD Matching: a tool that helps HR shortlist candidates</h2>
-          <p class="research-body">HR staff had to read many CVs for each job, so shortlisting was slow. I built a tool that ranks CVs with meaning-based search and rule checks, and HR used it to shortlist the <strong>top 10</strong> candidates per role.</p>
+          <p class="research-meta">Vitex Software · 2025</p>
+          <h2 class="research-heading plain">Matching CVs to job descriptions</h2>
+          <p class="research-body">I combined semantic search with job-specific rules to rank applications. Recruiters used the ranking to shortlist the <strong>top 10 candidates per role</strong>.</p>
           <p class="research-links">
             <a href="https://github.com/tmkhang1999/CV-JD-Matching" class="research-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>Code</a>
           </p>
@@ -146,11 +135,27 @@
         </div>
       </article>
 
+    </div>
+
+    <details class="diagram-key">
+      <summary>Diagram colour key</summary>
+      <p class="role-key" aria-label="Colour key for the diagrams">
+        <span class="role-chip r-model">Model step</span>
+        <span class="role-chip r-code">Code or data</span>
+        <span class="role-chip r-out">Output</span>
+        <span class="role-chip r-note">A person or a caution</span>
+        <span class="role-chip r-infra">Queue, storage, camera</span>
+      </p>
+    </details>
+
+    <details class="section-toggle section-gap" id="earlier">
+      <summary><h2 class="section-label">Earlier work · 2021–23</h2></summary>
+      <div class="research-list">
       <article class="research-item is-project is-split" id="viettel">
         <div class="research-content">
           <p class="research-meta">Viettel High Tech, May to Aug 2023</p>
-          <h2 class="research-heading plain">Viettel model serving: more face-recognition work per machine</h2>
-          <p class="research-body">Face-recognition serving needed more throughput from each machine. I prototyped serving with NVIDIA Triton and Kubernetes, and dynamic batching handled <strong>about 3x</strong> more work in internal tests.</p>
+          <h2 class="research-heading plain">Face recognition model serving</h2>
+          <p class="research-body">I prototyped a serving pipeline using NVIDIA Triton and Kubernetes. Dynamic batching delivered <strong>about 3× the throughput</strong> per machine in internal tests.</p>
           <p class="research-links">
             <a href="/about.html#viettel" class="research-link"><i class="fas fa-briefcase" aria-hidden="true"></i>Details</a>
           </p>
@@ -163,8 +168,8 @@
       <article class="research-item is-project is-split" id="pionero">
         <div class="research-content">
           <p class="research-meta">Pionero, Jun to Dec 2021</p>
-          <h2 class="research-heading plain">Pionero attendance: checking in at the office by face</h2>
-          <p class="research-body">Staff waited in line to check in at the office. In a 7-person Scrum team, I built face-recognition attendance on the existing office cameras, and check-in waiting time fell by <strong>70%</strong>.</p>
+          <h2 class="research-heading plain">Office check-in with existing cameras</h2>
+          <p class="research-body">In a seven-person team, I built face recognition for office attendance using the existing cameras. Check-in wait times fell by <strong>70%</strong>.</p>
           <p class="research-links">
             <a href="/about.html#pionero" class="research-link"><i class="fas fa-briefcase" aria-hidden="true"></i>Details</a>
           </p>
@@ -174,26 +179,24 @@
         </div>
       </article>
 
-    </div>
-
-    <details class="section-toggle section-gap" id="earlier">
-      <summary><h2 class="section-label"><span class="emo" aria-hidden="true">&#x1F5C2;</span> Earlier work</h2></summary>
+      </div>
+      <h3>Other projects</h3>
       <ul class="plain-list">
-        <li class="has-icon"><span class="list-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 7V3h4M18 3h4v4M22 17v4h-4M6 21H2v-4"/><path d="M5 15v-2.5L7 9h10l2 3.5V15z"/><circle cx="8.5" cy="15.5" r="1.5"/><circle cx="15.5" cy="15.5" r="1.5"/></svg></span><div><span class="list-date">Oct 2023</span><strong>Intelligent Traffic System</strong>: finds, counts and tracks vehicles in video, estimates their speed and reads licence plates.
+        <li class="has-icon"><span class="list-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 7V3h4M18 3h4v4M22 17v4h-4M6 21H2v-4"/><path d="M5 15v-2.5L7 9h10l2 3.5V15z"/><circle cx="8.5" cy="15.5" r="1.5"/><circle cx="15.5" cy="15.5" r="1.5"/></svg></span><div><span class="list-date">Oct 2023</span><strong>Intelligent Traffic System</strong> · finds, counts and tracks vehicles in video, estimates their speed and reads licence plates.
           <span class="inline-links"><a href="https://github.com/tmkhang1999/YOLOv8-DeepSORT-PaddleOCR-Supervision-Vehicle-Management-System" class="research-link" target="_blank" rel="noopener" aria-label="Code for Intelligent Traffic System"><i class="fab fa-github" aria-hidden="true"></i>Code</a></span></div></li>
-        <li class="has-icon"><span class="list-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 9h11v5.5A4.5 4.5 0 0 1 11.5 19h-2A4.5 4.5 0 0 1 5 14.5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8.5 3.5c-.8.8.8 1.7 0 2.5M12.5 3.5c-.8.8.8 1.7 0 2.5"/></svg></span><div><span class="list-date">Jun 2023</span><strong>Starbucks Customer Behaviors</strong>: studies rewards app data to find what makes customers respond to offers.
+        <li class="has-icon"><span class="list-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 9h11v5.5A4.5 4.5 0 0 1 11.5 19h-2A4.5 4.5 0 0 1 5 14.5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8.5 3.5c-.8.8.8 1.7 0 2.5M12.5 3.5c-.8.8.8 1.7 0 2.5"/></svg></span><div><span class="list-date">Jun 2023</span><strong>Starbucks Customer Behaviors</strong> · compares offer response rates across groups of rewards app users.
           <span class="inline-links"><a href="https://github.com/tmkhang1999/Starbuck-Capstone" class="research-link" target="_blank" rel="noopener" aria-label="Code for Starbucks Customer Behaviors"><i class="fab fa-github" aria-hidden="true"></i>Code</a> <a href="https://medium.com/@khangtm99/exploring-starbuckss-customer-behaviors-for-deeper-insights-823da0505e89" class="research-link" target="_blank" rel="noopener" aria-label="Article for Starbucks Customer Behaviors"><i class="fab fa-medium" aria-hidden="true"></i>Article</a></span></div></li>
-        <li class="has-icon"><span class="list-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5h12v8H8l-3 3v-3H3z"/><path d="M6 8.5h6"/><path d="M15 12l3 3"/><rect x="17" y="15" width="4" height="4" rx="1"/><path d="M15 9h2.5"/><rect x="17.5" y="7" width="4" height="4" rx="1"/></svg></span><div><span class="list-date">Mar 2023</span><strong>Disaster Response</strong>: sorts disaster messages into categories so they reach the right relief agency.
+        <li class="has-icon"><span class="list-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5h12v8H8l-3 3v-3H3z"/><path d="M6 8.5h6"/><path d="M15 12l3 3"/><rect x="17" y="15" width="4" height="4" rx="1"/><path d="M15 9h2.5"/><rect x="17.5" y="7" width="4" height="4" rx="1"/></svg></span><div><span class="list-date">Mar 2023</span><strong>Disaster Response</strong> · classifies emergency messages by the type of assistance requested.
           <span class="inline-links"><a href="https://github.com/tmkhang1999/Disaster-Emergency-Response" class="research-link" target="_blank" rel="noopener" aria-label="Code for Disaster Response"><i class="fab fa-github" aria-hidden="true"></i>Code</a></span></div></li>
-        <li class="has-icon"><span class="list-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4l6 6"/><path d="M17 7l-2.5 2.5"/><path d="M15.5 8.5L7 17l-3 .5.5-3L13 6z"/><path d="M4.5 19.5L3 21"/><path d="M9.5 10.5l1.5 1.5M7.5 12.5l1.5 1.5"/></svg></span><div><span class="list-date">Mar 2023</span><strong>Vaccine Analytics</strong>: links vaccines, patients and reported symptoms in the public VAERS data.
+        <li class="has-icon"><span class="list-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4l6 6"/><path d="M17 7l-2.5 2.5"/><path d="M15.5 8.5L7 17l-3 .5.5-3L13 6z"/><path d="M4.5 19.5L3 21"/><path d="M9.5 10.5l1.5 1.5M7.5 12.5l1.5 1.5"/></svg></span><div><span class="list-date">Mar 2023</span><strong>Vaccine Analytics</strong> · explores patterns in vaccine and symptom reports from VAERS.
           <span class="inline-links"><a href="https://github.com/tmkhang1999/1990-2023-Vaccine-Analytics" class="research-link" target="_blank" rel="noopener" aria-label="Code for Vaccine Analytics"><i class="fab fa-github" aria-hidden="true"></i>Code</a></span></div></li>
-        <li class="has-icon"><span class="list-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></span><div><span class="list-date">Feb 2023</span><strong>Airbnb Analytics</strong>: studies the 2022 New York City Airbnb market, including popularity, prices and tourist behaviour.
+        <li class="has-icon"><span class="list-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></span><div><span class="list-date">Feb 2023</span><strong>Airbnb Analytics</strong> · compares 2022 New York City listings by price and popularity.
           <span class="inline-links"><a href="https://github.com/tmkhang1999/2022-NYC-Airbnb-Analytics" class="research-link" target="_blank" rel="noopener" aria-label="Code for Airbnb Analytics"><i class="fab fa-github" aria-hidden="true"></i>Code</a> <a href="https://medium.com/@khangtm99/2022-nyc-airbnb-analytics-9055288b1de9" class="research-link" target="_blank" rel="noopener" aria-label="Article for Airbnb Analytics"><i class="fab fa-medium" aria-hidden="true"></i>Article</a></span></div></li>
-        <li class="has-icon"><span class="list-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 16a4 4 0 0 1-.4-8A5.5 5.5 0 0 1 17 7.5a3.5 3.5 0 0 1 .5 8.5z"/><path d="M8.5 19.5l-.8 1.5M12.5 19.5l-.8 1.5M16.5 19.5l-.8 1.5"/></svg></span><div><span class="list-date">Oct to Nov 2022</span><strong>Weather Poller</strong>: collects weather data on a schedule, stores it in DynamoDB and serves it through a REST API on AWS.
+        <li class="has-icon"><span class="list-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 16a4 4 0 0 1-.4-8A5.5 5.5 0 0 1 17 7.5a3.5 3.5 0 0 1 .5 8.5z"/><path d="M8.5 19.5l-.8 1.5M12.5 19.5l-.8 1.5M16.5 19.5l-.8 1.5"/></svg></span><div><span class="list-date">Oct to Nov 2022</span><strong>Weather Poller</strong> · collects weather data on a schedule, stores it in DynamoDB and serves it through a REST API on AWS.
           <span class="inline-links"><a href="https://github.com/tmkhang1999/ktran2-agent" class="research-link" target="_blank" rel="noopener" aria-label="Agent code for Weather Poller"><i class="fab fa-github" aria-hidden="true"></i>Agent code</a> <a href="https://github.com/tmkhang1999/ktran2-server" class="research-link" target="_blank" rel="noopener" aria-label="Server code for Weather Poller"><i class="fab fa-github" aria-hidden="true"></i>Server code</a></span></div></li>
-        <li class="has-icon"><span class="list-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v10M5 17v-4h14v4"/></svg></span><div><span class="list-date">Feb to May 2022</span><strong>Family Tree</strong>: a web app for making and sharing family trees, with sign-in and a REST API.
+        <li class="has-icon"><span class="list-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v10M5 17v-4h14v4"/></svg></span><div><span class="list-date">Feb to May 2022</span><strong>Family Tree</strong> · a web app for making and sharing family trees, with sign-in and a REST API.
           <span class="inline-links"><a href="https://github.com/tmkhang1999/Family-Tree" class="research-link" target="_blank" rel="noopener" aria-label="Code for Family Tree"><i class="fab fa-github" aria-hidden="true"></i>Code</a></span></div></li>
-        <li class="has-icon"><span class="list-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 7V3h4M18 3h4v4M22 17v4h-4M6 21H2v-4"/><circle cx="12" cy="12" r="5.5"/><path d="M10 10.5v.01M14 10.5v.01"/><path d="M9.8 13.5a2.8 2.8 0 0 0 4.4 0"/></svg></span><div><span class="list-date">Apr to May 2022</span><strong>Face Emotion Recognition</strong>: finds faces in live video and classifies the emotion on each one.
+        <li class="has-icon"><span class="list-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 7V3h4M18 3h4v4M22 17v4h-4M6 21H2v-4"/><circle cx="12" cy="12" r="5.5"/><path d="M10 10.5v.01M14 10.5v.01"/><path d="M9.8 13.5a2.8 2.8 0 0 0 4.4 0"/></svg></span><div><span class="list-date">Apr to May 2022</span><strong>Face Emotion Recognition</strong> · detects faces in live video and classifies facial expressions.
           <span class="inline-links"><a href="https://github.com/tmkhang1999/Face-Emotion-Recognition" class="research-link" target="_blank" rel="noopener" aria-label="Code for Face Emotion Recognition"><i class="fab fa-github" aria-hidden="true"></i>Code</a></span></div></li>
       </ul>
     </details>
@@ -208,6 +211,20 @@
       <a class="link-text" href="mailto:khangtm99@gmail.com">Email</a>
     </p>
   </footer>
+  <script>
+    // Open the archive for old project links and the page index.
+    const archive = document.getElementById('earlier');
+    function showLinkedProject() {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target && archive.contains(target)) {
+        archive.open = true;
+        target.scrollIntoView();
+      }
+    }
+    window.addEventListener('hashchange', showLinkedProject);
+    document.querySelector('a[href="#earlier"]').addEventListener('click', () => { archive.open = true; });
+    showLinkedProject();
+  </script>
   <script src="/js/lightbox.js"></script>
   <script src="/js/demo-planz.js?v=4" defer></script>
   <script src="/js/demo-flows.js?v=4" defer></script>
