@@ -24,7 +24,7 @@
 
   <!-- Bootstrap CSS only for the grid, navbar and utility classes; no Bootstrap JS or jQuery is needed -->
   <link href="/css/bootstrap.min.css?v=1.1" rel="stylesheet">
-  <link href="/css/styles.css?v=8.3" rel="stylesheet">
+  <link href="/css/styles.css?v=8.4" rel="stylesheet">
   <script src="https://kit.fontawesome.com/fa08c37f04.js" crossorigin="anonymous" defer></script>
 </head>
 
@@ -48,7 +48,7 @@
   <div class="container page-wrap">
 
     <h1 class="page-title">Research</h1>
-    <p class="page-lede">My research spans image formation, visual quality and generative models. I care about how we test whether an output can be trusted.</p>
+    <p class="page-lede">I study what image models preserve, what they lose and what they memorise. I test those questions against changes in lighting, expert ratings and images the models have never seen.</p>
 
     <div class="research-list">
 
@@ -58,8 +58,10 @@
         </a>
         <div class="research-content">
           <p class="research-meta">MSc thesis, University of Amsterdam with 3DUniversum, 2026</p>
-          <h2 class="research-heading"><a href="https://tmkhang1999.github.io/CIAI/" class="research-title" target="_blank" rel="noopener">CIAI: a vision model that keeps surface brightness steady when the light changes</a></h2>
-          <p class="research-body">A photo mixes an object’s own surface with the light and shadow on it, and a single photo cannot reliably separate the two. This began with image enhancement for 3DUniversum. I trained an intrinsic image decomposition model on paired views of the same scene under different lighting so the predicted material stays consistent. In a matched ablation, material-luminance variation fell by <strong>39%</strong>, with lower albedo error.</p>
+          <h2 class="research-heading"><a href="https://tmkhang1999.github.io/CIAI/" class="research-title" target="_blank" rel="noopener">How can an editor brighten a room and keep dark objects dark?</a></h2>
+          <p class="research-body">At 3DUniversum, the problem was uneven lighting in real estate photos. Brightening the whole image can turn a black lamp grey. In <a href="/images/research/ciai-enhance.jpg">this example</a>, editing the estimated lighting softens the shadow while keeping the lamp dark.</p>
+          <p class="research-body">I developed <strong>Cross-Illumination Albedo Invariance (CIAI)</strong>, a training method for separating surface colour from lighting. During training, the model sees the same scene under two lights. It must predict consistent surface colours and explain the brightness change through shading. At inference it needs one photo.</p>
+          <p class="research-body">On 30 held-out scenes, adding these training constraints reduced variation in estimated surface brightness by <strong>28% and 39%</strong> in two matched comparisons. A consistent estimate can still have the wrong colour. On a separate benchmark of rendered scenes, albedo error fell by 14% and 7%, respectively.</p>
           <p class="research-links">
             <a href="https://tmkhang1999.github.io/CIAI/" class="research-link" target="_blank" rel="noopener"><i class="fas fa-globe" aria-hidden="true"></i>Page</a>
             <a href="https://github.com/tmkhang1999/CIAI" class="research-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>Code</a>
@@ -73,12 +75,12 @@
           <img src="images/research/deqa-thumb.jpg?v=2" width="700" height="428" alt="Two versions of one portrait from the paper's Figure 1: more texture and more noise on the left, less noise and less texture on the right" loading="lazy">
         </a>
         <div class="research-content">
-          <p class="research-meta">DXOMARK, 2025. Best Student Paper, EI 2026</p>
-          <h2 class="research-heading"><a href="https://library.imaging.org/ei/articles/38/12/GENAI-179" class="research-title" target="_blank" rel="noopener">DXOMARK paper: scoring portrait noise and texture one by one</a></h2>
-          <p class="research-body">A portrait can have little noise and still lose texture, so an overall quality score hides what changed. At DXOMARK, I adapted DeQA-Score, a vision-language model for image quality, to rate these attributes separately and compared the predictions with expert judgements. Rank correlations reached <strong>0.91 and 0.93 across noise and texture</strong>. I co-authored the resulting paper, which won Best Student Paper at EI 2026.</p>
+          <p class="research-meta">DXOMARK, 2025 · Published at Electronic Imaging 2026</p>
+          <h2 class="research-heading"><a href="https://library.imaging.org/ei/articles/38/12/GENAI-179" class="research-title" target="_blank" rel="noopener">How much skin detail does a camera lose when it removes noise?</a></h2>
+          <p class="research-body">A camera team comparing two processing settings needs to see what each one trades away. For my first paper, I helped design expert comparisons at DXOMARK and fine-tuned DeQA-Score to rate noise and texture separately. Rank correlations with expert ratings reached <strong>0.91 for noise</strong> and <strong>0.93 for texture</strong>.</p>
           <p class="research-links">
             <a href="https://library.imaging.org/ei/articles/38/12/GENAI-179" class="research-link" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i>Paper</a>
-            <a href="images/research/ei2026-award.jpg" class="research-link"><i class="fas fa-award" aria-hidden="true"></i>Certificate</a>
+            <a href="images/research/ei2026-award.jpg" class="research-link"><i class="fas fa-award" aria-hidden="true"></i>Best Student Paper</a>
           </p>
         </div>
       </article>
@@ -88,9 +90,9 @@
           <img src="images/research/cfm-collapse-thumb2.jpg" width="700" height="428" alt="Completions of two masked CIFAR-10 images: different early in training (left), identical and equal to a training image late in training (right)" loading="lazy">
         </a>
         <div class="research-content">
-          <p class="research-meta">With Khoi Tran, joint first authors, 2026. Two papers in preparation, for ICML 2027 and NeurIPS 2027</p>
-          <h2 class="research-heading"><a href="https://github.com/KhoiTrant68/cfm-collapse" class="research-title" target="_blank" rel="noopener">Memorisation in image generators: when do they copy their training images?</a></h2>
-          <p class="research-body">Image generators can reproduce the pictures they learned from, which is a risk when those pictures are private. We built a test that compares how a diffusion model treats images it trained on with images it never saw. Models trained on <strong>2,000 images or fewer</strong> returned their own training images, while the public model trained on 50,000 images treated both groups almost the same.</p>
+          <p class="research-meta">Ongoing research with Khoi Tran, 2026</p>
+          <h2 class="research-heading"><a href="https://github.com/KhoiTrant68/cfm-collapse" class="research-title" target="_blank" rel="noopener">When do image generators copy their training images?</a></h2>
+          <p class="research-body">Image generators can reproduce the pictures they learned from, which is a risk when those pictures are private. We built a test that compares how a diffusion model treats images it trained on with images it never saw. In our CIFAR-10 experiments, models trained on <strong>2,000 images or fewer</strong> reproduced training examples. A public model trained on 50,000 images behaved similarly on seen and unseen inputs.</p>
           <p class="research-links">
             <a href="https://github.com/KhoiTrant68/cfm-collapse" class="research-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>Code</a>
           </p>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Experience | Khang Tran</title>
-  <meta name="description" content="Experience, education, awards and skills of Khang Tran, Machine Learning Engineer.">
+  <meta name="description" content="Khang Tran’s work in computer vision research and applied AI, from portrait quality assessment to event planning agents and medical OCR.">
   <meta name="author" content="Khang Tran">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#19182B">
@@ -12,19 +12,19 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Khang Tran">
   <meta property="og:title" content="Experience | Khang Tran">
-  <meta property="og:description" content="Experience, education, awards and skills of Khang Tran, Machine Learning Engineer.">
+  <meta property="og:description" content="Khang Tran’s work in computer vision research and applied AI, from portrait quality assessment to event planning agents and medical OCR.">
   <meta property="og:url" content="https://tmkhang1999.github.io/about.html">
   <meta property="og:image" content="https://tmkhang1999.github.io/images/about/self.jpg">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Experience | Khang Tran">
-  <meta name="twitter:description" content="Experience, education, awards and skills of Khang Tran, Machine Learning Engineer.">
+  <meta name="twitter:description" content="Khang Tran’s work in computer vision research and applied AI, from portrait quality assessment to event planning agents and medical OCR.">
   <link rel="icon" type="image/png" href="/favicons/wolf.png">
   <link rel="apple-touch-icon" href="/favicons/wolf.png">
   <link rel="manifest" href="/favicons/site.webmanifest">
 
   <!-- Bootstrap CSS only for the grid, navbar and utility classes; no Bootstrap JS or jQuery is needed -->
   <link href="/css/bootstrap.min.css?v=1.1" rel="stylesheet">
-  <link href="/css/styles.css?v=8.3" rel="stylesheet">
+  <link href="/css/styles.css?v=8.4" rel="stylesheet">
   <script src="https://kit.fontawesome.com/fa08c37f04.js" crossorigin="anonymous" defer></script>
 </head>
 
@@ -47,9 +47,9 @@
   <main id="main" tabindex="-1">
   <div class="about-intro container">
     <h1 class="hero-name">Khang Tran</h1>
-    <p class="hero-title">Machine Learning Engineer, computer vision and LLM systems</p>
-    <div class="hero-status"><span class="status-dot" aria-hidden="true"></span>ML/AI engineering and research roles &middot; Open to relocate</div>
-    <p class="hero-bio">My work spans computer vision research and production AI systems, from image quality and colour to LLM agents and OCR.</p>
+    <p class="hero-title">AI research &amp; engineering</p>
+    <div class="hero-status"><span class="status-dot" aria-hidden="true"></span>Research and ML/AI engineering roles &middot; Open to relocate</div>
+    <p class="hero-bio">I study how models handle light, texture and training images. In industry, I’ve built AI tools for event planners and staff processing handwritten forms.</p>
     <div class="icon-row">
       <a href="https://www.linkedin.com/in/khangtm99/" class="icon-link" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
             <a href="https://github.com/tmkhang1999" class="icon-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a>
@@ -81,12 +81,12 @@
               <span class="timeline-duration">Jan 2026 to Jul 2026</span>
             </div>
             <p class="timeline-org"><strong>University of Amsterdam, with 3DUniversum</strong> &middot; Amsterdam, Netherlands</p>
-            <p class="xp-sub"><a href="https://tmkhang1999.github.io/CIAI/" class="link-text" target="_blank" rel="noopener">CIAI: a vision model that keeps surface brightness steady when the light changes</a></p>
+            <p class="xp-sub"><a href="https://tmkhang1999.github.io/CIAI/" class="link-text" target="_blank" rel="noopener">Separating lighting from surface colour in real estate photos</a></p>
             <ul class="timeline-details">
-              <li>A single photo cannot tell a dark surface from a dim light, which makes real-estate photo editing harder at 3DUniversum.</li>
-              <li>Designed CIAI, which trains on photo pairs of one scene under different light and expects the same surface from both.</li>
-              <li>Cut the change in surface brightness across lighting by 39% in a matched test (ablation).</li>
-              <li>Compared CIAI with six other methods, with about 70x fewer trainable parameters and about 5x faster inference than diffusion baselines.</li>
+              <li>Photo editors need to lighten shadows without washing out dark materials. <a class="link-text" href="/images/research/ciai-enhance.jpg">See both edits of the same room</a>.</li>
+              <li>Developed CIAI, a training method that uses two photos under different lights to teach a model to predict the same surface colour from each.</li>
+              <li>Reduced variation in estimated surface brightness by 28% and 39% in two matched tests on 30 held-out scenes.</li>
+              <li>Compared the trained model with six alternatives. It used about 70× fewer trainable parameters and ran about 5× faster than the diffusion baselines.</li>
             </ul>
             <p class="xp-note">Supervised by <a href="https://staff.fnwi.uva.nl/th.gevers/" class="link-text" target="_blank" rel="noopener">Prof. Theo Gevers</a> and <a href="https://www.linkedin.com/in/sezer-karaoglu-1650a01a/" class="link-text" target="_blank" rel="noopener">Dr. Sezer Karaoglu</a> (UvA), with <a href="https://www.ntnu.edu/employees/s.ali.amirshahi" class="link-text" target="_blank" rel="noopener">Prof. Seyed Ali Amirshahi</a> and Prof. Luis Gomez Robledo (COSI). Defended in September 2026 at NTNU.</p>
             <p class="research-links">
@@ -136,7 +136,7 @@
               <li>Camera tests need one score for portrait noise and one for texture, but the model gave one overall score.</li>
               <li>Helped design pairwise expert tests, then fine-tuned DeQA-Score, a vision-language model, for each attribute on the expert ratings.</li>
               <li>Compared three ways to adapt the model and reached rank correlations of 0.91 (noise) and 0.93 (texture) with experts.</li>
-              <li>Co-authored the paper, which won the Best Student Paper Award at IS&amp;T Electronic Imaging 2026.</li>
+              <li>This internship led to my first paper, published at IS&amp;T Electronic Imaging in 2026.</li>
             </ul>
             <p class="research-links">
             <a href="https://library.imaging.org/ei/articles/38/12/GENAI-179" class="research-link" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i>Paper</a>
@@ -165,12 +165,12 @@
               <li>Built <a href="https://github.com/tmkhang1999/PlanAsk" class="link-text" target="_blank" rel="noopener">PlanAsk</a>, an LLM agent that turns plain questions into read-only database queries on the event's own data. It now runs in PlanZ with real users. <a class="link-text" href="/planask/">Watch the product demo</a>.</li>
               <li>Limited model-written SQL to one read-only query on project-scoped views, checked model decisions in code, and made the chat ask back when a name is ambiguous.</li>
               <li>Built a 250-message development set and a separate 360-message test event. Two LLM reviewers graded answers against a rubric: 89% correct on development messages, 80% on the new event's first run.</li>
-              <li>Tracked steps, errors, latency, tokens, cost and feedback. On the new event, model calls cost about $0.001 per message and the median reply took 5.6 seconds, both below my targets.</li>
+              <li>Measured cost and speed on gpt-6-luna. The 120-message demo test had a 5.6-second median reply time and an estimated $1.04 in model tokens per 1,000 messages.</li>
               <li>Before PlanAsk, led the first production AI backend (LangGraph, RAG, text-to-SQL), which handled hundreds of requests a day. LangSmith traces, structured outputs and retries cut failed runs from about 15% to about 5% (estimate from monitoring).</li>
             </ul>
             <p class="xp-sub" id="document-ai">OCR with a vision-language model: handwritten Japanese vaccination forms</p>
             <ul class="timeline-details">
-              <li>Handwritten Japanese vaccination forms were typed in by hand, which was slow.</li>
+              <li>Staff had to retype each vaccination record. The system lets them focus on entries still uncertain after a second pass.</li>
               <li>Fine-tuned Qwen3-VL-8B with LoRA and built a self-hosted vLLM pipeline that reads 14 fields per form.</li>
               <li>Processed about 2,000 images an hour with at least 92% of fields correct, which replaced manual data entry.</li>
               <li>Built tiered RabbitMQ retries, a Redis circuit breaker and a second check for uncertain fields.</li>
@@ -451,7 +451,7 @@
 
     <section class="page-section" aria-labelledby="contact-title">
       <h2 class="section-label" id="contact-title"><span class="emo" aria-hidden="true">&#x1F4EC;</span> Get in touch</h2>
-      <p class="section-lede">I am looking for ML/AI engineering and research roles and am open to relocation. Email is the fastest way to reach me.</p>
+      <p class="section-lede">I am looking for Research and ML/AI engineering roles and am open to relocation. Email is the fastest way to reach me.</p>
       <div class="icon-row">
         <a href="mailto:khangtm99@gmail.com" class="icon-link primary"><i class="fas fa-envelope" aria-hidden="true"></i>khangtm99@gmail.com</a>
             <a href="https://www.linkedin.com/in/khangtm99/" class="icon-link" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i>LinkedIn</a>

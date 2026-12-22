@@ -7,6 +7,17 @@
     comparison.style.setProperty('--pos', slider.value + '%');
     slider.setAttribute('aria-valuetext', slider.value + '% photo, ' + (100 - slider.value) + '% estimated reflectance');
   }
+  const roomButton = document.getElementById('room-switch');
+  const lamps = document.querySelector('.lamp-pair');
+  roomButton.hidden = false;
+  roomButton.addEventListener('click', () => {
+    const kitchen = comparison.hidden;
+    lamps.hidden = kitchen;
+    comparison.hidden = !kitchen;
+    roomButton.setAttribute('aria-pressed',String(kitchen));
+    roomButton.textContent = kitchen ? 'Back to lamp' : 'Try another room';
+    document.getElementById('room-note').textContent = kitchen ? 'Drag to reveal surface colour' : 'Compare the lampshades';
+  });
   slider.hidden = false;
   slider.addEventListener('input', showSplit);
   showSplit();

@@ -10,7 +10,7 @@
   <link rel="canonical" href="https://tmkhang1999.github.io/planask/">
   <link rel="icon" type="image/png" href="/favicons/wolf.png">
   <link href="/css/bootstrap.min.css?v=1.1" rel="stylesheet">
-  <link href="/css/styles.css?v=8.3" rel="stylesheet">
+  <link href="/css/styles.css?v=8.4" rel="stylesheet">
   <link href="/planask/demo.css?v=9" rel="stylesheet">
 </head>
 <body>
@@ -50,11 +50,13 @@
           <a class="link-text" href="/posts/text-to-sql-lessons/">Technical write-up</a>
         </div>
       </section>
-      <ul class="pa-stats" aria-label="Results on a new test event">
+      <h2 id="results">How reliable was the chat?</h2>
+      <p>In the recorded test, 38 simulated conversations ran on gpt-6-luna via the OpenAI API. The token estimate uses test-time rates and excludes embeddings and hosting.</p>
+      <ul class="pa-stats" aria-label="Recorded test results">
         <li><strong>80%</strong> graded correct (96/120)</li>
-        <li><strong>$1.04</strong> model tokens per 1,000 messages</li>
+        <li><strong>$1.04</strong> estimated per 1,000 messages</li>
         <li><strong>5.6 s</strong> median reply</li>
-        <li><strong>38</strong> test conversations</li>
+        <li><strong>12/120</strong> wrong answers stated as fact</li>
       </ul>
       <div class="pa-why">
         <div class="pa-why-card">
@@ -139,7 +141,8 @@
     </section>
 
     <section class="pa-end">
-      <p>The video reports 96 of 120 replies graded correct in 38 conversations from a recorded held-out run. A second grading of the same replies found 102 correct. Model token costs use the historical test rates. A separate 360-message evaluation also scored 80%: synthetic messages graded by two LLM reviewers with a written rubric, not production traffic; 9% of its answers were wrong answers stated as fact. The answers replayed here come from the English rerun and were checked by hand against the event data; two answers from those conversations are left out (one counted tasks finished late as still late, one replied in Vietnamese to an English message). On screen, the steps of one reply are paced evenly; only the total reply time is recorded.</p>
+      <p><strong>How I checked the answers.</strong> LLM reviewers graded 96 of the 120 replies correct. A second grading of the same replies found 102 correct. In a separate simulated event, reviewers graded 288 of 360 correct, with 31 wrong answers stated as fact. Production accuracy remains unmeasured here.</p>
+      <p><strong>What the replay shows.</strong> I checked the English rerun against the event data. I omitted two replies, one that counted completed tasks as overdue and one that switched languages. Only the total response time was recorded, so the replay spaces the intermediate steps evenly.</p>
       <p><a class="link-text" href="https://github.com/tmkhang1999/PlanAsk" target="_blank" rel="noopener">Code on GitHub</a> &middot; <a class="link-text" href="/projects.html#planz">Evaluation details</a> &middot; <a class="link-text" href="/posts/text-to-sql-lessons/">Technical write-up</a> &middot; <a class="link-text" href="https://github.com/tmkhang1999/PlanAsk/blob/main/docs/results.md">Benchmark records</a> &middot; <a class="link-text" href="/projects.html">All projects</a></p>
     </section>
 

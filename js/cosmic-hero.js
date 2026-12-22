@@ -17,8 +17,8 @@
   var STOPS = [
     { name: 'Vitex', year: '2023-25', x: 0.10, y: 0.82, text: 'I built event planning agents and medical OCR.' },
     { name: 'COSI MSc', year: '2024-26', x: 0.32, y: 0.65, text: 'Colour and spectral imaging. I ranked first of 198 applicants.' },
-    { name: 'EI paper award', year: '2026', x: 0.54, y: 0.48, text: 'Our portrait quality paper won Best Student Paper.' },
-    { name: 'CIAI thesis', year: '2026', x: 0.73, y: 0.31, text: 'Brightness estimates varied 39% less in a matched test.' },
+    { name: 'First paper', year: '2026', x: 0.54, y: 0.48, text: 'My DXOMARK work on portrait quality appeared at Electronic Imaging.' },
+    { name: 'CIAI thesis', year: '2026', x: 0.73, y: 0.31, text: 'I trained a model to separate surface colour from light.' },
     { name: 'PlanAsk release', year: '2026', x: 0.89, y: 0.13, text: 'I published my bilingual SQL agent, tests and demo.' }
   ];
 

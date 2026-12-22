@@ -13,7 +13,7 @@
     ['pup', '.hero-grid', .04, .42, -180],
     ['basketball', '.hero-grid', .96, .64, 130],
     ['game', '#ocr', .06, .82, -125],
-    ['camera', '[aria-labelledby="research-title"]', .93, .26, 160],
+    ['camera', '[aria-labelledby="work-title"]', .93, .26, 160],
     ['learn', '[aria-labelledby="edu-title"]', .09, .76, -145],
     ['lift', '[aria-labelledby="contact-title"]', .95, .63, -85],
     ['cook', '[aria-labelledby="contact-title"]', .05, .37, 85],

@@ -3,28 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Khang Tran | AI Engineering &amp; Computer Vision Research</title>
-  <meta name="description" content="Khang Tran builds multi-agent systems with RAG and medical OCR pipelines. His computer vision research covers image quality and lighting.">
+  <title>Khang Tran | AI Research &amp; Engineering</title>
+  <meta name="description" content="Khang Tran studies image quality, lighting and memorisation in generative AI. He also builds AI agents for event teams and OCR for medical forms.">
   <meta name="author" content="Khang Tran">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#19182B">
   <link rel="canonical" href="https://tmkhang1999.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Khang Tran">
-  <meta property="og:title" content="Khang Tran | AI Engineering &amp; Computer Vision Research">
-  <meta property="og:description" content="Khang Tran builds multi-agent systems with RAG and medical OCR pipelines. His computer vision research covers image quality and lighting.">
+  <meta property="og:title" content="Khang Tran | AI Research &amp; Engineering">
+  <meta property="og:description" content="Khang Tran studies image quality, lighting and memorisation in generative AI. He also builds AI agents for event teams and OCR for medical forms.">
   <meta property="og:url" content="https://tmkhang1999.github.io/">
   <meta property="og:image" content="https://tmkhang1999.github.io/images/about/self.jpg">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Khang Tran | AI Engineering &amp; Computer Vision Research">
-  <meta name="twitter:description" content="Khang Tran builds multi-agent systems with RAG and medical OCR pipelines. His computer vision research covers image quality and lighting.">
+  <meta name="twitter:title" content="Khang Tran | AI Research &amp; Engineering">
+  <meta name="twitter:description" content="Khang Tran studies image quality, lighting and memorisation in generative AI. He also builds AI agents for event teams and OCR for medical forms.">
   <link rel="icon" type="image/png" href="/favicons/wolf.png">
   <link rel="apple-touch-icon" href="/favicons/wolf.png">
   <link rel="manifest" href="/favicons/site.webmanifest">
 
   <!-- Bootstrap CSS only for the grid, navbar and utility classes; no Bootstrap JS or jQuery is needed -->
   <link href="/css/bootstrap.min.css?v=1.1" rel="stylesheet">
-  <link href="/css/styles.css?v=8.3" rel="stylesheet">
+  <link href="/css/styles.css?v=8.4" rel="stylesheet">
   <script src="https://kit.fontawesome.com/fa08c37f04.js" crossorigin="anonymous" defer></script>
 </head>
 
@@ -52,17 +52,17 @@
           <img src="images/about/self.jpg?v=2" alt="Khang Tran" class="profile-photo" width="88" height="88">
           <div>
             <h1 class="hero-name">Khang Tran</h1>
-            <p class="hero-title">AI engineering &amp; computer vision research</p>
+            <p class="hero-title">AI research &amp; engineering</p>
           </div>
         </div>
         <div class="hero-bio">
-          <p>I built <strong>multi-agent systems with RAG</strong> for event planners and <strong>OCR</strong> for handwritten medical forms.</p>
-          <p>Our paper on portrait noise and texture won <strong>Best Student Paper</strong> at Electronic Imaging 2026.</p>
+          <p>I study <strong>computer vision and generative AI</strong>. Right now, I’m testing when image generators copy photos from their training data.</p>
+          <p>I also build <strong>AI agents</strong> to help event teams track spending and <strong>OCR</strong> tools to save staff from retyping medical forms.</p>
         </div>
-        <div class="hero-status"><span class="status-dot" aria-hidden="true"></span>ML/AI engineering and research roles &middot; Open to relocate</div>
+        <div class="hero-status"><span class="status-dot" aria-hidden="true"></span>Research and ML/AI engineering roles &middot; Open to relocate</div>
         <div class="icon-row">
-          <a class="icon-link" href="#work-title">Engineering &darr;</a>
           <a class="icon-link" href="#research-title">Research &darr;</a>
+          <a class="icon-link" href="#work-title">Engineering &darr;</a>
           <a class="icon-link primary" href="/Khang-Tran-CV.pdf" download>CV (PDF)</a>
         </div>
         <div class="work-links social">
@@ -78,10 +78,64 @@
       </figure>
     </div>
   </section>
-  <script src="/js/cosmic-hero.js?v=7" defer></script>
+  <script src="/js/cosmic-hero.js?v=8" defer></script>
 
   <div class="container">
 
+    <section class="page-section showcase" aria-labelledby="research-title">
+      <div class="work-heading">
+        <h2 id="research-title">Research</h2>
+        <a href="/research.html">All research &rarr;</a>
+      </div>
+      <div class="study-pair">
+        <article id="ciai">
+          <p class="orbit-label">3DUniversum &middot; MSc thesis, 2026</p>
+          <h3>Brighten the room, keep the lamp dark</h3>
+          <div class="room-study">
+            <a class="lamp-pair" href="/images/research/ciai-enhance.jpg" aria-label="View the original room and both edits. Brightening the whole photo turns the dark lamp grey. Adjusting the lighting keeps it dark.">
+              <svg viewBox="0 0 700 428" aria-hidden="true">
+                <svg width="349" height="428" viewBox="552 801 265 325">
+                  <image href="/images/research/ciai-enhance.jpg" width="1576" height="1152"/>
+                </svg>
+                <svg x="351" width="349" height="428" viewBox="1080 801 265 325">
+                  <image href="/images/research/ciai-enhance.jpg" width="1576" height="1152"/>
+                </svg>
+              </svg>
+              <span>Whole photo</span><span>Lighting only</span>
+            </a>
+            <div class="comparison" hidden>
+              <img src="/images/research/ciai-albedo.jpg" alt="CIAI estimate of surface reflectance in a kitchen" width="900" height="600" loading="lazy">
+              <img class="input-shot" src="/images/research/ciai-input.jpg" alt="The same kitchen under directional lighting" width="900" height="600" loading="lazy">
+              <span class="split" aria-hidden="true"></span>
+              <input hidden type="range" min="0" max="100" value="50" aria-label="Share of original photo visible">
+            </div>
+          </div>
+          <p class="media-note"><span id="room-note">Compare the lampshades</span> <button hidden type="button" id="room-switch" aria-pressed="false">Try another room</button></p>
+          <p>For real estate photo editors, brightening a whole image can turn a black lamp grey. I developed <strong>CIAI</strong>, a training method that uses photo pairs to separate lighting from surface colour.</p>
+          <p>On 30 scenes under different lights, CIAI reduced variation in estimated surface brightness by <strong>28% and 39%</strong> in two matched tests.</p>
+          <div class="work-links">
+            <a href="/research.html#ciai">Method &amp; results</a>
+            <a href="https://github.com/tmkhang1999/CIAI">Code</a>
+            <a href="https://urn.fi/urn:nbn:fi:uef-20261748">Thesis</a>
+          </div>
+        </article>
+        <article id="deqa">
+          <p class="orbit-label">DXOMARK &middot; Electronic Imaging 2026</p>
+          <h3>Did the camera remove noise or skin detail?</h3>
+          <div class="portrait-pair">
+            <img src="/images/research/deqa-thumb.jpg?v=2" width="700" height="428" alt="Figure 1 of our paper. The portrait on the left has more texture and noise. The one on the right has less of both." loading="lazy">
+          </div>
+          <p class="media-note">Look at the cheeks <button hidden type="button" id="zoom-pair" aria-pressed="false">Compare close-ups</button></p>
+          <p>Camera teams need to know when smoothing a portrait erases skin texture. I trained a model to score noise and texture separately. Rank correlations with expert scores reached 0.91 for noise and 0.93 for texture.</p>
+          <p>I started this work at DXOMARK in 2025. It became <strong>my first paper</strong>, published at Electronic Imaging in 2026.</p>
+          <div class="work-links">
+            <a href="https://library.imaging.org/ei/articles/38/12/GENAI-179">Read the paper</a>
+            <a href="/images/research/ei2026-award.jpg">Best Student Paper</a>
+          </div>
+        </article>
+      </div>
+      <p class="current-topic"><a href="/research.html#cfm">Current work on image memorisation</a> &nbsp; When does a model fill in a missing region by copying a training image?</p>
+    </section>
     <section class="page-section showcase" aria-labelledby="work-title">
       <div class="work-heading">
         <h2 id="work-title">Engineering</h2>
@@ -90,14 +144,15 @@
       <article class="feature" id="vitex">
         <div>
           <p class="orbit-label">Multi-agent systems &middot; RAG &middot; Text-to-SQL</p>
-          <h3>An AI assistant for event planners</h3>
-          <p>I led AI development for PlanZ, an event planning app. Its chat assistant, PlanAsk, answers budget questions in English and Vietnamese.</p>
-          <p>Staff feedback and LangSmith traces helped me cut the estimated production failure rate <strong>from&nbsp;15%&nbsp;to&nbsp;5%</strong>.</p>
+          <h3>Can the team afford more prizes?</h3>
+          <p>The event is under budget, but prizes are already over. In PlanZ, an event planning app, teams can ask my SQL agent, PlanAsk, to check both totals in English or Vietnamese.</p>
+          <p>On 120 simulated messages, LLM reviewers graded <strong>80% of replies correct</strong>. Of the 24 remaining replies, 12 stated a wrong answer as fact.</p>
+          <p class="test-note">OpenAI API · gpt-6-luna · 5.6 s median reply<br>Estimated model cost of $1.04 per 1,000 messages</p>
           <div class="work-links">
             <a href="/planask/#interactive-demo">Chat replay</a>
             <a href="https://github.com/tmkhang1999/PlanAsk">Code</a>
             <a href="/posts/text-to-sql-lessons/">Write-up</a>
-            <a href="/projects.html#planz">Evaluation</a>
+            <a href="/planask/#results">Test results</a>
           </div>
         </div>
         <div class="film-slot">
@@ -114,9 +169,9 @@
       </article>
       <article class="feature" id="ocr">
         <div>
-          <p class="orbit-label">Document AI &middot; Vitex</p>
-          <h3>OCR for handwritten medical forms</h3>
-          <p>I fine-tuned Qwen3-VL to read 14 fields on Japanese vaccination forms. After a second pass, staff review the remaining uncertain entries.</p>
+          <p class="orbit-label">Vitex &middot; Qwen3-VL &middot; vLLM</p>
+          <h3>Less typing for staff processing vaccination forms</h3>
+          <p>Staff used to retype 14 fields from each handwritten Japanese form. My OCR pipeline reads those fields, takes a second look at uncertain entries and flags any that still need human review.</p>
           <div class="work-links"><a href="/projects.html#ocr">Follow a sample form &rarr;</a></div>
         </div>
         <dl class="ocr-results">
@@ -125,47 +180,8 @@
         </dl>
       </article>
     </section>
-    <section class="page-section showcase" aria-labelledby="research-title">
-      <div class="work-heading">
-        <h2 id="research-title">Research</h2>
-        <a href="/research.html">All research &rarr;</a>
-      </div>
-      <div class="study-pair">
-        <article id="ciai">
-          <p class="orbit-label">CIAI &middot; MSc thesis, 2026</p>
-          <h3>Surface colour under changing light</h3>
-          <div class="comparison">
-            <img src="/images/research/ciai-albedo.jpg" alt="CIAI estimate of surface reflectance in a kitchen" width="900" height="600" loading="lazy">
-            <img class="input-shot" src="/images/research/ciai-input.jpg" alt="The same kitchen under directional lighting" width="900" height="600" loading="lazy">
-            <span class="split" aria-hidden="true"></span>
-            <input hidden type="range" min="0" max="100" value="50" aria-label="Share of original photo visible">
-          </div>
-          <p class="media-note">Drag to compare the photo and estimated reflectance</p>
-          <p>I trained CIAI on paired photos under different lights. In a matched test, estimated surface brightness varied <strong>39% less</strong>.</p>
-          <div class="work-links">
-            <a href="/CIAI/">See more comparisons</a>
-            <a href="https://github.com/tmkhang1999/CIAI">Code</a>
-            <a href="https://urn.fi/urn:nbn:fi:uef-20261748">Thesis</a>
-          </div>
-        </article>
-        <article id="deqa">
-          <p class="orbit-label">DXOMARK &middot; Best Student Paper, EI 2026</p>
-          <h3>Noise and texture in portraits</h3>
-          <div class="portrait-pair">
-            <img src="/images/research/deqa-thumb.jpg?v=2" width="700" height="428" alt="Figure 1 of our paper. The portrait on the left has more texture and noise. The one on the right has less of both." loading="lazy">
-          </div>
-          <p class="media-note">Figure 1 from our paper <button hidden type="button" id="zoom-pair" aria-pressed="false">Compare close-ups</button></p>
-          <p>I fine-tuned DeQA-Score to rate noise and skin texture separately. Rank correlations with expert scores reached <strong>0.91 and 0.93</strong>.</p>
-          <div class="work-links">
-            <a href="https://library.imaging.org/ei/articles/38/12/GENAI-179">Read the paper</a>
-            <a href="/images/research/ei2026-award.jpg">Award</a>
-          </div>
-        </article>
-      </div>
-      <p class="current-topic">Currently studying &nbsp; <a href="/research.html#cfm">When do image generators copy their training images?</a></p>
-    </section>
-    <script src="/js/selected-work.js?v=2" defer></script>
-    <script src="/js/companions.js?v=2" defer></script>
+    <script src="/js/selected-work.js?v=3" defer></script>
+    <script src="/js/companions.js?v=3" defer></script>
 
     <section class="page-section" aria-labelledby="edu-title">
       <h2 class="section-label" id="edu-title">Education</h2>
@@ -223,7 +239,7 @@
 
     <section class="page-section" aria-labelledby="contact-title">
       <h2 class="section-label" id="contact-title">Contact</h2>
-      <p class="section-lede">I’m open to ML/AI engineering and research roles, including relocation.</p>
+      <p class="section-lede">I’m looking for AI research and ML engineering roles. I’m open to relocating.</p>
       <p>Basketball is how I meet people when I move. I also <a href="/about.html#beyond">bake cheesecake</a> and <a href="/gallery.html">take photos</a>.</p>
       <div class="icon-row">
         <a href="mailto:khangtm99@gmail.com" class="icon-link primary"><i class="fas fa-envelope" aria-hidden="true"></i>Email</a>
