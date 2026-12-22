@@ -1,22 +1,32 @@
 (function () {
   'use strict';
 
-  var comparison = document.querySelector('.comparison');
-  var slider = comparison.querySelector('input');
+  const comparison = document.querySelector('.comparison');
+  const slider = comparison.querySelector('input');
+  const roomButton = document.getElementById('room-switch');
+  const listing = comparison.querySelector('.listing-view');
+  const kitchen = comparison.querySelector('.kitchen-view');
+  const labels = comparison.querySelectorAll('.photo-labels span');
+
   function showSplit() {
     comparison.style.setProperty('--pos', slider.value + '%');
-    slider.setAttribute('aria-valuetext', slider.value + '% photo, ' + (100 - slider.value) + '% estimated reflectance');
+    const left = labels[0].textContent;
+    const right = labels[1].textContent;
+    slider.setAttribute('aria-valuetext', slider.value + '% ' + left + ', ' + (100 - slider.value) + '% ' + right);
   }
-  const roomButton = document.getElementById('room-switch');
-  const lamps = document.querySelector('.lamp-pair');
+
   roomButton.hidden = false;
   roomButton.addEventListener('click', () => {
-    const kitchen = comparison.hidden;
-    lamps.hidden = kitchen;
-    comparison.hidden = !kitchen;
-    roomButton.setAttribute('aria-pressed',String(kitchen));
-    roomButton.textContent = kitchen ? 'Back to lamp' : 'Try another room';
-    document.getElementById('room-note').textContent = kitchen ? 'Drag to reveal surface colour' : 'Compare the lampshades';
+    const result = kitchen.hidden;
+    listing.hidden = result;
+    kitchen.hidden = !result;
+    labels[0].textContent = result ? 'Photo' : 'Before';
+    labels[1].textContent = result ? 'Surface colour' : 'After';
+    roomButton.textContent = result ? 'Back to listing' : 'See CIAI output';
+    document.getElementById('room-note').textContent = result ? 'CIAI · Kitchen test scene' : '3DUniversum editing example';
+    slider.setAttribute('aria-label', result ? 'Compare the kitchen photo and estimated surface colour' : 'Compare the original and edited listing photos');
+    slider.value = 50;
+    showSplit();
   });
   slider.hidden = false;
   slider.addEventListener('input', showSplit);

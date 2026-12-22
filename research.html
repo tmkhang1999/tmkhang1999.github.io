@@ -24,7 +24,7 @@
 
   <!-- Bootstrap CSS only for the grid, navbar and utility classes; no Bootstrap JS or jQuery is needed -->
   <link href="/css/bootstrap.min.css?v=1.1" rel="stylesheet">
-  <link href="/css/styles.css?v=8.4" rel="stylesheet">
+  <link href="/css/styles.css?v=8.5" rel="stylesheet">
   <script src="https://kit.fontawesome.com/fa08c37f04.js" crossorigin="anonymous" defer></script>
 </head>
 
@@ -58,9 +58,9 @@
         </a>
         <div class="research-content">
           <p class="research-meta">MSc thesis, University of Amsterdam with 3DUniversum, 2026</p>
-          <h2 class="research-heading"><a href="https://tmkhang1999.github.io/CIAI/" class="research-title" target="_blank" rel="noopener">How can an editor brighten a room and keep dark objects dark?</a></h2>
-          <p class="research-body">At 3DUniversum, the problem was uneven lighting in real estate photos. Brightening the whole image can turn a black lamp grey. In <a href="/images/research/ciai-enhance.jpg">this example</a>, editing the estimated lighting softens the shadow while keeping the lamp dark.</p>
-          <p class="research-body">I developed <strong>Cross-Illumination Albedo Invariance (CIAI)</strong>, a training method for separating surface colour from lighting. During training, the model sees the same scene under two lights. It must predict consistent surface colours and explain the brightness change through shading. At inference it needs one photo.</p>
+          <h2 class="research-heading"><a href="https://tmkhang1999.github.io/CIAI/" class="research-title" target="_blank" rel="noopener">Separating lighting from surface colour for real estate photography</a></h2>
+          <p class="research-body">In the <a href="/index.html#ciai">3DUniversum before-and-after example</a>, an editor brightens the dining area while the chairs stay dark. That raised a question for my thesis. How can a model tell which parts of a photo are dark because of the material and which are in shadow?</p>
+          <p class="research-body">I developed <strong>Cross-Illumination Albedo Invariance (CIAI)</strong>, a training method for separating surface colour from lighting. During training, the model sees the same scene under two lights. It must predict consistent surface colours and explain the brightness change through shading. At inference it needs one photo. In <a href="/images/research/ciai-enhance.jpg">my lighting experiment</a>, adjusting the estimated shading brightens the wall while preserving the dark lamp.</p>
           <p class="research-body">On 30 held-out scenes, adding these training constraints reduced variation in estimated surface brightness by <strong>28% and 39%</strong> in two matched comparisons. A consistent estimate can still have the wrong colour. On a separate benchmark of rendered scenes, albedo error fell by 14% and 7%, respectively.</p>
           <p class="research-links">
             <a href="https://tmkhang1999.github.io/CIAI/" class="research-link" target="_blank" rel="noopener"><i class="fas fa-globe" aria-hidden="true"></i>Page</a>
@@ -76,7 +76,7 @@
         </a>
         <div class="research-content">
           <p class="research-meta">DXOMARK, 2025 · Published at Electronic Imaging 2026</p>
-          <h2 class="research-heading"><a href="https://library.imaging.org/ei/articles/38/12/GENAI-179" class="research-title" target="_blank" rel="noopener">How much skin detail does a camera lose when it removes noise?</a></h2>
+          <h2 class="research-heading"><a href="https://library.imaging.org/ei/articles/38/12/GENAI-179" class="research-title" target="_blank" rel="noopener">Evaluating noise and skin texture in portrait photography</a></h2>
           <p class="research-body">A camera team comparing two processing settings needs to see what each one trades away. For my first paper, I helped design expert comparisons at DXOMARK and fine-tuned DeQA-Score to rate noise and texture separately. Rank correlations with expert ratings reached <strong>0.91 for noise</strong> and <strong>0.93 for texture</strong>.</p>
           <p class="research-links">
             <a href="https://library.imaging.org/ei/articles/38/12/GENAI-179" class="research-link" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i>Paper</a>
