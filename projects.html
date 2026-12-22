@@ -24,7 +24,7 @@
 
   <!-- Bootstrap CSS only for the grid, navbar and utility classes; no Bootstrap JS or jQuery is needed -->
   <link href="/css/bootstrap.min.css?v=1.1" rel="stylesheet">
-  <link href="/css/styles.css?v=8.0" rel="stylesheet">
+  <link href="/css/styles.css?v=8.2" rel="stylesheet">
   <script src="https://kit.fontawesome.com/fa08c37f04.js" crossorigin="anonymous" defer></script>
   <link href="/css/demo-planz.css?v=4" rel="stylesheet">
   <link href="/css/demo-flows.css?v=4" rel="stylesheet">
@@ -50,12 +50,12 @@
   <div class="container page-wrap">
 
     <h1 class="page-title">Projects</h1>
-    <p class="page-lede">Engineering work from my industry roles, from LLM assistants to computer vision systems. Research code is on the <a href="/research.html" class="link-text">Research page</a>.</p>
+    <p class="page-lede">At Vitex, I built AI tools for event planning, document processing and candidate search. Research code is on the <a href="/research.html" class="link-text">Research page</a>.</p>
     <nav class="project-index" aria-label="Jump to a project">
-      <a href="#planz">PlanAsk</a>
+      <a href="#planz">AI agents &amp; RAG</a>
       <a href="#ocr">Medical OCR</a>
       <a href="#cv-jd">CV matching</a>
-      <a href="#viettel">Face serving</a>
+      <a href="#viettel">Model serving</a>
       <a href="#pionero">Face attendance</a>
     </nav>
     <details class="diagram-key">
@@ -73,10 +73,12 @@
 
       <article class="research-item is-project is-planz" id="planz">
         <div class="research-content">
-          <p class="research-meta">Vitex Software. PlanAsk, now running in PlanZ with real users</p>
-          <h2 class="research-heading plain">LLM agent that answers questions from an event team's own data</h2>
-          <p class="research-body">Event teams ask about tasks, people and budgets in shorthand Vietnamese or English. I built PlanAsk, the chat of the PlanZ event app: code finds the names and dates in a question, one small-model step picks the query, and code checks the answer before it is sent. It replaced the first backend I built, which handled hundreds of production requests a day.</p>
-          <p class="project-limits">Scores come from synthetic, LLM-graded test messages, not production traffic; 9% on the new event were wrong answers stated as fact.</p>
+          <p class="research-meta">Vitex Software &middot; Multi-agent systems and RAG</p>
+          <h2 class="research-heading plain">PlanZ helps agencies plan events and track spending</h2>
+          <p class="research-body">I led development of the AI backend for PlanZ. I used LangGraph to coordinate agents that turn an event brief into a schedule and budget. I also built retrieval and chat tools for agency staff looking up suppliers and project details.</p>
+          <p class="research-body">The backend handled hundreds of requests per day. I used staff feedback and LangSmith traces to diagnose failures. After adding structured outputs and retries, I saw the estimated failure rate drop from <strong>15% to 5%</strong> in production.</p>
+          <p class="research-body">For PlanAsk, the app&rsquo;s chat assistant, I added support for follow-up questions in English and Vietnamese. Code resolves names, checks generated SQL and limits queries to the current event.</p>
+          <p class="project-limits">The figures below come from synthetic chat tests. On the first run with a new event, LLM reviewers graded 288 of 360 replies correct. In 9% of replies, the assistant stated a wrong answer as fact.</p>
           <p class="research-links">
             <a href="https://www.planz.ai/en/" class="research-link" target="_blank" rel="noopener"><i class="fas fa-globe" aria-hidden="true"></i>PlanZ</a>
             <a href="/planask/" class="research-link"><i class="fas fa-play-circle" aria-hidden="true"></i>Watch demo</a>
@@ -93,7 +95,7 @@
           <a href="images/projects/planask-pipeline.svg?v=2" aria-label="Open the PlanAsk pipeline diagram">
             <img src="images/projects/planask-pipeline.svg?v=2" width="990" height="400" alt="A question goes through code-based grounding, one model decision, a guarded query and a checked answer" loading="lazy">
           </a>
-          <figcaption>Scripted V2 example. The diagram shows how the answer is checked; open the demo below to follow each step.</figcaption>
+          <figcaption>This example shows how PlanAsk checks a query. Open the replay below to follow each step.</figcaption>
         </figure>
           <dl class="project-metrics" aria-label="PlanAsk evaluation and operating metrics">
             <div><dt>Development set</dt><dd>89% <span>right, 250 messages</span></dd></div>

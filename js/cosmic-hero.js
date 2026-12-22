@@ -15,13 +15,11 @@
 
   // Facts come from the Experience and Projects pages; keep them in sync there first.
   var STOPS = [
-    { name: 'SUNY Oswego', year: '2019', x: 0.10, y: 0.86, text: 'BSc Computer Science, Summa Cum Laude, GPA 3.81/4.0.' },
-    { name: 'Pionero', year: '2021', x: 0.22, y: 0.73, text: 'Face-recognition attendance: check-in waiting time fell by 70%.' },
-    { name: 'Viettel', year: '2023', x: 0.36, y: 0.61, text: 'Model serving with Triton and Kubernetes: about 3x more work per machine in internal tests.' },
-    { name: 'Vitex', year: '2023', x: 0.50, y: 0.49, text: 'Built an LLM chat assistant now in production with real users, and an OCR system that reads about 2,000 handwritten forms an hour.' },
-    { name: 'COSI', year: '2024', x: 0.62, y: 0.38, text: 'Erasmus Mundus MSc in colour and spectral imaging, admitted 1st of 198 applicants.' },
-    { name: 'DXOMARK', year: '2025', x: 0.76, y: 0.25, text: 'Portrait noise and texture scores; the paper won Best Student Paper at EI 2026.' },
-    { name: 'CIAI thesis', year: '2026', x: 0.88, y: 0.13, text: 'MSc thesis: material-luminance variation fell by 39% in a matched ablation.' }
+    { name: 'Vitex', year: '2023-25', x: 0.10, y: 0.82, text: 'Led the AI backend for event planning and built OCR for handwritten forms.' },
+    { name: 'COSI MSc', year: '2024-26', x: 0.32, y: 0.65, text: 'Erasmus Mundus MSc in colour and spectral imaging. Admitted first of 198 applicants.' },
+    { name: 'EI paper award', year: '2026', x: 0.54, y: 0.48, text: 'Our DXOMARK paper on portrait quality won Best Student Paper at Electronic Imaging.' },
+    { name: 'CIAI thesis', year: '2026', x: 0.73, y: 0.31, text: 'Estimated surface brightness varied 39% less across lighting conditions in a matched ablation.' },
+    { name: 'PlanAsk release', year: '2026', x: 0.89, y: 0.13, text: 'Published the code, evaluation and demo of a bilingual text-to-SQL assistant for event planners.' }
   ];
 
   function el(tag, attrs, parent) {
@@ -98,7 +96,7 @@
     drawn = true;
 
     STOPS.forEach(function (s, k) {
-      var x = P[k][0], y = P[k][1], last = k === STOPS.length - 1, right = k <= 3;
+      var x = P[k][0], y = P[k][1], last = k === STOPS.length - 1, right = k < 2;
       var g = el('g', { tabindex: 0, role: 'button', 'aria-label': s.name + ', ' + s.year + '. ' + s.text, class: 'sky-stop' }, svg);
       if (last) {
         el('circle', { cx: x, cy: y, r: 24, fill: 'var(--gold)', opacity: 0.14 }, g);

@@ -29,7 +29,7 @@
     film.controls = true;
     film.playsInline = true;
     film.setAttribute('aria-label', 'PlanAsk demo with English captions');
-    film.poster = poster.querySelector('img').src;
+    film.poster = '/planask/media/planask-poster.jpg';
     poster.replaceWith(film);
     film.focus();
     film.play().catch(function (error) {

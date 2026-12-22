@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Khang Tran | Machine Learning Engineer</title>
-  <meta name="description" content="Khang Tran is a Machine Learning Engineer. He builds computer vision and LLM systems, from research models to AI tools in production.">
+  <meta name="description" content="Khang Tran builds multi-agent systems with RAG and medical OCR pipelines. His computer vision research covers image quality and lighting.">
   <meta name="author" content="Khang Tran">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#19182B">
@@ -12,19 +12,19 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Khang Tran">
   <meta property="og:title" content="Khang Tran | Machine Learning Engineer">
-  <meta property="og:description" content="Machine Learning Engineer. Computer vision research and LLM systems in production.">
+  <meta property="og:description" content="Khang Tran builds multi-agent systems with RAG and medical OCR pipelines. His computer vision research covers image quality and lighting.">
   <meta property="og:url" content="https://tmkhang1999.github.io/">
   <meta property="og:image" content="https://tmkhang1999.github.io/images/about/self.jpg">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Khang Tran | Machine Learning Engineer">
-  <meta name="twitter:description" content="Machine Learning Engineer. Computer vision research and LLM systems in production.">
+  <meta name="twitter:description" content="Khang Tran builds multi-agent systems with RAG and medical OCR pipelines. His computer vision research covers image quality and lighting.">
   <link rel="icon" type="image/png" href="/favicons/wolf.png">
   <link rel="apple-touch-icon" href="/favicons/wolf.png">
   <link rel="manifest" href="/favicons/site.webmanifest">
 
   <!-- Bootstrap CSS only for the grid, navbar and utility classes; no Bootstrap JS or jQuery is needed -->
   <link href="/css/bootstrap.min.css?v=1.1" rel="stylesheet">
-  <link href="/css/styles.css?v=8.0" rel="stylesheet">
+  <link href="/css/styles.css?v=8.2" rel="stylesheet">
   <script src="https://kit.fontawesome.com/fa08c37f04.js" crossorigin="anonymous" defer></script>
 </head>
 
@@ -52,61 +52,95 @@
           <img src="images/about/self.jpg?v=2" alt="Khang Tran" class="profile-photo" width="88" height="88">
           <div>
             <h1 class="hero-name">Khang Tran</h1>
-            <p class="hero-title">Computer vision research &amp; AI engineering</p>
+            <p class="hero-title">AI engineering &amp; computer vision research</p>
           </div>
         </div>
-        <p class="hero-bio">I study how light changes what a camera sees. I also build AI systems that read handwritten forms and answer questions about event budgets.</p>
-        <div class="hero-status"><span class="status-dot" aria-hidden="true"></span>ML and Research Engineer roles &middot; Open to relocate</div>
+        <div class="hero-bio">
+          <p>At Vitex, I built a <strong>multi-agent assistant with RAG</strong> for event planners and an <strong>OCR pipeline</strong> for handwritten medical forms.</p>
+          <p>I trained a model to assess noise and texture in portraits. Our paper won <strong>Best Student Paper</strong> at Electronic Imaging 2026.</p>
+        </div>
+        <div class="hero-status"><span class="status-dot" aria-hidden="true"></span>ML/AI engineering and research roles &middot; Open to relocate</div>
         <div class="icon-row">
-          <a class="icon-link primary" href="#work-title">Selected work &darr;</a>
-          <a class="icon-link" href="/Khang-Tran-CV.pdf" download>Download CV</a>
-          <a class="icon-link" href="mailto:khangtm99@gmail.com">Email</a>
+          <a class="icon-link" href="#work-title">Engineering &darr;</a>
+          <a class="icon-link" href="#research-title">Research &darr;</a>
+          <a class="icon-link primary" href="/Khang-Tran-CV.pdf" download>CV (PDF)</a>
         </div>
         <div class="work-links social">
+          <a href="mailto:khangtm99@gmail.com">Email</a>
           <a href="https://github.com/tmkhang1999">GitHub</a>
           <a href="https://www.linkedin.com/in/khangtm99/">LinkedIn</a>
           <a href="#off-duty">After hours</a>
         </div>
       </div>
       <figure class="hero-sky">
-        <svg id="hero-sky" role="group" aria-label="My path so far, from SUNY Oswego in 2019 to my CIAI thesis in 2026"></svg>
+        <svg id="hero-sky" role="group" aria-label="My recent work, from Vitex and the COSI MSc to the PlanAsk release"></svg>
         <figcaption id="sky-tip" class="sky-tip" aria-live="polite">Hover or tap a star to see what happened there.</figcaption>
       </figure>
     </div>
   </section>
-  <script src="/js/cosmic-hero.js?v=5" defer></script>
+  <script src="/js/cosmic-hero.js?v=6" defer></script>
 
   <div class="container">
 
     <section class="page-section showcase" aria-labelledby="work-title">
-      <h2 class="section-label" id="work-title">Selected work</h2>
+      <div class="work-heading">
+        <h2 id="work-title">Engineering</h2>
+        <a href="/projects.html">All projects &rarr;</a>
+      </div>
       <article class="feature" id="vitex">
         <div>
-          <p class="orbit-label">PlanAsk &middot; AI engineering at Vitex</p>
-          <h3>Can we afford another prize?</h3>
-          <p>The team has spent half its event budget, but prizes are already over budget. I built the AI backend for PlanZ so teams can ask questions like this in English or Vietnamese. PlanAsk checks the figures against the event database.</p>
+          <p class="orbit-label">Multi-agent systems &middot; RAG &middot; Text-to-SQL</p>
+          <h3>An AI assistant for event planners</h3>
+          <p>I led development of the AI backend for PlanZ, an app that helps event agencies build schedules and find suppliers. Its chat assistant, PlanAsk, lets teams check spending across budget categories in English or Vietnamese.</p>
+          <p>I used feedback from agency staff and LangSmith traces to fix failed runs. With structured outputs and retries, the estimated production failure rate fell <strong>from 15% to 5%</strong>.</p>
           <div class="work-links">
-            <a href="/planask/#interactive-demo">Explore the replay</a>
+            <a href="/planask/#interactive-demo">Replay</a>
             <a href="https://github.com/tmkhang1999/PlanAsk">Code</a>
             <a href="/posts/text-to-sql-lessons/">Write-up</a>
             <a href="/projects.html#planz">Evaluation</a>
           </div>
         </div>
         <div class="film-slot">
-          <a href="/planask/#video" id="play-film"><img src="/planask/media/planask-poster.jpg" width="960" height="540" alt="Play the PlanAsk demo, 2 minutes 12 seconds. The event has spent 50.4% of its budget, gifts and prizes 110.9%."></a>
+          <a href="/planask/#video" id="play-film" aria-label="Play the PlanAsk demo, 2 minutes 12 seconds. The event has spent 50.4% of its budget, gifts and prizes 110.9%.">
+            <span class="film-caption">PlanAsk &nbsp; / &nbsp; Sample event</span>
+            <span class="film-question">Are we over budget?</span>
+            <span class="spend">Entire event <b>50.4%</b></span>
+            <span class="meter" style="--spent:50.4%"></span>
+            <span class="spend">Gifts &amp; prizes <b>110.9% &middot; Over budget</b></span>
+            <span class="meter over" style="--spent:110.9%"></span>
+            <span class="film-action"><span class="play-mark" aria-hidden="true"></span>Watch demo <span>2:12</span></span>
+          </a>
         </div>
       </article>
+      <article class="feature" id="ocr">
+        <div>
+          <p class="orbit-label">Document AI &middot; Vitex</p>
+          <h3>OCR for handwritten medical forms</h3>
+          <p>Staff used to retype Japanese vaccination forms. I fine-tuned Qwen3-VL with LoRA and served it with vLLM. The pipeline reads 14 fields, checks uncertain entries a second time and flags any that still need human review.</p>
+          <div class="work-links"><a href="/projects.html#ocr">Follow a sample form &rarr;</a></div>
+        </div>
+        <dl class="ocr-results">
+          <div><dt>Forms per hour</dt><dd>~2,000</dd></div>
+          <div><dt>Field accuracy</dt><dd>&ge;92%</dd></div>
+        </dl>
+      </article>
+    </section>
+    <section class="page-section showcase" aria-labelledby="research-title">
+      <div class="work-heading">
+        <h2 id="research-title">Research</h2>
+        <a href="/research.html">All research &rarr;</a>
+      </div>
       <div class="study-pair">
         <article id="ciai">
-          <p class="orbit-label">CIAI &middot; MSc thesis</p>
-          <h3>What colour is the surface?</h3>
+          <p class="orbit-label">CIAI &middot; MSc thesis, 2026</p>
+          <h3>Surface colour under changing light</h3>
           <div class="comparison">
             <img src="/images/research/ciai-albedo.jpg" alt="CIAI estimate of surface reflectance in a kitchen" width="900" height="600" loading="lazy">
             <img class="input-shot" src="/images/research/ciai-input.jpg" alt="The same kitchen under directional lighting" width="900" height="600" loading="lazy">
             <span class="split" aria-hidden="true"></span>
             <input hidden type="range" min="0" max="100" value="50" aria-label="Share of original photo visible">
           </div>
-          <p class="media-note">Drag to compare the photo (left) and estimated reflectance (right)</p>
+          <p class="media-note">Drag to compare the photo and estimated reflectance</p>
           <p>I trained a model on pairs of photos of the same room under different lights. In a matched test, the estimated surface brightness varied <strong>39% less</strong>.</p>
           <div class="work-links">
             <a href="/CIAI/">See more comparisons</a>
@@ -116,7 +150,7 @@
         </article>
         <article id="deqa">
           <p class="orbit-label">DXOMARK &middot; Best Student Paper, EI 2026</p>
-          <h3>When does a portrait lose detail?</h3>
+          <h3>Noise and texture in portraits</h3>
           <div class="portrait-pair">
             <img src="/images/research/deqa-thumb.jpg?v=2" width="700" height="428" alt="Figure 1 of our paper. The portrait on the left has more texture and noise. The one on the right has less of both." loading="lazy">
           </div>
@@ -128,17 +162,7 @@
           </div>
         </article>
       </div>
-      <article class="feature" id="ocr">
-        <div>
-          <p class="orbit-label">Medical OCR &middot; Vitex</p>
-          <h3>Which fields need a second look?</h3>
-          <p>I built a system to read 14 fields on handwritten Japanese vaccination forms. It checks uncertain entries twice and flags the ones a person still needs to review.</p>
-          <p>About <strong>2,000 forms an hour</strong> with at least <strong>92% of fields correct</strong>.</p>
-          <div class="work-links"><a href="/projects.html#ocr">Follow a sample form</a><a href="/about.html#document-ai">My role</a></div>
-        </div>
-        <a href="/projects.html#ocr"><img src="/images/projects/field-review.svg" width="640" height="360" alt="Illustrative form. A clear dose is read automatically and an unclear batch number goes to review." loading="lazy"></a>
-      </article>
-      <div class="work-links"><a href="/research.html">All research &rarr;</a><a href="/projects.html">All projects &rarr;</a></div>
+      <p class="current-topic">Currently studying &nbsp; <a href="/research.html#cfm">When do image generators copy their training images?</a></p>
     </section>
     <section class="page-section" id="off-duty" aria-labelledby="personal-title">
       <h2 class="section-label" id="personal-title">After hours</h2>
@@ -155,7 +179,7 @@
       </ul>
       <div class="work-links"><a href="/about.html#beyond">Basketball, cheesecake and more &rarr;</a><a href="/gallery.html">My photos &rarr;</a></div>
     </section>
-    <script src="/js/selected-work.js?v=1" defer></script>
+    <script src="/js/selected-work.js?v=2" defer></script>
 
     <section class="page-section" aria-labelledby="news-title">
       <h2 class="section-label" id="news-title">News</h2>
@@ -172,6 +196,10 @@
           <span class="news-date">Mar 2026</span>
           <span class="news-text"><a href="https://library.imaging.org/ei/articles/38/12/GENAI-179" class="link-text" target="_blank" rel="noopener">Our DXOMARK paper</a> on portrait noise and texture won the Best Student Paper Award at IS&amp;T Electronic Imaging 2026.</span>
         </div>
+      </div>
+      <details class="earlier">
+        <summary>Earlier news</summary>
+        <div class="news-list">
         <div class="news-item">
           <span class="news-date">Jan 2026</span>
           <span class="news-text">Started my MSc thesis at the University of Amsterdam with the industry partner 3DUniversum.</span>
@@ -184,10 +212,6 @@
           <span class="news-date">Aug 2024</span>
           <span class="news-text">Started the Erasmus Mundus COSI master's in Norway, France and Finland, admitted 1st of 198 applicants.</span>
         </div>
-      </div>
-      <details class="earlier">
-        <summary>Earlier news</summary>
-        <div class="news-list">
         <div class="news-item">
           <span class="news-date">Oct 2023</span>
           <span class="news-text">Joined Vitex Software as an AI Engineer, working on PlanZ, an AI assistant for event planning.</span>
@@ -218,7 +242,7 @@
 
     <section class="page-section" aria-labelledby="contact-title">
       <h2 class="section-label" id="contact-title">Contact</h2>
-      <p class="section-lede">I am open to Machine Learning and Research Engineer roles, and email is the fastest way to reach me.</p>
+      <p class="section-lede">I am looking for machine learning, AI engineering and research roles. I am open to relocation.</p>
       <div class="icon-row">
         <a href="mailto:khangtm99@gmail.com" class="icon-link primary"><i class="fas fa-envelope" aria-hidden="true"></i>Email</a>
             <a href="https://www.linkedin.com/in/khangtm99/" class="icon-link" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
