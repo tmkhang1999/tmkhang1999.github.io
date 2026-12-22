@@ -1664,17 +1664,6 @@ main > .container > .page-section:last-child { margin-bottom: 16px; }
   .research-item.is-project .demo { padding: 16px; }
 }
 
-/* Keep the copy and demonstration aligned with the PlanZ columns. */
-@media (min-width: 1200px) {
-  .research-item.is-project.is-split {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    column-gap: 24px;
-    align-items: start;
-  }
-  .research-item.is-project.is-split .demo { padding: 20px; }
-}
-
 /* Plain heading used where a card title is not a link */
 .research-heading.plain { color: var(--ink); }
 
@@ -1974,13 +1963,24 @@ details.section-toggle > summary:hover .section-label { color: var(--accent); }
   .ask-desktop { display: block; }
   .ask-desktop img { display: block; width: 100%; height: auto; }
   .ask-flow, .ask-replay { display: none; }
-  .research-item.is-project.is-planz {
-    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    column-gap: 24px; row-gap: 14px; align-items: start;
+  /* A stable left edge for every workflow and every project heading. */
+  .research-item.is-project {
+    display: grid;
+    grid-template-columns: minmax(0, 51fr) minmax(0, 49fr);
+    gap: 8px 28px;
+    align-items: start;
   }
-  .research-item.is-planz .research-content { max-width: none; }
-  .research-item.is-planz .benchmarks,
-  .research-item.is-planz .project-deep-dive { grid-column: 1 / -1; }
+  .research-item.is-project > .research-content { grid-column: 2; grid-row: 1; max-width: none; }
+  .research-item.is-project > :is(.demo, .planask-map) { grid-column: 1; grid-row: 1; padding: 10px; }
+  .research-item.is-planz .project-deep-dive { grid-column: 2; }
+  .research-item.is-planz .project-deep-dive[open] { grid-column: 1/-1; }
+  .research-item.is-planz .project-deep-dive[open] > summary { margin-left: calc(51% + 14px); }
+  .research-item.is-project .research-meta { color: var(--accent); }
+  .research-item.is-project .research-heading { font-size: 22px; }
+  .research-item.is-project .research-body { margin-bottom: 10px; }
+  .research-item.is-project .research-links { margin-block: 0; }
+  .research-item.is-project .df-cap { margin: 4px auto; }
+  .demo.df-ready .ask-replay { margin: 0 auto; min-height: 34px; }
 }
 
 

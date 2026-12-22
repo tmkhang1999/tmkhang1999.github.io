@@ -756,9 +756,9 @@
   Demo.prototype.width = function () {
     return this.root.clientWidth || this.root.getBoundingClientRect().width || 0;
   };
-  Demo.prototype.pickMode = function () { return this.width() >= WIDE_MIN ? 'wide' : 'tall'; };
+  Demo.prototype.pickMode = function () { return this.width() >= 420 ? 'wide' : 'tall'; };
   Demo.prototype.pickSx = function () {
-    return this.pickMode() === 'wide' ? Math.min(WIDE_MAX, this.width()) / WIDE_MIN : 1;
+    return this.pickMode() === 'wide' ? Math.max(1, Math.min(WIDE_MAX, this.width()) / WIDE_MIN) : 1;
   };
   Demo.prototype.build = function () {
     var mode = this.pickMode(), size = this.def.size[mode], root = this.root, sx = this.pickSx();

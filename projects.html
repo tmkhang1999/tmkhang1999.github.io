@@ -24,7 +24,7 @@
 
   <!-- Bootstrap CSS only for the grid, navbar and utility classes; no Bootstrap JS or jQuery is needed -->
   <link href="/css/bootstrap.min.css?v=1.1" rel="stylesheet">
-  <link href="/css/styles.css?v=9.0" rel="stylesheet">
+  <link href="/css/styles.css?v=9.1" rel="stylesheet">
   <script src="https://kit.fontawesome.com/fa08c37f04.js" crossorigin="anonymous" defer></script>
   <link href="/css/demo-planz.css?v=4" rel="stylesheet">
   <link href="/css/demo-flows.css?v=4" rel="stylesheet">
@@ -65,8 +65,9 @@
         <div class="research-content">
           <p class="research-meta">Vitex Software · LangGraph · RAG · OpenAI API</p>
           <h2 class="research-heading plain">PlanZ · Multi-agent event planning and text-to-SQL</h2>
-          <p class="research-body">I led development of the AI backend. LangGraph agents turn an event brief into a schedule and budget. RAG searches internal records for supplier information.</p>
-          <p class="research-body">I built <strong>PlanAsk</strong> so teams can ask about deadlines, owners and spending in English or Vietnamese. It checks read-only SQL against the current event before running it.</p>
+          <p class="research-body">I led AI backend development. Agents turn briefs into schedules and budgets, and RAG finds suppliers in internal records.</p>
+          <p class="research-body">I built <strong>PlanAsk</strong> to answer questions about tasks and spending in English or Vietnamese using read-only SQL.</p>
+          <p class="research-body">LLM reviewers graded <strong>80% of 360 replies correct</strong>. In a separate demo, median latency was <strong>5.6 s</strong> at an estimated <strong>$1.04 per 1,000 messages</strong> in model costs.</p>
           <p class="research-links">
             <a href="https://www.planz.ai/en/" class="research-link" target="_blank" rel="noopener"><i class="fas fa-globe" aria-hidden="true"></i>PlanZ</a>
             <a href="/planask/" class="research-link"><i class="fas fa-play-circle" aria-hidden="true"></i>Watch demo</a>
@@ -94,18 +95,8 @@
           </div>
           <button type="button" class="ask-replay" hidden>↻ Replay custom SQL path</button>
         </figure>
-        <div class="benchmarks">
-          <section>
-            <h3>Answer quality · New simulated event</h3>
-            <p><strong>80% correct</strong> · LLM reviewers accepted 288 of 360 replies on the first run. The agent stated 31 wrong answers as fact.</p>
-          </section>
-          <section>
-            <h3>Speed and cost · 120-message demo test</h3>
-            <p><strong>5.6 s</strong> median reply · <strong>$1.04</strong> estimated model cost per 1,000 messages on gpt-6-luna, excluding embeddings and hosting.</p>
-          </section>
-        </div>
         <details class="project-deep-dive">
-          <summary>Agent workflow, evaluation and interactive demo</summary>
+          <summary>Workflow, evaluation and demo</summary>
           <div class="project-deep-content">
             <h3>How the event agents work together</h3>
             <ol class="planning-flow">
@@ -115,6 +106,16 @@
             </ol>
             <p class="research-links"><a class="research-link" href="/planask/#interactive-demo">Explore planning workflow →</a><a class="research-link" href="/planask/#act-ask">Skip to SQL replay →</a></p>
             <h3>Evaluation and safeguards</h3>
+            <div class="benchmarks">
+              <section>
+                <h3>Answer quality · New simulated event</h3>
+                <p><strong>80% correct</strong> · LLM reviewers accepted 288 of 360 replies on the first run. The agent stated 31 wrong answers as fact.</p>
+              </section>
+              <section>
+                <h3>Speed and cost · 120-message demo test</h3>
+                <p><strong>5.6 s</strong> median reply · <strong>$1.04</strong> estimated model cost per 1,000 messages on gpt-6-luna, excluding embeddings and hosting.</p>
+              </section>
+            </div>
             <ul class="project-evidence">
               <li>On the same 250 development messages, V1 scored 20% and V2 scored 89%. Both the model and the surrounding code changed. Two LLM reviewers graded each test reply against a rubric. A third resolved disagreements.</li>
               <li>Reviewers graded 96 of the 120 demo replies correct. I used the token rates at the time of that run to estimate cost.</li>
@@ -163,16 +164,6 @@
 
     </div>
 
-    <details class="diagram-key">
-      <summary>Diagram colour key</summary>
-      <p class="role-key" aria-label="Colour key for the diagrams">
-        <span class="role-chip r-model">Model step</span>
-        <span class="role-chip r-code">Code or data</span>
-        <span class="role-chip r-out">Output</span>
-        <span class="role-chip r-note">A person or a caution</span>
-        <span class="role-chip r-infra">Queue, storage, camera</span>
-      </p>
-    </details>
 
     <section class="section-gap" id="computer-vision" aria-labelledby="earlier">
       <h2 class="section-label has-lede" id="earlier">Computer Vision</h2>
@@ -215,6 +206,16 @@
       </ul>
     </section>
 
+    <details class="diagram-key">
+      <summary>Diagram colour key</summary>
+      <p class="role-key" aria-label="Colour key for the diagrams">
+        <span class="role-chip r-model">Model step</span>
+        <span class="role-chip r-code">Code or data</span>
+        <span class="role-chip r-out">Output</span>
+        <span class="role-chip r-note">A person or a caution</span>
+        <span class="role-chip r-infra">Queue, storage, camera</span>
+      </p>
+    </details>
     <details class="section-toggle section-gap" id="other-projects">
       <summary><h2 class="section-label">Other projects</h2></summary>
       <ul class="plain-list">
@@ -246,6 +247,6 @@
   <script src="/js/lightbox.js"></script>
   <script src="/js/planask-map.js?v=2" defer></script>
   <script src="/js/demo-planz.js?v=5" defer></script>
-  <script src="/js/demo-flows.js?v=5" defer></script>
+  <script src="/js/demo-flows.js?v=6" defer></script>
 </body>
 </html>
