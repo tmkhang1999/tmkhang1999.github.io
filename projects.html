@@ -24,7 +24,7 @@
 
   <!-- Bootstrap CSS only for the grid, navbar and utility classes; no Bootstrap JS or jQuery is needed -->
   <link href="/css/bootstrap.min.css?v=1.1" rel="stylesheet">
-  <link href="/css/styles.css?v=8.8" rel="stylesheet">
+  <link href="/css/styles.css?v=8.9" rel="stylesheet">
   <script src="https://kit.fontawesome.com/fa08c37f04.js" crossorigin="anonymous" defer></script>
   <link href="/css/demo-planz.css?v=4" rel="stylesheet">
   <link href="/css/demo-flows.css?v=4" rel="stylesheet">
@@ -77,6 +77,9 @@
             <strong>PlanAsk · SQL agent</strong>
             <a href="images/projects/planask-pipeline.svg?v=2" target="_blank" rel="noopener">Full architecture ↗</a>
           </figcaption>
+          <a class="ask-desktop" href="images/projects/planask-pipeline.svg?v=2" target="_blank" rel="noopener">
+            <img width="990" height="400" src="images/projects/planask-pipeline.svg?v=2" alt="PlanAsk grounds the message in event data. The model can ask for details, reply, select a query template or write SQL. A guard checks generated SQL before execution. PlanAsk checks event-specific results before answering.">
+          </a>
           <div class="ask-flow">
             <div class="ask-input">Match names and dates in the question to event data</div>
             <div class="ask-router">Model chooses a response</div>
@@ -87,6 +90,7 @@
             </div>
             <div class="ask-result">Query this event only → Check rows → Answer</div>
           </div>
+          <button type="button" class="ask-replay" hidden>↻ Replay custom SQL path</button>
         </figure>
         <div class="benchmarks">
           <section>
@@ -234,6 +238,7 @@
     showLinkedProject();
   </script>
   <script src="/js/lightbox.js"></script>
+  <script src="/js/planask-map.js" defer></script>
   <script src="/js/demo-planz.js?v=4" defer></script>
   <script src="/js/demo-flows.js?v=4" defer></script>
 </body>
