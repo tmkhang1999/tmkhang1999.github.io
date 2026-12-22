@@ -24,7 +24,7 @@
 
   <!-- Bootstrap CSS only for the grid, navbar and utility classes; no Bootstrap JS or jQuery is needed -->
   <link href="/css/bootstrap.min.css?v=1.1" rel="stylesheet">
-  <link href="/css/styles.css?v=8.6" rel="stylesheet">
+  <link href="/css/styles.css?v=8.7" rel="stylesheet">
   <script src="https://kit.fontawesome.com/fa08c37f04.js" crossorigin="anonymous" defer></script>
   <link href="/css/demo-planz.css?v=4" rel="stylesheet">
   <link href="/css/demo-flows.css?v=4" rel="stylesheet">
@@ -90,17 +90,27 @@
             <p><strong>5.6 s</strong> median reply · <strong>$1.04</strong> estimated model cost per 1,000 messages on gpt-6-luna, excluding embeddings and hosting.</p>
           </section>
         </div>
+        <figure class="planask-map" id="planask-architecture">
+          <figcaption>
+            <strong>PlanAsk · SQL agent architecture</strong>
+            <a href="images/projects/planask-pipeline.svg?v=2" target="_blank" rel="noopener">Open full diagram ↗</a>
+          </figcaption>
+          <p>Swipe to follow the query →</p>
+          <div tabindex="0" role="region" aria-label="PlanAsk workflow, scroll horizontally to explore">
+            <img src="images/projects/planask-pipeline.svg?v=2" width="990" height="400" alt="Code matches the message to event data. The model can ask for clarification, reply directly, select a query template or write SQL. A guard checks model SQL before execution. PlanAsk checks the returned rows before answering.">
+          </div>
+        </figure>
         <details class="project-deep-dive">
           <summary>Evaluation, SQL checks and interactive demo</summary>
           <div class="project-deep-content">
             <ul class="project-evidence">
               <li>I tuned the agent on 250 messages, where it scored 89%. Two LLM reviewers graded each test reply against a rubric. A third resolved disagreements.</li>
               <li>Reviewers graded 96 of the 120 demo replies correct. I used the token rates at the time of that run to estimate cost.</li>
-              <li><a href="images/projects/planask-pipeline.svg?v=2">View the SQL workflow</a>. PlanAsk asks for clarification when names overlap. It accepts a single read-only query on event-specific views and checks the returned rows before answering.</li>
+              <li>PlanAsk asks for clarification when names overlap. It accepts a single read-only query on event-specific views and checks the returned rows before answering.</li>
               <li>On the original production backend, LangSmith traces and staff feedback guided fixes that reduced estimated run failures from 15% to 5%. This measures execution failures. The newer version logs each check, latency, cost and user feedback.</li>
             </ul>
             <div class="demo" data-demo="planz">
-              <a href="images/projects/planask-pipeline.svg?v=2" class="research-thumb"><img src="images/projects/planask-pipeline.svg?v=2" data-full="images/projects/planask-pipeline.svg?v=2" data-group="projects" data-caption="PlanAsk: how one chat message is answered" width="990" height="400" alt="Pipeline of the PlanAsk chat: a message goes through grounding in code, then one model call picks a query spec, model-written SQL, a question back or a plain reply. Model SQL passes a guard; the query runs on project-scoped views and the rows are checked before the answer." loading="lazy"></a>
+              <a href="/planask/#interactive-demo">Open the PlanAsk demo</a>
             </div>
           </div>
         </details>

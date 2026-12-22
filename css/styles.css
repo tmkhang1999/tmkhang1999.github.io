@@ -1875,7 +1875,18 @@ details.section-toggle > summary:hover .section-label { color: var(--accent); }
 .project-evidence { margin: 0 0 10px; padding-left: 20px; color: var(--text); }
 .project-evidence li { margin-bottom: 8px; line-height: var(--lh-body); }
 .project-evidence strong { color: var(--ink); }
-/* Keep the PlanAsk overview short so the next project is visible sooner. */
+.planask-map { grid-column: 1 / -1; width: 100%; min-width: 0; margin: 8px 0; }
+.planask-map figcaption {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 4px 16px; margin-bottom: 10px; color: var(--ink);
+}
+.planask-map a { color: var(--accent); font-size: var(--fs-small); }
+.planask-map > div { overflow-x: auto; border-radius: 12px; border: 1px solid var(--line); }
+.planask-map img { display: block; width: 100%; min-width: 820px; max-width: none; height: auto; }
+.planask-map p { display: none; }
+@media (max-width: 900px) {
+  .planask-map p { display: block; color: var(--muted); font-size: var(--fs-small); margin: 0 0 8px; }
+}
 .project-deep-dive { width: 100%; }
 .project-deep-dive > summary {
   display: inline-flex;
