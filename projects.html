@@ -50,12 +50,12 @@
   <div class="container page-wrap work-page">
 
     <h1 class="page-title">Projects</h1>
-    <p class="page-lede">I build AI tools for event planning, handwritten records and candidate search.</p>
+    <p class="page-lede">I build AI tools for event planning, handwritten records, candidate search and video analysis.</p>
     <nav class="project-index" aria-label="Jump to a project">
       <a href="#planz">Event agents &amp; SQL</a>
       <a href="#ocr">Medical OCR</a>
       <a href="#cv-jd">CV matching</a>
-      <a href="#earlier">Earlier work</a>
+      <a href="#computer-vision">Computer Vision</a>
     </nav>
     <div class="research-list">
 
@@ -160,13 +160,14 @@
       </p>
     </details>
 
-    <details class="section-toggle section-gap" id="earlier">
-      <summary><h2 class="section-label">Earlier work · 2021–23</h2></summary>
+    <section class="section-gap" id="computer-vision" aria-labelledby="earlier">
+      <h2 class="section-label has-lede" id="earlier">Computer Vision</h2>
+      <p class="research-meta">Detection, recognition &amp; tracking · 2021–23</p>
       <div class="research-list">
       <article class="research-item is-project is-split" id="viettel">
         <div class="research-content">
           <p class="research-meta">Viettel High Tech, May to Aug 2023</p>
-          <h2 class="research-heading plain">Face recognition model serving</h2>
+          <h3 class="research-heading plain">Face recognition model serving</h3>
           <p class="research-body">I prototyped a serving pipeline using NVIDIA Triton and Kubernetes. Dynamic batching delivered <strong>about 3× the throughput</strong> per machine in internal tests.</p>
           <p class="research-links">
             <a href="/about.html#viettel" class="research-link"><i class="fas fa-briefcase" aria-hidden="true"></i>Details</a>
@@ -180,7 +181,7 @@
       <article class="research-item is-project is-split" id="pionero">
         <div class="research-content">
           <p class="research-meta">Pionero, Jun to Dec 2021</p>
-          <h2 class="research-heading plain">Office check-in with existing cameras</h2>
+          <h3 class="research-heading plain">Office check-in with existing cameras</h3>
           <p class="research-body">In a seven-person team, I built face recognition for office attendance using the existing cameras. Check-in wait times fell by <strong>70%</strong>.</p>
           <p class="research-links">
             <a href="/about.html#pionero" class="research-link"><i class="fas fa-briefcase" aria-hidden="true"></i>Details</a>
@@ -192,10 +193,17 @@
       </article>
 
       </div>
-      <h3>Other projects</h3>
       <ul class="plain-list">
         <li class="has-icon"><span class="list-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 7V3h4M18 3h4v4M22 17v4h-4M6 21H2v-4"/><path d="M5 15v-2.5L7 9h10l2 3.5V15z"/><circle cx="8.5" cy="15.5" r="1.5"/><circle cx="15.5" cy="15.5" r="1.5"/></svg></span><div><span class="list-date">Oct 2023</span><strong>Intelligent Traffic System</strong> · finds, counts and tracks vehicles in video, estimates their speed and reads licence plates.
           <span class="inline-links"><a href="https://github.com/tmkhang1999/YOLOv8-DeepSORT-PaddleOCR-Supervision-Vehicle-Management-System" class="research-link" target="_blank" rel="noopener" aria-label="Code for Intelligent Traffic System"><i class="fab fa-github" aria-hidden="true"></i>Code</a></span></div></li>
+        <li class="has-icon"><span class="list-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 7V3h4M18 3h4v4M22 17v4h-4M6 21H2v-4"/><circle cx="12" cy="12" r="5.5"/><path d="M10 10.5v.01M14 10.5v.01"/><path d="M9.8 13.5a2.8 2.8 0 0 0 4.4 0"/></svg></span><div><span class="list-date">Apr to May 2022</span><strong>Face Emotion Recognition</strong> · detects faces in live video and classifies facial expressions.
+          <span class="inline-links"><a href="https://github.com/tmkhang1999/Face-Emotion-Recognition" class="research-link" target="_blank" rel="noopener" aria-label="Code for Face Emotion Recognition"><i class="fab fa-github" aria-hidden="true"></i>Code</a></span></div></li>
+      </ul>
+    </section>
+
+    <details class="section-toggle section-gap" id="other-projects">
+      <summary><h2 class="section-label">Other projects</h2></summary>
+      <ul class="plain-list">
         <li class="has-icon"><span class="list-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 9h11v5.5A4.5 4.5 0 0 1 11.5 19h-2A4.5 4.5 0 0 1 5 14.5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8.5 3.5c-.8.8.8 1.7 0 2.5M12.5 3.5c-.8.8.8 1.7 0 2.5"/></svg></span><div><span class="list-date">Jun 2023</span><strong>Starbucks Customer Behaviors</strong> · compares offer response rates across groups of rewards app users.
           <span class="inline-links"><a href="https://github.com/tmkhang1999/Starbuck-Capstone" class="research-link" target="_blank" rel="noopener" aria-label="Code for Starbucks Customer Behaviors"><i class="fab fa-github" aria-hidden="true"></i>Code</a> <a href="https://medium.com/@khangtm99/exploring-starbuckss-customer-behaviors-for-deeper-insights-823da0505e89" class="research-link" target="_blank" rel="noopener" aria-label="Article for Starbucks Customer Behaviors"><i class="fab fa-medium" aria-hidden="true"></i>Article</a></span></div></li>
         <li class="has-icon"><span class="list-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5h12v8H8l-3 3v-3H3z"/><path d="M6 8.5h6"/><path d="M15 12l3 3"/><rect x="17" y="15" width="4" height="4" rx="1"/><path d="M15 9h2.5"/><rect x="17.5" y="7" width="4" height="4" rx="1"/></svg></span><div><span class="list-date">Mar 2023</span><strong>Disaster Response</strong> · classifies emergency messages by the type of assistance requested.
@@ -208,8 +216,6 @@
           <span class="inline-links"><a href="https://github.com/tmkhang1999/ktran2-agent" class="research-link" target="_blank" rel="noopener" aria-label="Agent code for Weather Poller"><i class="fab fa-github" aria-hidden="true"></i>Agent code</a> <a href="https://github.com/tmkhang1999/ktran2-server" class="research-link" target="_blank" rel="noopener" aria-label="Server code for Weather Poller"><i class="fab fa-github" aria-hidden="true"></i>Server code</a></span></div></li>
         <li class="has-icon"><span class="list-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v10M5 17v-4h14v4"/></svg></span><div><span class="list-date">Feb to May 2022</span><strong>Family Tree</strong> · a web app for making and sharing family trees, with sign-in and a REST API.
           <span class="inline-links"><a href="https://github.com/tmkhang1999/Family-Tree" class="research-link" target="_blank" rel="noopener" aria-label="Code for Family Tree"><i class="fab fa-github" aria-hidden="true"></i>Code</a></span></div></li>
-        <li class="has-icon"><span class="list-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 7V3h4M18 3h4v4M22 17v4h-4M6 21H2v-4"/><circle cx="12" cy="12" r="5.5"/><path d="M10 10.5v.01M14 10.5v.01"/><path d="M9.8 13.5a2.8 2.8 0 0 0 4.4 0"/></svg></span><div><span class="list-date">Apr to May 2022</span><strong>Face Emotion Recognition</strong> · detects faces in live video and classifies facial expressions.
-          <span class="inline-links"><a href="https://github.com/tmkhang1999/Face-Emotion-Recognition" class="research-link" target="_blank" rel="noopener" aria-label="Code for Face Emotion Recognition"><i class="fab fa-github" aria-hidden="true"></i>Code</a></span></div></li>
       </ul>
     </details>
   </div>
@@ -223,20 +229,6 @@
       <a class="link-text" href="mailto:khangtm99@gmail.com">Email</a>
     </p>
   </footer>
-  <script>
-    // Open the archive for old project links and the page index.
-    const archive = document.getElementById('earlier');
-    function showLinkedProject() {
-      const target = document.getElementById(location.hash.slice(1));
-      if (target && archive.contains(target)) {
-        archive.open = true;
-        target.scrollIntoView();
-      }
-    }
-    window.addEventListener('hashchange', showLinkedProject);
-    document.querySelector('a[href="#earlier"]').addEventListener('click', () => { archive.open = true; });
-    showLinkedProject();
-  </script>
   <script src="/js/lightbox.js"></script>
   <script src="/js/planask-map.js" defer></script>
   <script src="/js/demo-planz.js?v=4" defer></script>
