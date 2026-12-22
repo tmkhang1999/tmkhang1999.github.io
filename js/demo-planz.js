@@ -600,7 +600,7 @@
     function play() {
       state.started = true;
       resetRun();
-      if (rmq.matches) { finish(); return; }
+      if (rmq.matches || document.documentElement.classList.contains('still')) { finish(); return; }
       state.phase = 'playing';
       setControls();
       applyGraphState();
@@ -741,6 +741,7 @@
     }
 
     // If the user turns on reduced motion mid-run, jump to the still frame.
+    window.addEventListener('motionchange', () => { if (document.documentElement.classList.contains('still') && state.phase === 'playing') finish(); });
     if (rmq.addEventListener) {
       rmq.addEventListener('change', function () { if (rmq.matches && state.phase === 'playing') finish(); });
     }

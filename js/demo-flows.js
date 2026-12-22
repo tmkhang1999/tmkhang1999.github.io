@@ -10,13 +10,13 @@
   'use strict';
 
   var NS = 'http://www.w3.org/2000/svg';
-  var HOLD_MS = 2000;
+
   var WIDE_MIN = 560;
   var WIDE_MAX = 720;
   var uidCount = 0;
   var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
 
-  function reducedMotion() { return !!(mq && mq.matches); }
+  function reducedMotion() { return document.documentElement.classList.contains('still') || !!(mq && mq.matches); }
   function clamp01(p) { return p < 0 ? 0 : (p > 1 ? 1 : p); }
   function easeOut(p) { return 1 - Math.pow(1 - p, 3); }
   function r1(v) { return Math.round(v * 10) / 10; }
@@ -686,14 +686,14 @@
     ocr: {
       size: { wide: [560, 340], tall: [300, 638] },
       build: buildOcr,
-      caption: 'Drawn sample form, no real data. About 2,000 images an hour.',
+      caption: 'Drawn sample form, no real data. About 2,000 forms an hour.',
       label: 'Animated workflow of the handwritten form reader. A drawn form image goes into a ' +
         'RabbitMQ queue and its header and footer are cropped off. A Redis circuit breaker on the link to the model server opens, the job ' +
         'waits in the queue, and the breaker closes again. Qwen3-VL-8B, fine-tuned with LoRA and ' +
         'served on vLLM, finds each field box on the form with visual grounding and reads the 14 fields one by one. An uncertain field gets a second check: the ' +
         'model re-reads it and, if it is unsure again, a person reviews it, then it is saved. ' +
         'Failed jobs go to RabbitMQ retry queues with short, medium and long delays, then a ' +
-        'dead-letter queue. About 2,000 images an hour.'
+        'dead-letter queue. About 2,000 forms an hour.'
     },
     cvjd: {
       size: { wide: [560, 340], tall: [300, 600] },
@@ -748,7 +748,7 @@
         (e && e.message ? e.message : e));
       return false;
     }
-    root.setAttribute('role', 'img');
+    root.setAttribute('role', 'group');
     root.setAttribute('aria-label', this.def.label);
     root._dfDemo = this;
     return true;
@@ -777,6 +777,17 @@
     cap.setAttribute('aria-hidden', 'true');
     cap.textContent = this.def.caption;
     root.appendChild(cap);
+    var replay = document.createElement('button'), demo = this;
+    replay.className = 'ask-replay';
+    replay.type = 'button';
+    replay.textContent = '↻ Replay workflow';
+    replay.addEventListener('click', function () {
+      demo.stop();
+      demo.t = 0;
+      demo.fresh = false;
+      demo.start();
+    });
+    root.appendChild(replay);
     var S = new Scene(svg, 'df' + (++uidCount), sx);
     this.def.build(S, mode === 'wide');
     if (S.measureFailed) warn('"' + this.name + '": some line lengths could not be measured; those lines show without the draw-in.');
@@ -806,11 +817,7 @@
     this.raf = requestAnimationFrame(this.tick);
   };
   Demo.prototype.hold = function () {
-    var self = this;
-    this.setState('holding');
-    this.timer = setTimeout(function () {
-      self.timer = 0; self.t = 0; self.scene.render(0); self.start();
-    }, HOLD_MS);
+    this.setState('complete');
   };
   Demo.prototype.stop = function () {
     if (this.raf) cancelAnimationFrame(this.raf);
@@ -855,6 +862,7 @@
       each(function (dm) { dm.visible = true; dm.update(); });
     }
     document.addEventListener('visibilitychange', function () { each(function (dm) { dm.update(); }); });
+    window.addEventListener('motionchange', function () { each(function (dm) { dm.update(); }); });
     if (mq) {
       var onMq = function () { each(function (dm) { dm.update(); }); };
       if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);

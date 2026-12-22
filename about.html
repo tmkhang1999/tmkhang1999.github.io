@@ -24,7 +24,7 @@
 
   <!-- Bootstrap CSS only for the grid, navbar and utility classes; no Bootstrap JS or jQuery is needed -->
   <link href="/css/bootstrap.min.css?v=1.1" rel="stylesheet">
-  <link href="/css/styles.css?v=8.6" rel="stylesheet">
+  <link href="/css/styles.css?v=9.0" rel="stylesheet">
   <script src="https://kit.fontawesome.com/fa08c37f04.js" crossorigin="anonymous" defer></script>
 </head>
 
@@ -45,31 +45,17 @@
   </nav>
 
   <main id="main" tabindex="-1">
-  <div class="about-intro container">
-    <h1 class="hero-name">Khang Tran</h1>
-    <p class="hero-title">AI research &amp; engineering</p>
-    <div class="hero-status"><span class="status-dot" aria-hidden="true"></span>Research and ML/AI engineering roles &middot; Open to relocate</div>
-    <p class="hero-bio">I study how models handle light, texture and training images. In industry, I’ve built AI tools for event planners and staff processing handwritten forms.</p>
-    <div class="icon-row">
-      <a href="https://www.linkedin.com/in/khangtm99/" class="icon-link" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
-            <a href="https://github.com/tmkhang1999" class="icon-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a>
-            <a href="mailto:khangtm99@gmail.com" class="icon-link"><i class="fas fa-envelope" aria-hidden="true"></i>khangtm99@gmail.com</a>
-    </div>
-  </div>
-
-  <div class="container">
-
-    <nav class="experience-jump" aria-label="Jump to experience">
-      <span class="experience-jump-label">Explore my work</span>
+  <div class="container page-wrap work-page">
+    <h1 class="page-title" id="xp-title">Experience</h1>
+    <nav class="project-index" aria-label="Jump to experience">
       <a href="#vision-research">Vision research</a>
       <a href="#image-quality">Image quality</a>
-      <a href="#agent-systems">Agent systems</a>
+      <a href="#vitex">Agent systems</a>
       <a href="#document-ai">Document AI</a>
       <a href="#face-recognition">Face recognition</a>
     </nav>
 
     <section class="page-section" aria-labelledby="xp-title">
-      <h2 class="section-label" id="xp-title"><span class="emo" aria-hidden="true">&#x1F4BC;</span> Experience</h2>
       <div class="xp-timeline">
 
       <div class="xp-item" id="vision-research">
@@ -82,13 +68,13 @@
             </div>
             <p class="timeline-org"><strong>University of Amsterdam, with 3DUniversum</strong> &middot; Amsterdam, Netherlands</p>
             <p class="xp-sub"><a href="https://tmkhang1999.github.io/CIAI/" class="link-text" target="_blank" rel="noopener">Separating lighting from surface colour in real estate photos</a></p>
-            <ul class="timeline-details">
+            <p class="xp-note">On 30 held-out scenes, CIAI reduced variation in estimated surface brightness by 28% and 39% in two tests.</p><details class="xp-more"><summary>Method, results and supervision</summary><ul class="timeline-details">
               <li>Photo editors need to lighten shadows without washing out dark materials. <a class="link-text" href="/images/research/ciai-enhance.jpg">See both edits of the same room</a>.</li>
-              <li>Developed CIAI, a training method that uses two photos under different lights to teach a model to predict the same surface colour from each.</li>
+              <li>Developed CIAI, a training method that uses two photos under different lights to teach a model to estimate consistent surface brightness.</li>
               <li>Reduced variation in estimated surface brightness by 28% and 39% in two matched tests on 30 held-out scenes.</li>
               <li>Compared the trained model with six alternatives. It used about 70× fewer trainable parameters and ran about 5× faster than the diffusion baselines.</li>
             </ul>
-            <p class="xp-note">Supervised by <a href="https://staff.fnwi.uva.nl/th.gevers/" class="link-text" target="_blank" rel="noopener">Prof. Theo Gevers</a> and <a href="https://www.linkedin.com/in/sezer-karaoglu-1650a01a/" class="link-text" target="_blank" rel="noopener">Dr. Sezer Karaoglu</a> (UvA), with <a href="https://www.ntnu.edu/employees/s.ali.amirshahi" class="link-text" target="_blank" rel="noopener">Prof. Seyed Ali Amirshahi</a> and Prof. Luis Gomez Robledo (COSI). Defended in September 2026 at NTNU.</p>
+            <p class="xp-note">Supervised by <a href="https://staff.fnwi.uva.nl/th.gevers/" class="link-text" target="_blank" rel="noopener">Prof. Theo Gevers</a> and <a href="https://www.linkedin.com/in/sezer-karaoglu-1650a01a/" class="link-text" target="_blank" rel="noopener">Dr. Sezer Karaoglu</a> (UvA), with <a href="https://www.ntnu.edu/employees/s.ali.amirshahi" class="link-text" target="_blank" rel="noopener">Prof. Seyed Ali Amirshahi</a> and Prof. Luis Gomez Robledo (COSI). Defended in September 2026 at NTNU.</p></details>
             <p class="research-links">
             <a href="https://tmkhang1999.github.io/CIAI/" class="research-link" target="_blank" rel="noopener"><i class="fas fa-globe" aria-hidden="true"></i>Page</a>
             <a href="https://github.com/tmkhang1999/CIAI" class="research-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>Code</a>
@@ -112,11 +98,11 @@
             </div>
             <p class="timeline-org"><strong>Dispelix &amp; University of Eastern Finland</strong> &middot; Joensuu, Finland</p>
             <p class="xp-sub"><a href="reports/4C_Industrial_Project_Final_Report.pdf" class="link-text">Hyperspectral inspection of AR display gratings</a></p>
-            <ul class="timeline-details">
+            <p class="xp-note">Evaluated five defect types in a four-operator study.</p><details class="xp-more"><summary>Study design and results</summary><ul class="timeline-details">
               <li>Checking AR display parts by eye can miss small defects.</li>
               <li>Evaluated a hyperspectral inspection pipeline (450 to 950 nm) in a team of four, on five defect types.</li>
               <li>Measured repeatability in a four-operator study (Gage R&amp;R), with measurement variation under 12%.</li>
-            </ul>
+            </ul></details>
           </div>
           
         </div>
@@ -132,12 +118,12 @@
             </div>
             <p class="timeline-org"><a href="https://www.dxomark.com/" class="link-text" target="_blank" rel="noopener">DXOMARK</a> &middot; Paris, France &middot; Supervisor: <a href="https://www.linkedin.com/in/sira-ferradans/" class="link-text" target="_blank" rel="noopener">Dr. Sira Ferradans</a>, AI Scientific Director</p>
             <p class="xp-sub">Vision-language models for portrait image quality</p>
-            <ul class="timeline-details">
+            <p class="xp-note">My model’s scores correlated with expert rankings at 0.91 for noise and 0.93 for texture.</p><details class="xp-more"><summary>Training and expert evaluation</summary><ul class="timeline-details">
               <li>Camera tests need one score for portrait noise and one for texture, but the model gave one overall score.</li>
               <li>Helped design pairwise expert tests, then fine-tuned DeQA-Score, a vision-language model, for each attribute on the expert ratings.</li>
               <li>Compared three ways to adapt the model and reached rank correlations of 0.91 (noise) and 0.93 (texture) with experts.</li>
               <li>This internship led to my first paper, published at IS&amp;T Electronic Imaging in 2026.</li>
-            </ul>
+            </ul></details>
             <p class="research-links">
             <a href="https://library.imaging.org/ei/articles/38/12/GENAI-179" class="research-link" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i>Paper</a>
           </p>
@@ -160,26 +146,26 @@
             <p class="timeline-org"><a href="https://vitex.asia/" class="link-text" target="_blank" rel="noopener">Vitex Software JSC</a> &middot; Hanoi, Vietnam</p>
             <p class="xp-note">Full-time from Oct 2023 to Jul 2024, then part-time and remote from Aug 2024 to Dec 2025 during the MSc.</p>
             <p class="xp-sub" id="agent-systems"><a href="https://www.planz.ai/en/" class="link-text" target="_blank" rel="noopener">LLM agents: PlanZ, an AI assistant for event planning</a></p>
-            <ul class="timeline-details">
+            <p class="xp-note">I led development of the AI backend for event planning and database chat.</p><details class="xp-more"><summary>Architecture and evaluation</summary><ul class="timeline-details">
               <li>Event agencies need quick answers they can trust about suppliers and live event data.</li>
-              <li>Built <a href="https://github.com/tmkhang1999/PlanAsk" class="link-text" target="_blank" rel="noopener">PlanAsk</a>, an LLM agent that turns plain questions into read-only database queries on the event's own data. It now runs in PlanZ with real users. <a class="link-text" href="/planask/">Watch the product demo</a>.</li>
+              <li>Built <a href="https://github.com/tmkhang1999/PlanAsk" class="link-text" target="_blank" rel="noopener">PlanAsk</a>, an LLM agent that turns plain questions into read-only database queries on the event's own data. I continued developing V2 in 2026 on a separate short-term contract. <a class="link-text" href="/planask/">Watch the product demo</a>.</li>
               <li>Limited model-written SQL to one read-only query on project-scoped views, checked model decisions in code, and made the chat ask back when a name is ambiguous.</li>
               <li>Built a 250-message development set and a separate 360-message test event. Two LLM reviewers graded answers against a rubric: 89% correct on development messages, 80% on the new event's first run.</li>
               <li>Measured cost and speed on gpt-6-luna. The 120-message demo test had a 5.6-second median reply time and an estimated $1.04 in model tokens per 1,000 messages.</li>
               <li>Before PlanAsk, led the first production AI backend (LangGraph, RAG, text-to-SQL), which handled hundreds of requests a day. LangSmith traces, structured outputs and retries cut failed runs from about 15% to about 5% (estimate from monitoring).</li>
-            </ul>
+            </ul></details>
             <p class="xp-sub" id="document-ai">OCR with a vision-language model: handwritten Japanese vaccination forms</p>
-            <ul class="timeline-details">
+            <p class="xp-note">About 2,000 forms an hour with at least 92% exact matches across fields.</p><details class="xp-more"><summary>Model and review process</summary><ul class="timeline-details">
               <li>Staff had to retype each vaccination record. The system lets them focus on entries still uncertain after a second pass.</li>
               <li>Fine-tuned Qwen3-VL-8B with LoRA and built a self-hosted vLLM pipeline that reads 14 fields per form.</li>
-              <li>Processed about 2,000 images an hour with at least 92% of fields correct, which replaced manual data entry.</li>
+              <li>Processed about 2,000 forms an hour. At least 92% of field values matched the reference exactly.</li>
               <li>Built tiered RabbitMQ retries, a Redis circuit breaker and a second check for uncertain fields.</li>
-            </ul>
+            </ul></details>
             <p class="xp-sub"><a href="https://github.com/tmkhang1999/CV-JD-Matching" class="link-text" target="_blank" rel="noopener">LLM and semantic search: CV-JD Matching, 2025</a></p>
-            <ul class="timeline-details">
+            <details class="xp-more"><summary>Matching method</summary><ul class="timeline-details">
               <li>Built CV-JD Matching, an internal tool that ranks CVs with semantic search and rule checks for the HR team.</li>
               <li>Helped HR shortlist the top 10 candidates per role.</li>
-            </ul>
+            </ul></details>
           </div>
           <figure class="xp-photo">
             <img src="images/experience/thumb/vitex.jpg" data-full="images/experience/vitex.jpg" data-group="experience" data-caption="With the Vitex team" alt="With the Vitex team" loading="lazy">
@@ -198,11 +184,11 @@
             </div>
             <p class="timeline-org"><a href="https://viettelhightech.vn/" class="link-text" target="_blank" rel="noopener">Viettel High Tech (VHT), Viettel Group</a> &middot; Hanoi, Vietnam &middot; Supervisor: <a href="https://www.linkedin.com/in/van-bang-le-aba45068/" class="link-text" target="_blank" rel="noopener">BangLV</a></p>
             <p class="xp-sub">Model serving for a video surveillance system</p>
-            <ul class="timeline-details">
+            <p class="xp-note">Dynamic batching roughly tripled throughput per machine in internal tests.</p><details class="xp-more"><summary>Serving architecture</summary><ul class="timeline-details">
               <li>Face-recognition serving needed more throughput from each machine.</li>
               <li>Prototyped face-recognition serving with ONNX, NVIDIA Triton and Kubernetes, where dynamic batching handled about 3x more work in internal tests.</li>
               <li>Added runtime model loading and unloading, and built a service-discovery server that tracks services and models.</li>
-            </ul>
+            </ul></details>
           </div>
           <figure class="xp-photo">
             <img src="images/experience/thumb/viettel.jpg" data-full="images/experience/viettel.jpg" data-group="experience" data-caption="With the Viettel High Tech team" alt="With the Viettel High Tech team" loading="lazy">
@@ -221,11 +207,11 @@
             </div>
             <p class="timeline-org"><strong>International Research Institute MICA (HUST)</strong> &middot; Hanoi, Vietnam &middot; Mentor <a href="https://scholar.google.com.vn/citations?user=RmM94TIAAAAJ&amp;hl=en" class="link-text" target="_blank" rel="noopener">Dr. Thanh-Hai Tran</a></p>
             <p class="xp-sub">Medical image segmentation: polyps in colonoscopy (mentored project)</p>
-            <ul class="timeline-details">
+            <details class="xp-more"><summary>Research details</summary><ul class="timeline-details">
               <li>Doctors need models that outline polyps in colonoscopy images accurately.</li>
               <li>Prepared polyp datasets and replaced the ViT blocks in TransFuse with Swin Transformer blocks, mentored by Dr. Thanh-Hai Tran.</li>
               <li>Raised the overlap scores on the ETIS test set (mDice 0.733 to 0.770, mIoU 0.659 to 0.700).</li>
-            </ul>
+            </ul></details>
           </div>
           
         </div>
@@ -241,12 +227,12 @@
             </div>
             <p class="timeline-org"><a href="https://www.pionero.io/ja/" class="link-text" target="_blank" rel="noopener">Pionero JSC</a> &middot; Hanoi, Vietnam &middot; Supervisor: <a href="https://www.linkedin.com/in/vanhuyz/" class="link-text" target="_blank" rel="noopener">Huy Van</a></p>
             <p class="xp-sub" id="face-recognition">Face-recognition attendance system</p>
-            <ul class="timeline-details">
+            <p class="xp-note">Face recognition reduced check-in waits by 70%.</p><details class="xp-more"><summary>Attendance workflow</summary><ul class="timeline-details">
               <li>Staff waited in line to check in at the office.</li>
               <li>Built face-recognition attendance with YOLOv5 and FaceNet on existing office cameras, in a 7-person Scrum team.</li>
               <li>Cut check-in waiting time by 70%, running at 30 to 40 FPS end to end.</li>
               <li>Reached F1 0.90 for face detection and 0.92 for recognition on 10,188 annotated test frames.</li>
-            </ul>
+            </ul></details>
           </div>
           <figure class="xp-photo">
             <img src="images/experience/thumb/pionero.jpg" data-full="images/experience/pionero.jpg" data-group="experience" data-caption="The Pionero team, Hanoi" alt="The Pionero team, Hanoi" loading="lazy">
@@ -260,7 +246,7 @@
     </section>
 
     <section class="page-section" aria-labelledby="edu-title">
-      <h2 class="section-label" id="edu-title"><span class="emo" aria-hidden="true">&#x1F393;</span> Education</h2>
+      <h2 class="section-label" id="edu-title">Education</h2>
       <div class="xp-timeline">
 
         <div class="xp-item">
@@ -276,14 +262,14 @@
                 <img src="images/logos/ujm-wordmark.png" alt="Universit&eacute; Jean Monnet">
                 <img src="images/logos/uef-wordmark.png" alt="University of Eastern Finland">
               </div>
-              <ul class="timeline-details">
+              <details class="xp-more"><summary>Coursework and distinctions</summary><ul class="timeline-details">
                 <li>Erasmus Mundus master's programme at NTNU (Norway), Jean Monnet University (France) and the University of Eastern Finland.</li>
                 <li>Admitted 1st of 198 applicants with a full Erasmus Mundus Consortium Scholarship. Average grade B (Very Good).</li>
                 <li>Thesis at the University of Amsterdam with the industry partner 3DUniversum.</li>
                 <li>Imaging and vision courses included Advanced Image Processing, Advanced Deep Learning, 3D Models in Computer Vision and Pattern Recognition.</li>
                 <li>Colour and light courses included Light-Matter Interaction and Materials Appearance, Advanced Spectral Imaging Devices and Colour Science Laboratory.</li>
                 <li>I also took From Statistics to Data Mining and Eye Tracking.</li>
-              </ul>
+              </ul></details>
             </div>
             <div class="photo-strip">
             <figure><img src="images/experience/thumb/cosi-ntnu.jpg" data-full="images/experience/cosi-ntnu.jpg" data-group="experience" data-caption="COSI cohort at NTNU, Gj&oslash;vik" alt="COSI cohort at NTNU, Gj&oslash;vik" loading="lazy"><figcaption>COSI cohort at NTNU, Gj&oslash;vik</figcaption></figure>
@@ -303,10 +289,10 @@
                 <span class="timeline-duration">Jan 2019 to Dec 2022</span>
               </div>
               <p class="timeline-org"><strong>State University of New York at Oswego</strong> &middot; Oswego, NY, USA</p>
-              <ul class="timeline-details">
+              <details class="xp-more"><summary>Coursework and distinctions</summary><ul class="timeline-details">
                 <li>GPA 3.81/4.0, Summa Cum Laude. President's List three times and Dean's List three times.</li>
                 <li>Destination Oswego Scholarship and Merit Scholarship.</li>
-              </ul>
+              </ul></details>
             </div>
             <figure class="xp-photo">
             <img src="images/experience/thumb/oswego-graduation.jpg" data-full="images/experience/oswego-graduation.jpg" data-group="experience" data-caption="Graduation, SUNY Oswego" alt="Graduation, SUNY Oswego" loading="lazy">
@@ -319,7 +305,7 @@
     </section>
 
     <section class="page-section" aria-labelledby="awards-title">
-      <h2 class="section-label" id="awards-title"><span class="emo" aria-hidden="true">&#x1F3C6;</span> Honours and awards</h2>
+      <h2 class="section-label" id="awards-title">Honours and awards</h2>
       <div class="awards-wrap">
         <ul class="award-list">
         <li><span class="yr">2026</span><i class="fas fa-trophy" aria-hidden="true"></i><span>Best Student Paper Award, IS&amp;T Electronic Imaging 2026, for the co-authored paper &quot;<a href="https://library.imaging.org/ei/articles/38/12/GENAI-179" class="link-text" target="_blank" rel="noopener">Adapting DeQA-Score for Attribute-Specific Portrait Quality Assessment</a>&quot;.</span></li>
@@ -334,8 +320,8 @@
       </div>
     </section>
 
-    <section class="page-section" aria-labelledby="act-title">
-      <h2 class="section-label" id="act-title"><span class="emo" aria-hidden="true">&#x1F91D;</span> Activities</h2>
+    <details class="section-toggle compact" aria-labelledby="act-title">
+      <summary><h2 class="section-label" id="act-title">Activities</h2></summary>
       <ul class="award-list">
         <li><span class="yr">2024</span><i class="fas fa-users" aria-hidden="true"></i><span>Organizing Committee, EM Sharing 2024 (Jan to Mar 2024), an event that helps Vietnamese students apply to Erasmus Mundus.</span></li>
         <li><span class="yr">2020</span><i class="fas fa-flag" aria-hidden="true"></i><span>Team Lead, FPT Data-centric AI Competition, with a team of 4 detecting improperly worn masks.</span></li>
@@ -347,10 +333,10 @@
         <figure><img src="images/life/thumb/em-sharing.jpg" data-full="images/life/em-sharing.jpg" data-group="em" data-caption="EM Sharing 2024: helping Vietnamese students apply to Erasmus Mundus" alt="EM Sharing 2024, which I helped organise" loading="lazy"><figcaption>EM Sharing 2024, which I helped organise</figcaption></figure>
         <figure><img src="images/life/thumb/em-scholars.jpg" data-full="images/life/em-scholars.jpg" data-group="em" data-caption="Erasmus Mundus scholars from Vietnam at the EU Delegation" alt="With Erasmus Mundus scholars from Vietnam at the EU Delegation" loading="lazy"><figcaption>With Erasmus Mundus scholars from Vietnam at the EU Delegation</figcaption></figure>
       </div>
-    </section>
+    </details>
 
-    <section class="page-section" aria-labelledby="skills-title">
-      <h2 class="section-label" id="skills-title"><span class="emo" aria-hidden="true">&#x1F6E0;</span> Skills</h2>
+    <details class="section-toggle compact" aria-labelledby="skills-title">
+      <summary><h2 class="section-label" id="skills-title">Skills</h2></summary>
       <div class="skill-group">
         <h3 class="skill-group-label">Programming</h3>
         <div class="skill-tags">
@@ -387,10 +373,10 @@
           <span class="skill-tag">Vietnamese (native)</span> <span class="skill-tag">English (C1)</span> <span class="skill-tag">French (learning)</span>
         </div>
       </div>
-    </section>
+    </details>
 
-    <section class="page-section" aria-labelledby="certs-title">
-      <h2 class="section-label" id="certs-title"><span class="emo" aria-hidden="true">&#x1F4DC;</span> Certificates</h2>
+    <details class="section-toggle compact" aria-labelledby="certs-title">
+      <summary><h2 class="section-label" id="certs-title">Certificates</h2></summary>
       <ul class="plain-list">
         <li><a href="https://www.coursera.org/account/accomplishments/specialization/certificate/K6E2EDDZJ378" class="link-text" target="_blank" rel="noopener">Machine Learning Specialization (Coursera)</a></li>
         <li><a href="https://www.coursera.org/account/accomplishments/specialization/certificate/7M9SRQFRSX3S" class="link-text" target="_blank" rel="noopener">IBM Data Science Specialization (Coursera)</a></li>
@@ -399,15 +385,15 @@
         <li><a href="https://www.credly.com/badges/5571ff3d-14e7-478c-98e8-bd5c7a009d8a/linked_in_profile" class="link-text" target="_blank" rel="noopener">AWS Academy Cloud Security Foundations</a></li>
         <li>Deep Learning (AI VIETNAM)</li>
       </ul>
-    </section>
+    </details>
 
-    <section class="page-section" aria-labelledby="learn-title">
-      <h2 class="section-label" id="learn-title"><span class="emo" aria-hidden="true">&#x1F4DA;</span> How I learn</h2>
+    <details class="section-toggle compact" aria-labelledby="learn-title">
+      <summary><h2 class="section-label" id="learn-title">How I learn</h2></summary>
       <p class="section-lede">AI was not part of my curriculum when I started at SUNY Oswego in 2019, so I taught myself through Coursera, Udacity, papers and open-source code. I work the same way today. I read a new paper, build it and change it based on what the results show.</p>
-    </section>
+    </details>
 
     <section class="page-section" id="beyond" aria-labelledby="beyond-title">
-      <h2 class="section-label" id="beyond-title"><span class="emo" aria-hidden="true">&#x1F3C0;</span> Beyond work</h2>
+      <h2 class="section-label" id="beyond-title">Beyond work</h2>
 
       <div class="story">
         <div class="story-text">
@@ -450,7 +436,7 @@
     </section>
 
     <section class="page-section" aria-labelledby="contact-title">
-      <h2 class="section-label" id="contact-title"><span class="emo" aria-hidden="true">&#x1F4EC;</span> Get in touch</h2>
+      <h2 class="section-label" id="contact-title">Get in touch</h2>
       <p class="section-lede">I am looking for Research and ML/AI engineering roles and am open to relocation. Email is the fastest way to reach me.</p>
       <div class="icon-row">
         <a href="mailto:khangtm99@gmail.com" class="icon-link primary"><i class="fas fa-envelope" aria-hidden="true"></i>khangtm99@gmail.com</a>

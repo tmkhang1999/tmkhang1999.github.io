@@ -24,8 +24,9 @@
 
   <!-- Bootstrap CSS only for the grid, navbar and utility classes; no Bootstrap JS or jQuery is needed -->
   <link href="/css/bootstrap.min.css?v=1.1" rel="stylesheet">
-  <link href="/css/styles.css?v=8.6" rel="stylesheet">
+  <link href="/css/styles.css?v=9.0" rel="stylesheet">
   <script src="https://kit.fontawesome.com/fa08c37f04.js" crossorigin="anonymous" defer></script>
+  <script src="/js/motion.js" defer></script>
 </head>
 
 <body>
@@ -56,13 +57,14 @@
           </div>
         </div>
         <div class="hero-bio">
-          <p>I study <strong>computer vision and generative AI</strong>. Right now, I’m testing when image generators copy photos from their training data.</p>
-          <p>I also build <strong>multi-agent systems</strong> for event planning, <strong>SQL agents</strong> for querying project data and <strong>OCR</strong> tools for handwritten forms.</p>
+          <p>I study how <strong>vision models</strong> preserve colour and fine detail, and when <strong>generative AI</strong> copies training images.</p>
+          <p>I also build <strong>multi-agent systems</strong> for event planning, <strong>SQL agents</strong> for data analysis and <strong>OCR</strong> for handwritten records.</p>
+          <p class="credentials">Erasmus Mundus MSc · DXOMARK · Vitex Software</p>
         </div>
         <div class="hero-status"><span class="status-dot" aria-hidden="true"></span>Research and ML/AI engineering roles &middot; Open to relocate</div>
         <div class="icon-row">
           <a class="icon-link" href="#research-title">Research &darr;</a>
-          <a class="icon-link" href="#work-title">Engineering &darr;</a>
+          <a class="icon-link" href="#work-title">Projects &darr;</a>
           <a class="icon-link primary" href="/Khang-Tran-CV.pdf" download>CV (PDF)</a>
         </div>
         <div class="work-links social">
@@ -78,7 +80,7 @@
       </figure>
     </div>
   </section>
-  <script src="/js/cosmic-hero.js?v=8" defer></script>
+  <script src="/js/cosmic-hero.js?v=9" defer></script>
 
   <div class="container">
 
@@ -105,7 +107,7 @@
           </div>
           <p class="media-note"><span id="room-note">3DUniversum editing example</span> <button hidden type="button" id="room-switch">See CIAI output</button></p>
           <p>Real estate editors need to brighten shaded rooms while keeping furniture colours accurate. How can a model tell a dark material from a shadow?</p>
-          <p>I developed <strong>CIAI</strong>, a training method that pairs photos of the same room under different lights. In two tests on 30 scenes, it reduced variation in estimated surface brightness by <strong>28% and 39%</strong>.</p>
+          <p>I developed <strong>CIAI</strong>, a training method that uses pairs of differently lit photos to stabilise surface brightness estimates. In two tests on 30 scenes, it reduced variation in estimated surface brightness by <strong>28% and 39%</strong>.</p>
           <div class="work-links">
             <a href="/research.html#ciai">Method &amp; results</a>
             <a href="https://github.com/tmkhang1999/CIAI">Code</a>
@@ -133,7 +135,7 @@
     </section>
     <section class="page-section showcase" aria-labelledby="work-title">
       <div class="work-heading">
-        <h2 id="work-title">Engineering</h2>
+        <h2 id="work-title">Projects</h2>
         <a href="/projects.html">All projects &rarr;</a>
       </div>
       <article class="feature" id="vitex">
@@ -142,10 +144,10 @@
           <h3>Multi-agent event planning and a read-only SQL assistant</h3>
           <p>I led development of PlanZ’s AI backend. Its agents turn an event brief into a schedule and budget, and help planners find suppliers.</p>
           <p>I built <strong>PlanAsk</strong> so teams can ask about tasks, deadlines and spending in English or Vietnamese. It checks SQL before reading the event database and asks for clarification when names overlap.</p>
-          <p>In a 120-message simulation, LLM reviewers graded <strong>80% of replies correct</strong>. The agent stated 12 wrong answers as fact.</p>
-          <p class="test-note">OpenAI API · gpt-6-luna · 5.6 s median reply<br>Estimated model cost of $1.04 per 1,000 messages</p>
+          <p>On a new simulated event, LLM reviewers graded <strong>80% of replies correct</strong> (288 of 360). The agent stated 31 wrong answers as fact.</p>
+          <p class="test-note">Separate 120-message demo · gpt-6-luna · 5.6 s median reply<br>Estimated model cost of $1.04 per 1,000 messages</p>
           <div class="work-links">
-            <a href="/planask/#interactive-demo">Chat replay</a>
+            <a href="/planask/#act-ask">SQL replay</a>
             <a href="https://github.com/tmkhang1999/PlanAsk">Code</a>
             <a href="/posts/text-to-sql-lessons/">Write-up</a>
             <a href="/planask/#results">Test results</a>
@@ -177,7 +179,7 @@
       </article>
     </section>
     <script src="/js/selected-work.js?v=4" defer></script>
-    <script src="/js/companions.js?v=3" defer></script>
+    <script src="/js/companions.js?v=4" defer></script>
 
     <section class="page-section" aria-labelledby="edu-title">
       <h2 class="section-label" id="edu-title">Education</h2>

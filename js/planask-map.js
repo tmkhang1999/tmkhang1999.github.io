@@ -9,7 +9,7 @@
   let played = false;
 
   function play() {
-    if (!motion.matches) return;
+    if (!motion.matches || document.documentElement.classList.contains('still')) return;
     played = true;
     animations.forEach(animation => animation.cancel());
     animations = Array.from(steps, (step, index) => step.animate([
@@ -25,11 +25,12 @@
   }, { threshold: 0.75 });
 
   function sync() {
-    replay.hidden = !motion.matches;
+    replay.hidden = !motion.matches || document.documentElement.classList.contains('still');
     observer.disconnect();
-    if (motion.matches && !played) observer.observe(map);
-    if (!motion.matches) animations.forEach(animation => animation.cancel());
+    if (!replay.hidden && !played) observer.observe(map);
+    if (replay.hidden) animations.forEach(animation => animation.cancel());
   }
+  window.addEventListener('motionchange', sync);
   replay.addEventListener('click', play);
   motion.addEventListener('change', sync);
   sync();

@@ -8,6 +8,7 @@
 
   var D = window.PLANASK_DATA;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try { reduce = reduce || localStorage.getItem('pauseMotion') === 'yes'; } catch {}
   var speed = 1;
 
   function $(id) { return document.getElementById(id); }
@@ -430,11 +431,23 @@
     data: D
   };
 
+  // Direct SQL links skip the earlier acts while the browser is jumping down the page.
+  var directAsk = location.hash === '#act-ask';
+  if (directAsk) {
+    document.fonts.ready.then(function () {
+      if (location.hash !== '#act-ask') return;
+      $('act-ask').scrollIntoView({ behavior: 'instant', block: 'start' });
+      if (!started.ask) run('ask');
+      directAsk = false;
+    });
+  }
+
   // Start each act the first time it is mostly on screen.
   if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         var act = e.target.id.replace('act-', '');
+        if (directAsk && act !== 'ask') return;
         if (e.isIntersecting && !started[act] && ACTS[act]) { run(act); io.unobserve(e.target); }
       });
     }, { threshold: 0.35 });

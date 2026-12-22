@@ -10,7 +10,7 @@
   if (!svg || !tip) { return; }
 
   var NS = 'http://www.w3.org/2000/svg';
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = document.documentElement.classList.contains('still') || window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var DEFAULT_TIP = tip.textContent;
 
   // Facts come from the Experience and Projects pages; keep them in sync there first.
@@ -19,7 +19,7 @@
     { name: 'COSI MSc', year: '2024-26', x: 0.32, y: 0.65, text: 'Colour and spectral imaging. I ranked first of 198 applicants.' },
     { name: 'First paper', year: '2026', x: 0.54, y: 0.48, text: 'My DXOMARK work on portrait quality appeared at Electronic Imaging.' },
     { name: 'CIAI thesis', year: '2026', x: 0.73, y: 0.31, text: 'I trained a model to separate surface colour from light.' },
-    { name: 'PlanAsk release', year: '2026', x: 0.89, y: 0.13, text: 'I published my bilingual SQL agent, tests and demo.' }
+    { name: 'Image memory', year: 'Now', x: 0.89, y: 0.13, text: 'I study when image generators reproduce training images.' }
   ];
 
   function el(tag, attrs, parent) {

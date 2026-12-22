@@ -12,6 +12,7 @@
   <link href="/css/bootstrap.min.css?v=1.1" rel="stylesheet">
   <link href="/css/styles.css?v=8.6" rel="stylesheet">
   <link href="/planask/demo.css?v=9" rel="stylesheet">
+  <style>#act-ask:target { min-height: calc(100vh - 80px); }</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -44,14 +45,15 @@
         </video>
         <p class="pa-film-note">Illustrative event and sample chat replies. English narration and on-screen captions. Metrics are from a recorded test run.</p>
         <div class="pa-film-links">
-          <a class="pa-btn pa-btn-main" href="#interactive-demo">Explore the interactive replay</a>
+          <a class="pa-btn pa-btn-main" href="#interactive-demo">Explore planning workflow</a>
+          <a class="pa-btn" href="#act-ask">Skip to SQL replay</a>
           <a class="pa-btn" href="https://github.com/tmkhang1999/PlanAsk">View source code</a>
           <a class="link-text" href="/planask/media/planask.en.srt" download>English captions (.srt)</a>
           <a class="link-text" href="/posts/text-to-sql-lessons/">Technical write-up</a>
         </div>
       </section>
       <h2 id="results">How reliable was the chat?</h2>
-      <p>In the recorded test, 38 simulated conversations ran on gpt-6-luna via the OpenAI API. The token estimate uses test-time rates and excludes embeddings and hosting.</p>
+      <p>On a separate held-out event, LLM reviewers graded 288 of 360 replies correct (80%). The agent stated 31 wrong answers as fact. The numbers below describe the smaller demo run of 38 simulated conversations on gpt-6-luna via the OpenAI API. The token estimate uses test-time rates and excludes embeddings and hosting.</p>
       <ul class="pa-stats" aria-label="Recorded test results">
         <li><strong>80%</strong> graded correct (96/120)</li>
         <li><strong>$1.04</strong> estimated per 1,000 messages</li>
@@ -158,6 +160,6 @@
     </p>
   </footer>
   <script src="/planask/data.js?v=2"></script>
-  <script src="/planask/demo.js?v=7" defer></script>
+  <script src="/planask/demo.js?v=8" defer></script>
 </body>
 </html>

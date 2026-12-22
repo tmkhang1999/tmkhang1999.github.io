@@ -5,7 +5,7 @@
   const toggle = document.querySelector('#motion');
   if (!toggle || !Element.prototype.animate) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let paused = reduced.matches;
+  let paused = document.documentElement.classList.contains('still');
   const cast = [];
   const paths = [
     // character, anchor, start and end across the gap, optional margin excursion
@@ -140,7 +140,7 @@
     pet.walk.onfinish = () => {
       if (current !== pet) return;
       current = null;
-      schedule(1600);
+      schedule(5200);
       pet.reverse = !pet.reverse;
       pet.walk.currentTime = 0;
       place(pet);
@@ -152,7 +152,7 @@
   let current = null;
   let next = 1;
   let timer;
-  function schedule(delay = 800) {
+  function schedule(delay = 2400) {
     if (timer || current || paused || document.hidden) return;
     timer = setTimeout(() => {
       timer = null;
@@ -189,8 +189,7 @@
       sync(pet);
     });
   }
-  toggle.addEventListener('click', () => setPaused(!paused));
-  reduced.addEventListener('change', () => setPaused(reduced.matches));
+  window.addEventListener('motionchange', () => setPaused(document.documentElement.classList.contains('still')));
   document.addEventListener('visibilitychange', () => cast.forEach(sync));
 
   const resize = new ResizeObserver(() => cast.forEach(place));
@@ -239,7 +238,7 @@
     button.addEventListener('blur', () => {pet.focus = false; sync(pet);});
     button.addEventListener('click', react);
     button.disabled = paused;
-    toggle.hidden = false;
+    toggle.hidden = reduced.matches;
   }
   setPaused(paused);
   paths.forEach((path,i) => add(path,i).catch(() => console.warn('Illustration unavailable:', path[0])));
