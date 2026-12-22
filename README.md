@@ -8,7 +8,7 @@ This is the portfolio of Khang Tran, a Machine Learning Engineer. It shows resea
 
 | File | What it shows |
 |---|---|
-| `index.html` | Home: career constellation, CV, interactive projects, interests, news, education and contact |
+| `index.html` | Home: career constellation, CV, interactive projects, roaming mascots, education, news and contact |
 | `research.html` | Research projects and course reports |
 | `projects.html` | Industry and personal projects, with animated demos (`js/demo-planz.js`, `js/demo-flows.js`) |
 | `about.html` | Experience (work, education, awards, skills) |
@@ -30,7 +30,7 @@ Then open http://localhost:8000 in a browser. Stop the server with Ctrl+C. Pages
 
 ```
 css/        bootstrap.min.css (grid and utilities) and styles.css (all site styles)
-js/         cosmic-hero.js and selected-work.js (home), lightbox.js (photo viewer), project demos
+js/         cosmic-hero.js, selected-work.js and companions.js (home), lightbox.js (photo viewer), project demos
 images/     photos, logos and project icons, grouped by page
 favicons/   site icon and web manifest
 reports/    PDF reports linked from the research page
@@ -49,6 +49,10 @@ When you change the stylesheet, raise the version in every page, for example `st
 3. Give every image a short `alt` text and a `width` and `height`.
 4. Open the page at 1280, 768 and 375 pixels wide and check there is no sideways scroll.
 5. Commit and push to `main`.
+
+## Home illustrations
+
+The nine original SVGs in `images/personal/` have named parts. The paths in `js/companions.js` use the whitespace between sections and the outer margins. One character moves at a time. Hover, tap or focus it to play its own gesture. The motion control and the reduced-motion preference apply to every character.
 
 ## Publish
 

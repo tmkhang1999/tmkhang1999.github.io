@@ -1,21 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img">
 <title>League of Legends</title><desc>A small animated illustration of league of legends.</desc>
-<style>
-@media (prefers-reduced-motion:no-preference) {
- .move { transform-box: fill-box; transform-origin: center; animation: tilt 9s ease-in-out infinite; animation-delay: var(--delay); }
- .up { animation-name: bounce; }
- .wink { animation-name: blink; }
- .rise { animation-name: steam; }
- .turn { animation-name: turn; }
- @keyframes tilt { 0%,12%,100% {transform: rotate(0)} 3%,9% {transform:rotate(8deg)} 6% {transform:rotate(-8deg)} }
- @keyframes bounce { 0%,10%,100% {transform:translateY(0)} 3% {transform:translateY(-13px)} 6% {transform:translateY(1px)} 8% {transform:translateY(-5px)} }
- @keyframes blink { 0%,4%,9%,100% {transform:scaleY(1)} 2%,7% {transform:scaleY(.08)} }
- @keyframes steam { 0%,13%,100% {opacity:1} 10% {transform:translateY(-9px);opacity:0} 11%{transform:translateY(2px);opacity:0} }
- @keyframes turn { 0%,100% {transform:rotate(0)} 12%,99% {transform:rotate(360deg)} }
-}
-</style>
 <g stroke="#19182B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-<g style="--delay:6s"><g class="move"><path d="M36 34Q18 23 14 49L9 70Q9 89 30 68l6-6h28l6 6Q91 89 91 70l-5-21Q82 23 64 34Z" fill="#ABE0D8"/>
-<path d="M22 47h13m-6-6v13" stroke-width="5"/><circle cx="70" cy="49" r="4" fill="#F4B6CF"/><circle cx="79" cy="43" r="4" fill="#FFDB91"/>
-<g transform="translate(21 15) scale(.58)"><g fill="#19182B" stroke="none"><ellipse cx="40" cy="55" rx="3.3" ry="4.3"/><ellipse cx="60" cy="55" rx="3.3" ry="4.3"/></g><path d="M46 59q4 6 8 0" fill="none" stroke-width="2.5"/><path stroke="#ED8995" stroke-width="4" d="M30 60h4m32 0h4"/></g></g></g>
+<g class="body"><g class="move"><path d="M36 34Q18 23 14 49L9 70Q9 89 30 68l6-6h28l6 6Q91 89 91 70l-5-21Q82 23 64 34Z" fill="#ABE0D8"/>
+<path d="M22 47h13m-6-6v13" stroke-width="5"/><circle class="key" cx="70" cy="49" r="4" fill="#F4B6CF"/><circle class="key" cx="79" cy="43" r="4" fill="#FFDB91"/>
+<g transform="translate(21 15) scale(.58)"><g class="eyes" fill="#19182B" stroke="none"><ellipse cx="40" cy="55" rx="3.3" ry="4.3"/><ellipse cx="60" cy="55" rx="3.3" ry="4.3"/></g><path d="M46 59q4 6 8 0" fill="none" stroke-width="2.5"/><path stroke="#ED8995" stroke-width="4" d="M30 60h4m32 0h4"/></g></g></g>
+<g class="effect" opacity="0" stroke-width="2.5" fill="#FFDB91"><path d="M35 23 32 6l12 9 6-13 6 13 12-9-3 17Z"/></g>
 </g></svg>

@@ -15,11 +15,11 @@
 
   // Facts come from the Experience and Projects pages; keep them in sync there first.
   var STOPS = [
-    { name: 'Vitex', year: '2023-25', x: 0.10, y: 0.82, text: 'Led the AI backend for event planning and built OCR for handwritten forms.' },
-    { name: 'COSI MSc', year: '2024-26', x: 0.32, y: 0.65, text: 'Erasmus Mundus MSc in colour and spectral imaging. Admitted first of 198 applicants.' },
-    { name: 'EI paper award', year: '2026', x: 0.54, y: 0.48, text: 'Our DXOMARK paper on portrait quality won Best Student Paper at Electronic Imaging.' },
-    { name: 'CIAI thesis', year: '2026', x: 0.73, y: 0.31, text: 'Estimated surface brightness varied 39% less across lighting conditions in a matched ablation.' },
-    { name: 'PlanAsk release', year: '2026', x: 0.89, y: 0.13, text: 'Published the code, evaluation and demo of a bilingual text-to-SQL assistant for event planners.' }
+    { name: 'Vitex', year: '2023-25', x: 0.10, y: 0.82, text: 'I built event planning agents and medical OCR.' },
+    { name: 'COSI MSc', year: '2024-26', x: 0.32, y: 0.65, text: 'Colour and spectral imaging. I ranked first of 198 applicants.' },
+    { name: 'EI paper award', year: '2026', x: 0.54, y: 0.48, text: 'Our portrait quality paper won Best Student Paper.' },
+    { name: 'CIAI thesis', year: '2026', x: 0.73, y: 0.31, text: 'Brightness estimates varied 39% less in a matched test.' },
+    { name: 'PlanAsk release', year: '2026', x: 0.89, y: 0.13, text: 'I published my bilingual SQL agent, tests and demo.' }
   ];
 
   function el(tag, attrs, parent) {
@@ -68,7 +68,7 @@
     var n = Math.round(w * h / 2600);
     for (var i = 0; i < n; i++) {
       var st = el('circle', { cx: (rnd() * w).toFixed(1), cy: (rnd() * h).toFixed(1), r: (rnd() * 1.4 + 0.3).toFixed(2), fill: i % 11 ? 'var(--ink)' : 'var(--gold)', opacity: (0.2 + rnd() * 0.55).toFixed(2) }, svg);
-      if (!reduce && i % 7 === 0) { st.style.animation = 'sky-twinkle ' + (2 + rnd() * 3).toFixed(1) + 's ease-in-out ' + (rnd() * 3).toFixed(1) + 's infinite'; }
+      if (!reduce && !drawn && i % 7 === 0) { st.style.animation = 'sky-twinkle ' + (1 + rnd() * .6).toFixed(1) + 's ease-in-out ' + (rnd() * .5).toFixed(1) + 's'; }
     }
 
     var bg = el('g', {}, svg);
