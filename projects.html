@@ -24,7 +24,7 @@
 
   <!-- Bootstrap CSS only for the grid, navbar and utility classes; no Bootstrap JS or jQuery is needed -->
   <link href="/css/bootstrap.min.css?v=1.1" rel="stylesheet">
-  <link href="/css/styles.css?v=8.7" rel="stylesheet">
+  <link href="/css/styles.css?v=8.8" rel="stylesheet">
   <script src="https://kit.fontawesome.com/fa08c37f04.js" crossorigin="anonymous" defer></script>
   <link href="/css/demo-planz.css?v=4" rel="stylesheet">
   <link href="/css/demo-flows.css?v=4" rel="stylesheet">
@@ -72,13 +72,21 @@
             <a href="/posts/text-to-sql-lessons/" class="research-link"><i class="fas fa-file-alt" aria-hidden="true"></i>Write-up</a>
           </p>
         </div>
-        <figure class="planz-preview">
-          <p class="research-meta">PlanAsk · Recorded test conversation</p>
-          <blockquote>“How much have we spent on stage, sound, lights and LED altogether vs budget?”</blockquote>
-          <div class="spend"><span>148.6M VND spent</span><strong>53.1%</strong></div>
-          <div class="budget-track" aria-hidden="true"></div>
-          <p>131.4M VND left of the 280M VND budget</p>
-          <figcaption><a href="/planask/#interactive-demo">Replay the database query &rarr;</a></figcaption>
+        <figure class="planask-map" id="planask-architecture">
+          <figcaption>
+            <strong>PlanAsk · SQL agent</strong>
+            <a href="images/projects/planask-pipeline.svg?v=2" target="_blank" rel="noopener">Full architecture ↗</a>
+          </figcaption>
+          <div class="ask-flow">
+            <div class="ask-input">Match names and dates in the question to event data</div>
+            <div class="ask-router">Model chooses a response</div>
+            <div class="ask-routes">
+              <div><strong>Reply</strong>Answer directly or ask for details</div>
+              <div><strong>Template</strong>Code builds SQL</div>
+              <div><strong>Custom SQL</strong>Check for one read-only SELECT</div>
+            </div>
+            <div class="ask-result">Query this event only → Check rows → Answer</div>
+          </div>
         </figure>
         <div class="benchmarks">
           <section>
@@ -90,16 +98,6 @@
             <p><strong>5.6 s</strong> median reply · <strong>$1.04</strong> estimated model cost per 1,000 messages on gpt-6-luna, excluding embeddings and hosting.</p>
           </section>
         </div>
-        <figure class="planask-map" id="planask-architecture">
-          <figcaption>
-            <strong>PlanAsk · SQL agent architecture</strong>
-            <a href="images/projects/planask-pipeline.svg?v=2" target="_blank" rel="noopener">Open full diagram ↗</a>
-          </figcaption>
-          <p>Swipe to follow the query →</p>
-          <div tabindex="0" role="region" aria-label="PlanAsk workflow, scroll horizontally to explore">
-            <img src="images/projects/planask-pipeline.svg?v=2" width="990" height="400" alt="Code matches the message to event data. The model can ask for clarification, reply directly, select a query template or write SQL. A guard checks model SQL before execution. PlanAsk checks the returned rows before answering.">
-          </div>
-        </figure>
         <details class="project-deep-dive">
           <summary>Evaluation, SQL checks and interactive demo</summary>
           <div class="project-deep-content">
