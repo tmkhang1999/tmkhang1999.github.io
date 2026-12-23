@@ -30,7 +30,7 @@ Then open http://localhost:8000 in a browser. Stop the server with Ctrl+C. Pages
 
 ```
 css/        bootstrap.min.css (grid and utilities) and styles.css (all site styles)
-js/         cosmic-hero.js, selected-work.js and companions.js (home), lightbox.js (photo viewer), project demos
+js/         cosmic-hero.js, selected-work.js and companions.js (home), lightbox.js (photo viewer), visits.js (visit counts), project demos
 images/     photos, logos and project icons, grouped by page
 favicons/   site icon and web manifest
 reports/    PDF reports linked from the research page
@@ -53,6 +53,10 @@ When you change the stylesheet, raise the version in every page, for example `st
 ## Home illustrations
 
 The nine original SVGs in `images/personal/` have named parts. The paths in `js/companions.js` use the whitespace between sections and the outer margins. One character moves at a time. Hover, tap or focus it to play its own gesture. The motion control and the reduced-motion preference apply to every character.
+
+## Visit counts
+
+`js/visits.js` counts page views, CV opens and PlanAsk video plays with GoatCounter, without cookies, and shows the site total at the end of the footer (turn on "Allow adding visitor counts on your website" in GoatCounter). Set `CODE` in that file to the site code from goatcounter.com; while it is empty, nothing is loaded. A link such as `/?ref=company-name` shows up as its own referrer. Open a live page once with `#toggle-goatcounter` to leave out your own visits.
 
 ## Publish
 
