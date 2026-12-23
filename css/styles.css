@@ -2045,6 +2045,11 @@ img.thumb-whole { object-fit: contain !important; background: #242321; }
 .hero-copy .hero-title { color: var(--accent); font-size: var(--fs-card); }
 .hero-copy .hero-bio { max-width: 55ch; color: var(--text); margin: 20px 0 16px; }
 .hero-bio p { margin: 0 0 10px; }
+/* Topic list: the mark hangs in the margin so wrapped lines stay aligned */
+.hero-topics { list-style: none; margin: 0 0 10px; padding: 0; }
+.hero-topics li { position: relative; padding-left: 1.8em; margin-bottom: 4px; }
+.topic-mark { position: absolute; left: 0; }
+.hero-bio .hero-tools { font: var(--fs-small)/1.6 var(--font-date); color: var(--muted); }
 .hero-copy .hero-status { margin-left: 4px; color: var(--muted); }
 .hero-copy .icon-link.primary { border-color: var(--accent); }
 .work-links { display: flex; flex-wrap: wrap; column-gap: 22px; align-items: center; }
