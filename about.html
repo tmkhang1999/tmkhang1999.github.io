@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-scene="ha-giang">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,7 @@
   <meta name="description" content="Khang Tran’s work in computer vision research and applied AI, from portrait quality assessment to event planning agents and medical OCR.">
   <meta name="author" content="Khang Tran">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#19182B">
+  <meta name="theme-color" content="#0b2733">
   <link rel="canonical" href="https://tmkhang1999.github.io/about.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Khang Tran">
@@ -22,82 +22,90 @@
   <link rel="apple-touch-icon" href="/favicons/wolf.png">
   <link rel="manifest" href="/favicons/site.webmanifest">
 
-  <!-- Bootstrap CSS only for the grid, navbar and utility classes; no Bootstrap JS or jQuery is needed -->
-  <link href="/css/bootstrap.min.css?v=1.1" rel="stylesheet">
-  <link href="/css/styles.css?v=9.1" rel="stylesheet">
-  <script src="https://kit.fontawesome.com/fa08c37f04.js" crossorigin="anonymous" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&amp;family=Outfit:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="/css/demo-2.css?v=20">
+  <link rel="stylesheet" href="/css/pages.css?v=7">
+  <link rel="stylesheet" href="/css/lightbox.css?v=1">
+  <script src="/js/motion.js" defer></script>
+  <script src="/js/art.js?v=1" defer></script>
 </head>
-
 <body>
-  <a class="skip-link" href="#main">Skip to main content</a>
-
-  <nav class="navbar fixed-top site-navbar" aria-label="Main">
-    <div class="container d-flex justify-content-between align-items-center h-100">
-      <a href="/index.html" class="site-nav-brand" aria-label="Khang Tran, home page">kt.</a>
-      <div class="site-nav-links">
-        <a href="/index.html" class="site-nav-link site-nav-home">Home</a>
-        <a href="/research.html" class="site-nav-link">Research</a>
-        <a href="/projects.html" class="site-nav-link">Projects</a>
-        <a href="/about.html" class="site-nav-link active" aria-current="page">Experience</a>
-        <a href="/gallery.html" class="site-nav-link">Gallery</a>
-      </div>
-    </div>
-  </nav>
-
-  <main id="main" tabindex="-1">
-  <div class="container page-wrap work-page">
-    <h1 class="page-title" id="xp-title">Experience</h1>
-    <nav class="project-index" aria-label="Jump to experience">
-      <a href="#vision-research">Vision research</a>
-      <a href="#image-quality">Image quality</a>
-      <a href="#vitex">Agent systems</a>
-      <a href="#document-ai">Document AI</a>
-      <a href="#face-recognition">Face recognition</a>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="wrap top">
+    <a class="brand" href="/index.html" aria-label="Khang Tran, home page">kt.</a>
+    <nav aria-label="Main">
+      <a href="/research.html">Research</a>
+      <a href="/projects.html">Projects</a>
+      <a href="/about.html" aria-current="page">Experience</a>
+      <a href="/gallery.html">Gallery</a>
     </nav>
+    <a class="top-cv" href="/Khang-Tran-CV.pdf">CV (PDF)</a>
+  </header>
 
-    <section class="page-section" aria-labelledby="xp-title">
-      <div class="xp-timeline">
+  <main id="main" tabindex="-1" class="wrap">
+    <div class="banner journey" id="journey">
+      <div class="opening">
+        <h1>Experience</h1>
+        <p>Computer vision and applied AI since 2021, in industry and in research.</p>
+      </div>
+      <div class="plate">
+        <img src="/images/hero/places-plate.webp" width="2172" height="724" alt="An engraved night landscape with one road through it: limestone mountains and rice terraces in Vietnam, a lighthouse on Lake Ontario in America, a fjord in Norway, a Paris street corner in France, a snowy forest cabin in Finland, and a church tower among canal houses in the Netherlands.">
+        <img class="road" src="/images/hero/places-line.webp" width="2172" height="724" alt="">
+      </div>
+      <ol>
+        <li><a href="#vitex">Vietnam</a></li>
+        <li><a href="#oswego">America</a></li>
+        <li><a href="#cosi">Norway</a></li>
+        <li><a href="#image-quality">France</a></li>
+        <li><a href="#dispelix">Finland</a></li>
+        <li><a href="#vision-research">Netherlands</a></li>
+      </ol>
+    </div>
+
+    <div class="xp-timeline">
 
       <div class="xp-item" id="vision-research">
-        <div class="xp-logo"><img src="images/logos/uva.png" alt="University of Amsterdam"></div>
+        <div class="xp-logo"><img src="/images/logos/uva.png" alt="University of Amsterdam"></div>
         <div class="xp-card has-photo">
           <div class="xp-body">
             <div class="timeline-header">
-              <h3 class="timeline-role">Master's Thesis Researcher</h3>
+              <h2 class="timeline-role">Master's Thesis Researcher</h2>
               <span class="timeline-duration">Jan 2026 to Jul 2026</span>
             </div>
             <p class="timeline-org"><strong>University of Amsterdam, with 3DUniversum</strong> &middot; Amsterdam, Netherlands</p>
-            <p class="xp-sub"><a href="https://tmkhang1999.github.io/CIAI/" class="link-text" target="_blank" rel="noopener">Separating lighting from surface colour in real estate photos</a></p>
+            <p class="xp-sub"><a href="https://tmkhang1999.github.io/CIAI/">Separating lighting from surface colour in real estate photos</a></p>
             <p class="xp-note">On 30 held-out scenes, CIAI reduced variation in estimated surface brightness by 28% and 39% in two tests.</p><details class="xp-more"><summary>Method, results and supervision</summary><ul class="timeline-details">
-              <li>Photo editors need to lighten shadows without washing out dark materials. <a class="link-text" href="/images/research/ciai-enhance.jpg">See both edits of the same room</a>.</li>
+              <li>Photo editors need to lighten shadows without washing out dark materials. <a href="/images/research/ciai-enhance.jpg">See both edits of the same room</a>.</li>
               <li>Developed CIAI, a training method that uses two photos under different lights to teach a model to estimate consistent surface brightness.</li>
               <li>Reduced variation in estimated surface brightness by 28% and 39% in two matched tests on 30 held-out scenes.</li>
               <li>Compared the trained model with six alternatives. It used about 70× fewer trainable parameters and ran about 5× faster than the diffusion baselines.</li>
             </ul>
-            <p class="xp-note">Supervised by <a href="https://staff.fnwi.uva.nl/th.gevers/" class="link-text" target="_blank" rel="noopener">Prof. Theo Gevers</a> and <a href="https://www.linkedin.com/in/sezer-karaoglu-1650a01a/" class="link-text" target="_blank" rel="noopener">Dr. Sezer Karaoglu</a> (UvA), with <a href="https://www.ntnu.edu/employees/s.ali.amirshahi" class="link-text" target="_blank" rel="noopener">Prof. Seyed Ali Amirshahi</a> and Prof. Luis Gomez Robledo (COSI). Defended in September 2026 at NTNU.</p></details>
-            <p class="research-links">
-            <a href="https://tmkhang1999.github.io/CIAI/" class="research-link" target="_blank" rel="noopener"><i class="fas fa-globe" aria-hidden="true"></i>Page</a>
-            <a href="https://github.com/tmkhang1999/CIAI" class="research-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>Code</a>
-            <a href="https://urn.fi/urn:nbn:fi:uef-20261748" class="research-link" target="_blank" rel="noopener"><i class="fas fa-file-pdf" aria-hidden="true"></i>Thesis</a>
+            <p class="xp-note">Supervised by <a href="https://staff.fnwi.uva.nl/th.gevers/">Prof. Theo Gevers</a> and <a href="https://www.linkedin.com/in/sezer-karaoglu-1650a01a/">Dr. Sezer Karaoglu</a> (UvA), with <a href="https://www.ntnu.edu/employees/s.ali.amirshahi">Prof. Seyed Ali Amirshahi</a> and Prof. Luis Gomez Robledo (COSI). Defended in September 2026 at NTNU.</p></details>
+            <p class="links">
+            <a href="https://tmkhang1999.github.io/CIAI/">Page</a>
+            <a href="https://github.com/tmkhang1999/CIAI">Code</a>
+            <a href="https://urn.fi/urn:nbn:fi:uef-20261748">Thesis</a>
           </p>
           </div>
           <figure class="xp-photo">
-            <img src="images/experience/thumb/uva-3duniversum.jpg" data-full="images/experience/uva-3duniversum.jpg" data-group="experience" data-caption="With the 3DUniversum team, Amsterdam" alt="With the 3DUniversum team, Amsterdam" loading="lazy">
+            <a href="/images/experience/uva-3duniversum.jpg"><img src="/images/experience/thumb/uva-3duniversum.jpg" data-full="/images/experience/uva-3duniversum.jpg" data-group="experience" data-caption="With the 3DUniversum team, Amsterdam" alt="With the 3DUniversum team, Amsterdam" loading="lazy"></a>
             <figcaption>With the 3DUniversum team, Amsterdam</figcaption>
           </figure>
         </div>
       </div>
 
-      <div class="xp-item">
-        <div class="xp-logo"><img src="images/logos/uef-wordmark.png" alt="University of Eastern Finland"></div>
+      <div class="xp-item" id="dispelix">
+        <div class="xp-logo"><img src="/images/logos/uef-wordmark.png" alt="University of Eastern Finland"></div>
         <div class="xp-card">
           <div class="xp-body">
             <div class="timeline-header">
-              <h3 class="timeline-role">Student Researcher</h3>
+              <h2 class="timeline-role">Student Researcher</h2>
               <span class="timeline-duration">Sep 2025 to Dec 2025</span>
             </div>
             <p class="timeline-org"><strong>Dispelix &amp; University of Eastern Finland</strong> &middot; Joensuu, Finland</p>
-            <p class="xp-sub"><a href="reports/4C_Industrial_Project_Final_Report.pdf" class="link-text">Hyperspectral inspection of AR display gratings</a></p>
+            <p class="xp-sub"><a href="/reports/4C_Industrial_Project_Final_Report.pdf">Hyperspectral inspection of AR display gratings</a></p>
             <p class="xp-note">Evaluated five defect types in a four-operator study.</p><details class="xp-more"><summary>Study design and results</summary><ul class="timeline-details">
               <li>Checking AR display parts by eye can miss small defects.</li>
               <li>Evaluated a hyperspectral inspection pipeline (450 to 950 nm) in a team of four, on five defect types.</li>
@@ -109,14 +117,14 @@
       </div>
 
       <div class="xp-item" id="image-quality">
-        <div class="xp-logo"><img src="images/logos/dxomark.png" alt="DXOMARK"></div>
+        <div class="xp-logo"><img src="/images/logos/dxomark.png" alt="DXOMARK"></div>
         <div class="xp-card has-photo">
           <div class="xp-body">
             <div class="timeline-header">
-              <h3 class="timeline-role">Machine Learning Intern</h3>
+              <h2 class="timeline-role">Machine Learning Intern</h2>
               <span class="timeline-duration">Jun 2025 to Aug 2025</span>
             </div>
-            <p class="timeline-org"><a href="https://www.dxomark.com/" class="link-text" target="_blank" rel="noopener">DXOMARK</a> &middot; Paris, France &middot; Supervisor: <a href="https://www.linkedin.com/in/sira-ferradans/" class="link-text" target="_blank" rel="noopener">Dr. Sira Ferradans</a>, AI Scientific Director</p>
+            <p class="timeline-org"><a href="https://www.dxomark.com/">DXOMARK</a> &middot; Paris, France &middot; Supervisor: <a href="https://www.linkedin.com/in/sira-ferradans/">Dr. Sira Ferradans</a>, AI Scientific Director</p>
             <p class="xp-sub">Vision-language models for portrait image quality</p>
             <p class="xp-note">My model’s scores correlated with expert rankings at 0.91 for noise and 0.93 for texture.</p><details class="xp-more"><summary>Training and expert evaluation</summary><ul class="timeline-details">
               <li>Camera tests need one score for portrait noise and one for texture, but the model gave one overall score.</li>
@@ -124,31 +132,31 @@
               <li>Compared three ways to adapt the model and reached rank correlations of 0.91 (noise) and 0.93 (texture) with experts.</li>
               <li>This internship led to my first paper, published at IS&amp;T Electronic Imaging in 2026.</li>
             </ul></details>
-            <p class="research-links">
-            <a href="https://library.imaging.org/ei/articles/38/12/GENAI-179" class="research-link" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i>Paper</a>
+            <p class="links">
+            <a href="https://library.imaging.org/ei/articles/38/12/GENAI-179">Paper</a>
           </p>
           </div>
           <figure class="xp-photo">
-            <img src="images/experience/thumb/dxomark.jpg" data-full="images/experience/dxomark.jpg" data-group="experience" data-caption="The DXOMARK team, Paris" alt="The DXOMARK team, Paris" loading="lazy">
+            <a href="/images/experience/dxomark.jpg"><img src="/images/experience/thumb/dxomark.jpg" data-full="/images/experience/dxomark.jpg" data-group="experience" data-caption="The DXOMARK team, Paris" alt="The DXOMARK team, Paris" loading="lazy"></a>
             <figcaption>The DXOMARK team, Paris</figcaption>
           </figure>
         </div>
       </div>
 
       <div class="xp-item" id="vitex">
-        <div class="xp-logo"><img src="images/logos/vitex.png" alt="Vitex Software"></div>
+        <div class="xp-logo"><img src="/images/logos/vitex.png" alt="Vitex Software"></div>
         <div class="xp-card has-photo">
           <div class="xp-body">
             <div class="timeline-header">
-              <h3 class="timeline-role">AI Engineer</h3>
+              <h2 class="timeline-role">AI Engineer</h2>
               <span class="timeline-duration">Oct 2023 to Dec 2025</span>
             </div>
-            <p class="timeline-org"><a href="https://vitex.asia/" class="link-text" target="_blank" rel="noopener">Vitex Software JSC</a> &middot; Hanoi, Vietnam</p>
+            <p class="timeline-org"><a href="https://vitex.asia/">Vitex Software JSC</a> &middot; Hanoi, Vietnam</p>
             <p class="xp-note">Full-time from Oct 2023 to Jul 2024, then part-time and remote from Aug 2024 to Dec 2025 during the MSc.</p>
-            <p class="xp-sub" id="agent-systems"><a href="https://www.planz.ai/en/" class="link-text" target="_blank" rel="noopener">LLM agents: PlanZ, an AI assistant for event planning</a></p>
+            <p class="xp-sub" id="agent-systems"><a href="https://www.planz.ai/en/">LLM agents: PlanZ, an AI assistant for event planning</a></p>
             <p class="xp-note">I led development of the AI backend for event planning and database chat.</p><details class="xp-more"><summary>Architecture and evaluation</summary><ul class="timeline-details">
               <li>Event agencies need quick answers they can trust about suppliers and live event data.</li>
-              <li>Built <a href="https://github.com/tmkhang1999/PlanAsk" class="link-text" target="_blank" rel="noopener">PlanAsk</a>, an LLM agent that turns plain questions into read-only database queries on the event's own data. I continued developing V2 in 2026 on a separate short-term contract. <a class="link-text" href="/planask/">Watch the product demo</a>.</li>
+              <li>Built <a href="https://github.com/tmkhang1999/PlanAsk">PlanAsk</a>, an LLM agent that turns plain questions into read-only database queries on the event's own data. I continued developing V2 in 2026 on a separate short-term contract. <a href="/planask/">Watch the product demo</a>.</li>
               <li>Limited model-written SQL to one read-only query on project-scoped views, checked model decisions in code, and made the chat ask back when a name is ambiguous.</li>
               <li>Built a 250-message development set and a separate 360-message test event. Two LLM reviewers graded answers against a rubric: 89% correct on development messages, 80% on the new event's first run.</li>
               <li>Measured cost and speed on gpt-6-luna. The 120-message demo test had a 5.6-second median reply time and an estimated $1.04 in model tokens per 1,000 messages.</li>
@@ -161,28 +169,28 @@
               <li>Processed about 2,000 forms an hour. At least 92% of field values matched the reference exactly.</li>
               <li>Built tiered RabbitMQ retries, a Redis circuit breaker and a second check for uncertain fields.</li>
             </ul></details>
-            <p class="xp-sub"><a href="https://github.com/tmkhang1999/CV-JD-Matching" class="link-text" target="_blank" rel="noopener">LLM and semantic search: CV-JD Matching, 2025</a></p>
+            <p class="xp-sub"><a href="https://github.com/tmkhang1999/CV-JD-Matching">LLM and semantic search: CV-JD Matching, 2025</a></p>
             <details class="xp-more"><summary>Matching method</summary><ul class="timeline-details">
               <li>Built CV-JD Matching, an internal tool that ranks CVs with semantic search and rule checks for the HR team.</li>
               <li>Helped HR shortlist the top 10 candidates per role.</li>
             </ul></details>
           </div>
           <figure class="xp-photo">
-            <img src="images/experience/thumb/vitex.jpg" data-full="images/experience/vitex.jpg" data-group="experience" data-caption="With the Vitex team" alt="With the Vitex team" loading="lazy">
+            <a href="/images/experience/vitex.jpg"><img src="/images/experience/thumb/vitex.jpg" data-full="/images/experience/vitex.jpg" data-group="experience" data-caption="With the Vitex team" alt="With the Vitex team" loading="lazy"></a>
             <figcaption>With the Vitex team</figcaption>
           </figure>
         </div>
       </div>
 
       <div class="xp-item" id="viettel">
-        <div class="xp-logo"><img src="images/logos/viettel.png" alt="Viettel High Tech"></div>
+        <div class="xp-logo"><img src="/images/logos/viettel.png" alt="Viettel High Tech"></div>
         <div class="xp-card has-photo">
           <div class="xp-body">
             <div class="timeline-header">
-              <h3 class="timeline-role">AI Engineer</h3>
+              <h2 class="timeline-role">AI Engineer</h2>
               <span class="timeline-duration">May 2023 to Aug 2023</span>
             </div>
-            <p class="timeline-org"><a href="https://viettelhightech.vn/" class="link-text" target="_blank" rel="noopener">Viettel High Tech (VHT), Viettel Group</a> &middot; Hanoi, Vietnam &middot; Supervisor: <a href="https://www.linkedin.com/in/van-bang-le-aba45068/" class="link-text" target="_blank" rel="noopener">BangLV</a></p>
+            <p class="timeline-org"><a href="https://viettelhightech.vn/">Viettel High Tech (VHT), Viettel Group</a> &middot; Hanoi, Vietnam &middot; Supervisor: <a href="https://www.linkedin.com/in/van-bang-le-aba45068/">BangLV</a></p>
             <p class="xp-sub">Model serving for a video surveillance system</p>
             <p class="xp-note">Dynamic batching roughly tripled throughput per machine in internal tests.</p><details class="xp-more"><summary>Serving architecture</summary><ul class="timeline-details">
               <li>Face-recognition serving needed more throughput from each machine.</li>
@@ -191,21 +199,21 @@
             </ul></details>
           </div>
           <figure class="xp-photo">
-            <img src="images/experience/thumb/viettel.jpg" data-full="images/experience/viettel.jpg" data-group="experience" data-caption="With the Viettel High Tech team" alt="With the Viettel High Tech team" loading="lazy">
+            <a href="/images/experience/viettel.jpg"><img src="/images/experience/thumb/viettel.jpg" data-full="/images/experience/viettel.jpg" data-group="experience" data-caption="With the Viettel High Tech team" alt="With the Viettel High Tech team" loading="lazy"></a>
             <figcaption>With the Viettel High Tech team</figcaption>
           </figure>
         </div>
       </div>
 
       <div class="xp-item">
-        <div class="xp-logo"><img src="images/logos/hust.png" alt="Hanoi University of Science and Technology"></div>
+        <div class="xp-logo"><img src="/images/logos/hust.png" alt="Hanoi University of Science and Technology"></div>
         <div class="xp-card">
           <div class="xp-body">
             <div class="timeline-header">
-              <h3 class="timeline-role">Student Research Assistant</h3>
+              <h2 class="timeline-role">Student Research Assistant</h2>
               <span class="timeline-duration">Oct 2021 to Mar 2022</span>
             </div>
-            <p class="timeline-org"><strong>International Research Institute MICA (HUST)</strong> &middot; Hanoi, Vietnam &middot; Mentor <a href="https://scholar.google.com.vn/citations?user=RmM94TIAAAAJ&amp;hl=en" class="link-text" target="_blank" rel="noopener">Dr. Thanh-Hai Tran</a></p>
+            <p class="timeline-org"><strong>International Research Institute MICA (HUST)</strong> &middot; Hanoi, Vietnam &middot; Mentor <a href="https://scholar.google.com.vn/citations?user=RmM94TIAAAAJ&amp;hl=en">Dr. Thanh-Hai Tran</a></p>
             <p class="xp-sub">Medical image segmentation: polyps in colonoscopy (mentored project)</p>
             <details class="xp-more"><summary>Research details</summary><ul class="timeline-details">
               <li>Doctors need models that outline polyps in colonoscopy images accurately.</li>
@@ -218,14 +226,14 @@
       </div>
 
       <div class="xp-item" id="pionero">
-        <div class="xp-logo"><img src="images/logos/pionero.png" alt="Pionero"></div>
+        <div class="xp-logo"><img src="/images/logos/pionero.png" alt="Pionero"></div>
         <div class="xp-card has-photo">
           <div class="xp-body">
             <div class="timeline-header">
-              <h3 class="timeline-role">AI Engineer Intern</h3>
+              <h2 class="timeline-role">AI Engineer Intern</h2>
               <span class="timeline-duration">Jun 2021 to Dec 2021</span>
             </div>
-            <p class="timeline-org"><a href="https://www.pionero.io/ja/" class="link-text" target="_blank" rel="noopener">Pionero JSC</a> &middot; Hanoi, Vietnam &middot; Supervisor: <a href="https://www.linkedin.com/in/vanhuyz/" class="link-text" target="_blank" rel="noopener">Huy Van</a></p>
+            <p class="timeline-org"><a href="https://www.pionero.io/ja/">Pionero JSC</a> &middot; Hanoi, Vietnam &middot; Supervisor: <a href="https://www.linkedin.com/in/vanhuyz/">Huy Van</a></p>
             <p class="xp-sub" id="face-recognition">Face-recognition attendance system</p>
             <p class="xp-note">Face recognition reduced check-in waits by 70%.</p><details class="xp-more"><summary>Attendance workflow</summary><ul class="timeline-details">
               <li>Staff waited in line to check in at the office.</li>
@@ -235,22 +243,20 @@
             </ul></details>
           </div>
           <figure class="xp-photo">
-            <img src="images/experience/thumb/pionero.jpg" data-full="images/experience/pionero.jpg" data-group="experience" data-caption="The Pionero team, Hanoi" alt="The Pionero team, Hanoi" loading="lazy">
+            <a href="/images/experience/pionero.jpg"><img src="/images/experience/thumb/pionero.jpg" data-full="/images/experience/pionero.jpg" data-group="experience" data-caption="The Pionero team, Hanoi" alt="The Pionero team, Hanoi" loading="lazy"></a>
             <figcaption>The Pionero team, Hanoi</figcaption>
           </figure>
         </div>
       </div>
 
       </div>
-      <p class="section-lede">Research projects and coursework reports are on the <a href="/research.html" class="link-text">Research page</a>.</p>
-    </section>
 
-    <section class="page-section" aria-labelledby="edu-title">
-      <h2 class="section-label" id="edu-title">Education</h2>
+    <section class="block" id="education" aria-labelledby="education-title">
+      <div class="head"><h2 id="education-title">Education</h2></div>
       <div class="xp-timeline">
 
-        <div class="xp-item">
-          <div class="xp-logo"><img src="images/logos/cosi.png" alt="COSI Erasmus Mundus"></div>
+        <div class="xp-item" id="cosi">
+          <div class="xp-logo"><img src="/images/logos/cosi.png" alt="COSI Erasmus Mundus"></div>
           <div class="xp-card">
             <div class="xp-body">
               <div class="timeline-header">
@@ -258,9 +264,9 @@
                 <span class="timeline-duration">Aug 2024 to Sep 2026</span>
               </div>
               <div class="edu-wordmarks">
-                <img src="images/logos/ntnu-wordmark.png" alt="NTNU">
-                <img src="images/logos/ujm-wordmark.png" alt="Universit&eacute; Jean Monnet">
-                <img src="images/logos/uef-wordmark.png" alt="University of Eastern Finland">
+                <img src="/images/logos/ntnu-wordmark.png" alt="NTNU">
+                <img src="/images/logos/ujm-wordmark.png" alt="Universit&eacute; Jean Monnet">
+                <img src="/images/logos/uef-wordmark.png" alt="University of Eastern Finland">
               </div>
               <details class="xp-more"><summary>Coursework and distinctions</summary><ul class="timeline-details">
                 <li>Erasmus Mundus master's programme at NTNU (Norway), Jean Monnet University (France) and the University of Eastern Finland.</li>
@@ -272,16 +278,16 @@
               </ul></details>
             </div>
             <div class="photo-strip">
-            <figure><img src="images/experience/thumb/cosi-ntnu.jpg" data-full="images/experience/cosi-ntnu.jpg" data-group="experience" data-caption="COSI cohort at NTNU, Gj&oslash;vik" alt="COSI cohort at NTNU, Gj&oslash;vik" loading="lazy"><figcaption>COSI cohort at NTNU, Gj&oslash;vik</figcaption></figure>
-            <figure><img src="images/experience/thumb/cosi-ujm.jpg" data-full="images/experience/cosi-ujm.jpg" data-group="experience" data-caption="Universit&eacute; Jean Monnet, Saint-&Eacute;tienne" alt="Universit&eacute; Jean Monnet, Saint-&Eacute;tienne" loading="lazy"><figcaption>Universit&eacute; Jean Monnet, Saint-&Eacute;tienne</figcaption></figure>
-            <figure><img src="images/experience/thumb/cosi-uef.jpg" data-full="images/experience/cosi-uef.jpg" data-group="experience" data-caption="UEF Photonics Center, Joensuu" alt="UEF Photonics Center, Joensuu" loading="lazy"><figcaption>UEF Photonics Center, Joensuu</figcaption></figure>
-            <figure><img src="images/experience/thumb/cosi-graduation.jpg" data-full="images/experience/cosi-graduation.jpg" data-group="experience" data-caption="Graduation day, NTNU" alt="Graduation day, NTNU" loading="lazy"><figcaption>Graduation day, NTNU</figcaption></figure>
+            <figure><a href="/images/experience/cosi-ntnu.jpg"><img src="/images/experience/thumb/cosi-ntnu.jpg" data-full="/images/experience/cosi-ntnu.jpg" data-group="experience" data-caption="COSI cohort at NTNU, Gj&oslash;vik" alt="COSI cohort at NTNU, Gj&oslash;vik" loading="lazy"></a><figcaption>COSI cohort at NTNU, Gj&oslash;vik</figcaption></figure>
+            <figure><a href="/images/experience/cosi-ujm.jpg"><img src="/images/experience/thumb/cosi-ujm.jpg" data-full="/images/experience/cosi-ujm.jpg" data-group="experience" data-caption="Universit&eacute; Jean Monnet, Saint-&Eacute;tienne" alt="Universit&eacute; Jean Monnet, Saint-&Eacute;tienne" loading="lazy"></a><figcaption>Universit&eacute; Jean Monnet, Saint-&Eacute;tienne</figcaption></figure>
+            <figure><a href="/images/experience/cosi-uef.jpg"><img src="/images/experience/thumb/cosi-uef.jpg" data-full="/images/experience/cosi-uef.jpg" data-group="experience" data-caption="UEF Photonics Center, Joensuu" alt="UEF Photonics Center, Joensuu" loading="lazy"></a><figcaption>UEF Photonics Center, Joensuu</figcaption></figure>
+            <figure><a href="/images/experience/cosi-graduation.jpg"><img src="/images/experience/thumb/cosi-graduation.jpg" data-full="/images/experience/cosi-graduation.jpg" data-group="experience" data-caption="Graduation day, NTNU" alt="Graduation day, NTNU" loading="lazy"></a><figcaption>Graduation day, NTNU</figcaption></figure>
             </div>
           </div>
         </div>
 
-        <div class="xp-item">
-          <div class="xp-logo"><img src="images/logos/oswego.png" alt="SUNY Oswego"></div>
+        <div class="xp-item" id="oswego">
+          <div class="xp-logo"><img src="/images/logos/oswego.png" alt="SUNY Oswego"></div>
           <div class="xp-card has-photo">
             <div class="xp-body">
               <div class="timeline-header">
@@ -295,7 +301,7 @@
               </ul></details>
             </div>
             <figure class="xp-photo">
-            <img src="images/experience/thumb/oswego-graduation.jpg" data-full="images/experience/oswego-graduation.jpg" data-group="experience" data-caption="Graduation, SUNY Oswego" alt="Graduation, SUNY Oswego" loading="lazy">
+            <a href="/images/experience/oswego-graduation.jpg"><img src="/images/experience/thumb/oswego-graduation.jpg" data-full="/images/experience/oswego-graduation.jpg" data-group="experience" data-caption="Graduation, SUNY Oswego" alt="Graduation, SUNY Oswego" loading="lazy"></a>
             <figcaption>Graduation, SUNY Oswego</figcaption>
           </figure>
           </div>
@@ -304,158 +310,100 @@
       </div>
     </section>
 
-    <section class="page-section" aria-labelledby="awards-title">
-      <h2 class="section-label" id="awards-title">Honours and awards</h2>
-      <div class="awards-wrap">
-        <ul class="award-list">
-        <li><span class="yr">2026</span><i class="fas fa-trophy" aria-hidden="true"></i><span>Best Student Paper Award, IS&amp;T Electronic Imaging 2026, for the co-authored paper &quot;<a href="https://library.imaging.org/ei/articles/38/12/GENAI-179" class="link-text" target="_blank" rel="noopener">Adapting DeQA-Score for Attribute-Specific Portrait Quality Assessment</a>&quot;.</span></li>
-        <li><span class="yr">2024</span><i class="fas fa-medal" aria-hidden="true"></i><span>Erasmus Mundus Consortium Scholarship, a full scholarship, ranked 1st of 198 applicants.</span></li>
-        <li><span class="yr">2022</span><i class="fas fa-award" aria-hidden="true"></i><span>Summa Cum Laude, SUNY Oswego. President's List three times and Dean's List three times.</span></li>
-        <li><span class="yr">2019</span><i class="fas fa-award" aria-hidden="true"></i><span>Destination Oswego Scholarship and Merit Scholarship, SUNY Oswego.</span></li>
-        </ul>
-        <figure class="award-cert">
-          <img src="images/research/thumb/ei2026-award.jpg" data-full="images/research/ei2026-award.jpg" data-caption="The award certificate" alt="Best Student Paper Award certificate, IS&amp;T Electronic Imaging 2026">
-          <figcaption>The award certificate</figcaption>
-        </figure>
-      </div>
+    <section class="block" id="honours" aria-labelledby="honours-title">
+      <div class="head"><h2 id="honours-title">Honours and activities</h2></div>
+      <article class="spread">
+        <div class="art">
+          <a href="/images/research/ei2026-award.jpg"><img src="/images/research/thumb/ei2026-award.jpg" data-full="/images/research/ei2026-award.jpg" data-caption="The award certificate" alt="Best Student Paper Award certificate, Electronic Imaging 2026" width="640" height="495" loading="lazy"></a>
+        </div>
+        <div class="say">
+          <h3 class="title">Honours</h3>
+          <ul class="years">
+            <li><time>2026</time><span>Best Student Paper Award, IS&amp;T Electronic Imaging, for the co-authored paper <a href="https://library.imaging.org/ei/articles/38/12/GENAI-179">Adapting DeQA-Score for Attribute-Specific Portrait Quality Assessment</a></span></li>
+            <li><time>2024</time><span>Erasmus Mundus Consortium Scholarship, a full scholarship, ranked first of 198 applicants</span></li>
+            <li><time>2022</time><span>Summa Cum Laude, SUNY Oswego</span></li>
+            <li><time>2019</time><span>Destination Oswego Scholarship and Merit Scholarship, SUNY Oswego</span></li>
+          </ul>
+        </div>
+      </article>
+      <article class="spread">
+        <div class="art">
+          <div class="mosaic"><div><a href="/images/life/em-sharing.jpg" style="--r:1.333"><img src="/images/life/thumb/em-sharing.jpg" data-full="/images/life/em-sharing.jpg" data-group="em" data-caption="EM Sharing 2024: helping Vietnamese students apply to Erasmus Mundus" alt="EM Sharing 2024: helping Vietnamese students apply to Erasmus Mundus" width="640" height="480" loading="lazy"></a><a href="/images/life/em-scholars.jpg" style="--r:1.333"><img src="/images/life/thumb/em-scholars.jpg" data-full="/images/life/em-scholars.jpg" data-group="em" data-caption="Erasmus Mundus scholars from Vietnam at the EU Delegation" alt="Erasmus Mundus scholars from Vietnam at the EU Delegation" width="640" height="480" loading="lazy"></a></div></div>
+          <p class="under"><span>EM Sharing 2024, and Erasmus Mundus scholars at the EU Delegation</span></p>
+        </div>
+        <div class="say">
+          <h3 class="title">Activities</h3>
+          <ul class="years">
+            <li><time>2024</time><span>Organising committee of EM Sharing, an event that helps Vietnamese students apply to Erasmus Mundus</span></li>
+            <li><time>2020</time><span>Team lead in the FPT Data-centric AI Competition, detecting improperly worn masks in a team of four</span></li>
+            <li><time>2019</time><span>Teaching tutor for CSC 212, SUNY Oswego, until 2020</span></li>
+            <li><time>2018</time><span>Volunteer at the Volunteers for Peace Vietnam summer camp (ICYE)</span></li>
+            <li><time>2016</time><span>Delegate at VNMUN</span></li>
+          </ul>
+        </div>
+      </article>
     </section>
 
-    <details class="section-toggle compact" aria-labelledby="act-title">
-      <summary><h2 class="section-label" id="act-title">Activities</h2></summary>
-      <ul class="award-list">
-        <li><span class="yr">2024</span><i class="fas fa-users" aria-hidden="true"></i><span>Organizing Committee, EM Sharing 2024 (Jan to Mar 2024), an event that helps Vietnamese students apply to Erasmus Mundus.</span></li>
-        <li><span class="yr">2020</span><i class="fas fa-flag" aria-hidden="true"></i><span>Team Lead, FPT Data-centric AI Competition, with a team of 4 detecting improperly worn masks.</span></li>
-        <li><span class="yr">2019</span><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i><span>Teaching Tutor, CSC 212, SUNY Oswego (2019 to 2020).</span></li>
-        <li><span class="yr">2018</span><i class="fas fa-hands-helping" aria-hidden="true"></i><span>Volunteer, Volunteers for Peace Vietnam summer camp (ICYE).</span></li>
-        <li><span class="yr">2016</span><i class="fas fa-globe" aria-hidden="true"></i><span>Delegate, VNMUN 2016.</span></li>
-      </ul>
-      <div class="em-photos">
-        <figure><img src="images/life/thumb/em-sharing.jpg" data-full="images/life/em-sharing.jpg" data-group="em" data-caption="EM Sharing 2024: helping Vietnamese students apply to Erasmus Mundus" alt="EM Sharing 2024, which I helped organise" loading="lazy"><figcaption>EM Sharing 2024, which I helped organise</figcaption></figure>
-        <figure><img src="images/life/thumb/em-scholars.jpg" data-full="images/life/em-scholars.jpg" data-group="em" data-caption="Erasmus Mundus scholars from Vietnam at the EU Delegation" alt="With Erasmus Mundus scholars from Vietnam at the EU Delegation" loading="lazy"><figcaption>With Erasmus Mundus scholars from Vietnam at the EU Delegation</figcaption></figure>
-      </div>
-    </details>
+    <section class="block" id="skills" aria-labelledby="skills-title">
+      <div class="head"><h2 id="skills-title">Skills</h2></div>
+      <dl class="skills">
+        <div><dt>Programming</dt><dd>Python, SQL</dd></div>
+        <div><dt>Machine learning and vision</dt><dd>PyTorch, TensorFlow, scikit-learn, OpenCV, vision transformers, vision-language models, LoRA fine-tuning, object detection, segmentation, hyperspectral imaging</dd></div>
+        <div><dt>LLM applications</dt><dd>LangGraph, LangChain, LangSmith, RAG, tool calling, text-to-SQL, Qdrant, agent evaluation</dd></div>
+        <div><dt>Serving and infrastructure</dt><dd>FastAPI, PostgreSQL, vLLM, ONNX, NVIDIA Triton, Docker, AWS, Linux, Git, CI/CD, Redis, RabbitMQ</dd></div>
+        <div><dt>Ways of working</dt><dd>Scrum, Claude Code</dd></div>
+        <div><dt>Languages</dt><dd>Vietnamese (native), English (C1), French (learning)</dd></div>
+        <div><dt>Certificates</dt><dd><a href="https://www.coursera.org/account/accomplishments/specialization/certificate/K6E2EDDZJ378">Machine Learning Specialization (Coursera)</a>, <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/7M9SRQFRSX3S">IBM Data Science Specialization (Coursera)</a>, <a href="https://www.udacity.com/certificate/e/47a51ae0-5a56-11ed-ad3b-c3b4eafa7648">Data Scientist Nanodegree (Udacity)</a>, <a href="https://www.credly.com/badges/c0d01e0c-0f95-4afc-ab1b-de2e3f60c2ee/linked_in_profile">AWS Academy Cloud Foundations</a>, <a href="https://www.credly.com/badges/5571ff3d-14e7-478c-98e8-bd5c7a009d8a/linked_in_profile">AWS Academy Cloud Security Foundations</a>, Deep Learning (AI VIETNAM)</dd></div>
+        <div><dt>How I learn</dt><dd>AI was not part of my curriculum in 2019, so I taught myself through Coursera, Udacity, papers and open-source code. I still work that way. I read a new paper, build it and change it based on what the results show.</dd></div>
+      </dl>
+    </section>
 
-    <details class="section-toggle compact" aria-labelledby="skills-title">
-      <summary><h2 class="section-label" id="skills-title">Skills</h2></summary>
-      <div class="skill-group">
-        <h3 class="skill-group-label">Programming</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">Python</span> <span class="skill-tag">SQL</span>
+    <section class="block" id="beyond" aria-labelledby="beyond-title">
+      <div class="head"><h2 id="beyond-title">Beyond work</h2></div>
+      <article class="spread">
+        <div class="art">
+          <div class="mosaic">
+            <div><a href="/images/life/bb-gjovik-layup.jpg" style="--r:.625"><img src="/images/life/thumb/bb-gjovik-layup.jpg" data-full="/images/life/bb-gjovik-layup.jpg" data-group="life" data-caption="By Lake Mj&oslash;sa, Gj&oslash;vik" alt="By Lake Mj&oslash;sa, Gj&oslash;vik" width="400" height="640" loading="lazy"></a><a href="/images/life/bb-oswego.jpg" style="--r:1.333"><img src="/images/life/thumb/bb-oswego.jpg" data-full="/images/life/bb-oswego.jpg" data-group="life" data-caption="With teammates at SUNY Oswego" alt="With teammates at SUNY Oswego" width="640" height="480" loading="lazy"></a><a href="/images/life/bb-dxomark.jpg" style="--r:.75"><img src="/images/life/thumb/bb-dxomark.jpg" data-full="/images/life/bb-dxomark.jpg" data-group="life" data-caption="With DXOMARK colleagues, Paris" alt="With DXOMARK colleagues, Paris" width="480" height="640" loading="lazy"></a></div>
+            <div><a href="/images/life/bb-gjovik-court.jpg" style="--r:1.333"><img src="/images/life/thumb/bb-gjovik-court.jpg" data-full="/images/life/bb-gjovik-court.jpg" data-group="life" data-caption="Pickup game in Gj&oslash;vik" alt="Pickup game in Gj&oslash;vik" width="640" height="480" loading="lazy"></a><a href="/images/life/bb-arena.jpg" style="--r:1.333"><img src="/images/life/thumb/bb-arena.jpg" data-full="/images/life/bb-arena.jpg" data-group="life" data-caption="Watching the France vs Monaco final in Paris (France lost)" alt="Watching the France vs Monaco final in Paris (France lost)" width="640" height="480" loading="lazy"></a></div>
+          </div>
         </div>
-      </div>
-      <div class="skill-group">
-        <h3 class="skill-group-label">Machine learning and vision</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">PyTorch</span> <span class="skill-tag">TensorFlow</span> <span class="skill-tag">scikit-learn</span> <span class="skill-tag">OpenCV</span> <span class="skill-tag">vision transformers</span> <span class="skill-tag">vision-language models</span> <span class="skill-tag">LoRA fine-tuning</span> <span class="skill-tag">object detection</span> <span class="skill-tag">segmentation</span> <span class="skill-tag">hyperspectral imaging</span>
+        <div class="say">
+          <h3 class="title">Basketball</h3>
+          <p>I started playing in high school, and it is how I make friends every time I move. I have played with teammates at SUNY Oswego, by the lake in Gj&oslash;vik and with DXOMARK colleagues in Paris.</p>
+          <p>Kobe Bryant and Stephen Curry taught me that work ethic and adaptability matter off the court as much as on it.</p>
         </div>
-      </div>
-      <div class="skill-group">
-        <h3 class="skill-group-label">LLM applications</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">LangGraph</span> <span class="skill-tag">LangChain</span> <span class="skill-tag">LangSmith</span> <span class="skill-tag">RAG</span> <span class="skill-tag">tool calling</span> <span class="skill-tag">text-to-SQL</span> <span class="skill-tag">Qdrant</span> <span class="skill-tag">agent evaluation</span>
+      </article>
+      <article class="spread">
+        <div class="art">
+          <div class="mosaic"><div><a href="/images/life/cook-cheesecake.jpg" style="--r:.75"><img src="/images/life/thumb/cook-cheesecake.jpg" data-full="/images/life/cook-cheesecake.jpg" data-group="life" data-caption="Cheesecake" alt="Cheesecake" width="480" height="640" loading="lazy"></a><a href="/images/life/cook-carrot-cake.jpg" style="--r:.75"><img src="/images/life/thumb/cook-carrot-cake.jpg" data-full="/images/life/cook-carrot-cake.jpg" data-group="life" data-caption="Carrot cake" alt="Carrot cake" width="480" height="640" loading="lazy"></a><a href="/images/life/cook-pizza.jpg" style="--r:.75"><img src="/images/life/thumb/cook-pizza.jpg" data-full="/images/life/cook-pizza.jpg" data-group="life" data-caption="Homemade pizza" alt="Homemade pizza" width="545" height="640" loading="lazy"></a></div></div>
         </div>
-      </div>
-      <div class="skill-group">
-        <h3 class="skill-group-label">Serving and infrastructure</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">FastAPI</span> <span class="skill-tag">PostgreSQL</span> <span class="skill-tag">vLLM</span> <span class="skill-tag">ONNX</span> <span class="skill-tag">NVIDIA Triton</span> <span class="skill-tag">Docker</span> <span class="skill-tag">AWS</span> <span class="skill-tag">Linux</span> <span class="skill-tag">Git</span> <span class="skill-tag">CI/CD</span> <span class="skill-tag">Redis</span> <span class="skill-tag">RabbitMQ</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <h3 class="skill-group-label">Ways of working</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">Scrum</span> <span class="skill-tag">Claude Code</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <h3 class="skill-group-label">Languages</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">Vietnamese (native)</span> <span class="skill-tag">English (C1)</span> <span class="skill-tag">French (learning)</span>
-        </div>
-      </div>
-    </details>
-
-    <details class="section-toggle compact" aria-labelledby="certs-title">
-      <summary><h2 class="section-label" id="certs-title">Certificates</h2></summary>
-      <ul class="plain-list">
-        <li><a href="https://www.coursera.org/account/accomplishments/specialization/certificate/K6E2EDDZJ378" class="link-text" target="_blank" rel="noopener">Machine Learning Specialization (Coursera)</a></li>
-        <li><a href="https://www.coursera.org/account/accomplishments/specialization/certificate/7M9SRQFRSX3S" class="link-text" target="_blank" rel="noopener">IBM Data Science Specialization (Coursera)</a></li>
-        <li><a href="https://www.udacity.com/certificate/e/47a51ae0-5a56-11ed-ad3b-c3b4eafa7648" class="link-text" target="_blank" rel="noopener">Data Scientist Nanodegree (Udacity)</a></li>
-        <li><a href="https://www.credly.com/badges/c0d01e0c-0f95-4afc-ab1b-de2e3f60c2ee/linked_in_profile" class="link-text" target="_blank" rel="noopener">AWS Academy Cloud Foundations</a></li>
-        <li><a href="https://www.credly.com/badges/5571ff3d-14e7-478c-98e8-bd5c7a009d8a/linked_in_profile" class="link-text" target="_blank" rel="noopener">AWS Academy Cloud Security Foundations</a></li>
-        <li>Deep Learning (AI VIETNAM)</li>
-      </ul>
-    </details>
-
-    <details class="section-toggle compact" aria-labelledby="learn-title">
-      <summary><h2 class="section-label" id="learn-title">How I learn</h2></summary>
-      <p class="section-lede">AI was not part of my curriculum when I started at SUNY Oswego in 2019, so I taught myself through Coursera, Udacity, papers and open-source code. I work the same way today. I read a new paper, build it and change it based on what the results show.</p>
-    </details>
-
-    <section class="page-section" id="beyond" aria-labelledby="beyond-title">
-      <h2 class="section-label" id="beyond-title">Beyond work</h2>
-
-      <div class="story">
-        <div class="story-text">
-          <h3>Basketball</h3>
-          <p>I started playing in high school, joined a school tournament and kept playing. It is also how I make friends every time I move. I played with teammates at SUNY Oswego, in pickup games by the lake in Gj&oslash;vik and with DXOMARK colleagues in Paris. Kobe Bryant and Stephen Curry taught me that work ethic and adaptability matter off the court as much as on it.</p>
-        </div>
-        <div class="story-photos">
-          <img class="tall" src="images/life/thumb/bb-gjovik-layup.jpg" data-full="images/life/bb-gjovik-layup.jpg" data-group="life" data-caption="By Lake Mj&oslash;sa, Gj&oslash;vik" alt="By Lake Mj&oslash;sa, Gj&oslash;vik" loading="lazy">
-          <img class="wide pos-top" src="images/life/thumb/bb-oswego.jpg" data-full="images/life/bb-oswego.jpg" data-group="life" data-caption="With teammates at SUNY Oswego" alt="With teammates at SUNY Oswego" loading="lazy">
-          <img src="images/life/thumb/bb-gjovik-court.jpg" data-full="images/life/bb-gjovik-court.jpg" data-group="life" data-caption="Pickup game in Gj&oslash;vik" alt="Pickup game in Gj&oslash;vik" loading="lazy">
-          <img src="images/life/thumb/bb-dxomark.jpg" data-full="images/life/bb-dxomark.jpg" data-group="life" data-caption="With DXOMARK colleagues, Paris" alt="With DXOMARK colleagues, Paris" loading="lazy">
-          <img class="full" src="images/life/thumb/bb-arena.jpg" data-full="images/life/bb-arena.jpg" data-group="life" data-caption="Watching the France vs Monaco final in Paris (France lost)" alt="Watching the France vs Monaco final in Paris (France lost)" loading="lazy">
-        </div>
-      </div>
-
-      <div class="story reverse">
-        <div class="story-text">
-          <h3>Cooking</h3>
+        <div class="say">
+          <h3 class="title">Cooking</h3>
           <p>Mostly desserts. Cheesecake is my favourite, and I also bake carrot cake and make pizza from scratch, dough included.</p>
         </div>
-        <div class="story-photos">
-          <img class="tall" src="images/life/thumb/cook-cheesecake.jpg" data-full="images/life/cook-cheesecake.jpg" data-group="life" data-caption="Cheesecake" alt="Cheesecake" loading="lazy">
-          <img class="tall" src="images/life/thumb/cook-carrot-cake.jpg" data-full="images/life/cook-carrot-cake.jpg" data-group="life" data-caption="Carrot cake" alt="Carrot cake" loading="lazy">
-          <img class="tall" src="images/life/thumb/cook-pizza.jpg" data-full="images/life/cook-pizza.jpg" data-group="life" data-caption="Homemade pizza" alt="Homemade pizza" loading="lazy">
+      </article>
+      <article class="spread">
+        <div class="art">
+          <div class="mosaic"><div><a href="/images/life/hiking.jpg" style="--r:.75"><img src="/images/life/thumb/hiking.jpg" data-full="/images/life/hiking.jpg" data-group="life" data-caption="Out on a hike" alt="Out on a hike" width="480" height="640" loading="lazy"></a><a href="/images/gallery/gjovik-aurora.jpg" style="--r:1.333"><img src="/images/gallery/thumb/gjovik-aurora.jpg" data-full="/images/gallery/gjovik-aurora.jpg" data-group="life" data-caption="Northern lights, Gj&oslash;vik, Norway" alt="Northern lights, Gj&oslash;vik, Norway" width="720" height="540" loading="lazy"></a></div></div>
         </div>
-      </div>
-
-      <div class="story">
-        <div class="story-text">
-          <h3>Photography, hiking and fitness</h3>
-          <p>I take photos wherever I travel. Studying in Norway, France and Finland took me to many new places, from the northern lights over Gj&oslash;vik to Christmas markets in Alsace. My first dream destination was Yosemite, and Europe came next. I also hike and train at least four times a week, as much for discipline as for the body.</p>
-          <p><a href="/gallery.html" class="see-all">See the gallery &rarr;</a></p>
+        <div class="say">
+          <h3 class="title">Photography and hiking</h3>
+          <p>I take photos wherever I travel, from the northern lights over Gj&oslash;vik to Christmas markets in Alsace. I also hike, and train at least four times a week.</p>
+          <p class="links">
+            <a href="/gallery.html">Photo gallery</a>
+          </p>
         </div>
-        <div class="story-photos">
-          <img class="tall pos-left" src="images/life/thumb/hiking.jpg" data-full="images/life/hiking.jpg" data-group="life" data-caption="Out on a hike" alt="Out on a hike" loading="lazy">
-          <a href="/gallery.html" class="wide"><img src="images/gallery/thumb/gjovik-aurora.jpg" alt="Northern lights, Gj&oslash;vik, Norway" loading="lazy"></a>
-          <a href="/gallery.html" class="wide"><img src="images/gallery/thumb/budapest.jpg" alt="Hungarian Parliament, Budapest" loading="lazy"></a>
-        </div>
-      </div>
+      </article>
     </section>
 
-    <section class="page-section" aria-labelledby="contact-title">
-      <h2 class="section-label" id="contact-title">Get in touch</h2>
-      <p class="section-lede">I am looking for Research and ML/AI engineering roles and am open to relocation. Email is the fastest way to reach me.</p>
-      <div class="icon-row">
-        <a href="mailto:khangtm99@gmail.com" class="icon-link primary"><i class="fas fa-envelope" aria-hidden="true"></i>khangtm99@gmail.com</a>
-            <a href="https://www.linkedin.com/in/khangtm99/" class="icon-link" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
-            <a href="https://github.com/tmkhang1999" class="icon-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a>
-      </div>
+    <section class="block" id="contact" aria-labelledby="contact-title">
+      <div class="head"><h2 id="contact-title">Contact</h2></div>
+      <p class="lead">I&rsquo;m looking for research and ML/AI engineering roles, and I can relocate.</p>
+      <p class="actions"><a class="btn" href="mailto:khangtm99@gmail.com">khangtm99@gmail.com</a><a href="/Khang-Tran-CV.pdf">CV (PDF)</a><a href="https://www.linkedin.com/in/khangtm99/">LinkedIn</a><a href="https://github.com/tmkhang1999">GitHub</a></p>
     </section>
-
-  </div>
   </main>
 
-  <footer class="footer-bottom">
-    <p>
-      Khang Tran, 2026 &middot;
-      <a class="link-text" href="https://github.com/tmkhang1999" target="_blank" rel="noopener">GitHub</a> &middot;
-      <a class="link-text" href="https://www.linkedin.com/in/khangtm99/" target="_blank" rel="noopener">LinkedIn</a> &middot;
-      <a class="link-text" href="mailto:khangtm99@gmail.com">Email</a>
-    </p>
-  </footer>
+  <footer class="wrap foot footer-bottom"><p>Khang Tran, 2026 &middot; <a href="https://github.com/tmkhang1999">GitHub</a> &middot; <a href="https://www.linkedin.com/in/khangtm99/">LinkedIn</a> &middot; <a href="mailto:khangtm99@gmail.com">Email</a> &middot; Engraving drawn with an AI image tool</p><button type="button" id="motion" class="plain" hidden>Pause motion</button></footer>
   <script src="/js/lightbox.js"></script>
   <script src="/js/visits.js?v=1" defer></script>
 </body>

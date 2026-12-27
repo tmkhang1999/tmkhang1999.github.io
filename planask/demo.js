@@ -6,6 +6,23 @@
 (function () {
   'use strict';
 
+  // Top of the page: two finished exchanges in plain HTML, so they work even if the saved runs do not load.
+  ['budget', 'tuan'].forEach(function (name, i, all) {
+    document.getElementById('ex-tab-' + name).addEventListener('click', function () {
+      all.forEach(function (n) {
+        document.getElementById('ex-' + n).hidden = n !== name;
+        document.getElementById('ex-tab-' + n).setAttribute('aria-pressed', n === name ? 'true' : 'false');
+      });
+    });
+  });
+  // Links from other pages point at the folded replay, and a hash alone does not open a <details>.
+  function openFold() {
+    var fold = document.getElementById('interactive-demo');
+    if (location.hash === '#interactive-demo' && !fold.open) { fold.open = true; fold.scrollIntoView(); }
+  }
+  window.addEventListener('hashchange', openFold);
+  openFold();
+
   var D = window.PLANASK_DATA;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   try { reduce = reduce || localStorage.getItem('pauseMotion') === 'yes'; } catch {}
@@ -23,7 +40,7 @@
 
   if (!D) {
     // data.js failed to load: say so on the page instead of leaving empty boxes.
-    var head = document.querySelector('.pa-honest');
+    var head = document.querySelector('.pa-status');
     if (head) { head.textContent = 'The saved runs could not be loaded (planask/data.js is missing), so the replay cannot play.'; }
     if (window.console) { console.error('planask demo: window.PLANASK_DATA is missing'); }
     return;
@@ -415,7 +432,7 @@
     var order = ['brief', 'plan', 'ask'], chain = Promise.resolve();
     order.forEach(function (a) {
       chain = chain.then(function () {
-        var sec = $('act-' + a);
+        var sec = $('run-' + a);
         sec.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
         return run(a);
       });
@@ -431,27 +448,15 @@
     data: D
   };
 
-  // Direct SQL links skip the earlier acts while the browser is jumping down the page.
-  var directAsk = location.hash === '#act-ask';
-  if (directAsk) {
-    document.fonts.ready.then(function () {
-      if (location.hash !== '#act-ask') return;
-      $('act-ask').scrollIntoView({ behavior: 'instant', block: 'start' });
-      if (!started.ask) run('ask');
-      directAsk = false;
-    });
-  }
-
   // Start each act the first time it is mostly on screen.
   if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        var act = e.target.id.replace('act-', '');
-        if (directAsk && act !== 'ask') return;
+        var act = e.target.id.replace('run-', '');
         if (e.isIntersecting && !started[act] && ACTS[act]) { run(act); io.unobserve(e.target); }
       });
     }, { threshold: 0.35 });
-    ['brief', 'plan', 'ask'].forEach(function (a) { io.observe($('act-' + a)); });
+    ['brief', 'plan', 'ask'].forEach(function (a) { io.observe($('run-' + a)); });
   } else {
     ['brief', 'plan', 'ask'].forEach(function (a) { run(a); });
   }

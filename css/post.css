@@ -40,3 +40,31 @@
 .post details { margin: -0.5rem 0 1.75rem; }
 .post details summary { cursor: pointer; font-size: 0.95rem; color: var(--muted); }
 .post details[open] summary { margin-bottom: 0.75rem; }
+
+/* New site look: pages that set data-scene also load demo-2.css and pages.css.
+   for-medium.html does not, so it keeps the rules above. */
+[data-scene] .post {
+  --fs-page: 44px; --fs-section: 28px; --fs-card: 20px; --accent-hi: var(--accent); --font-date: var(--mono);
+  --surface: color-mix(in srgb, var(--sclera) 70%, transparent); --surface-2: color-mix(in srgb, #000 28%, var(--bg));
+  margin: 0; padding: 0; max-width: 740px; min-width: 0;
+}
+[data-scene] .post h1 { white-space: normal; text-wrap: balance; line-height: 1.1; margin: 14px 0 16px -.02em; }
+[data-scene] .post :is(h2, h3) { scroll-margin-top: 20px; }
+[data-scene] .post p { color: var(--text); }
+[data-scene] .post p.lead { color: var(--ink); font-size: var(--l); max-width: none; }
+[data-scene] .post p.post-meta { color: var(--accent); margin: 0; }
+[data-scene] .post ul { list-style: disc; } [data-scene] .post ol { list-style: decimal; }
+[data-scene] .post :is(ul, ol) { padding-left: 1.3em; } [data-scene] .post li::marker { color: var(--accent); }
+[data-scene] .post :is(figure img, pre) { border-radius: 3px; } [data-scene] .post code { overflow-wrap: anywhere; }
+[data-scene] .post details { margin-top: 0; }
+
+.reading { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 0 70px; align-items: start; padding-top: 28px; }
+.toc { position: sticky; top: 24px; margin: 0; font-size: var(--s); line-height: 1.4; color: var(--muted); }
+.toc summary { font-size: var(--m); color: var(--ink); } .toc ol { margin-top: 6px; border-top: 1px solid var(--line); }
+.toc a { display: block; padding: 7px 0; text-decoration: none; text-wrap: pretty; } .toc a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 1099px) {
+  .reading { display: block; padding-top: 16px; } .toc { position: static; max-width: 740px; margin: 0 auto 26px; }
+  .toc a { padding: 11px 0; } [data-scene] .post { margin: 0 auto; }
+}
+@media (max-width: 600px) { [data-scene] .post { --fs-page: 34px; --fs-section: 25px; } }

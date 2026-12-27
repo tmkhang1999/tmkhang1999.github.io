@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-scene="gjovik-lake">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,7 @@
   <meta name="description" content="Research and coursework by Khang Tran on image quality, image compression, generative models and colour imaging.">
   <meta name="author" content="Khang Tran">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#19182B">
+  <meta name="theme-color" content="#1b1c36">
   <link rel="canonical" href="https://tmkhang1999.github.io/research.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Khang Tran">
@@ -22,237 +22,228 @@
   <link rel="apple-touch-icon" href="/favicons/wolf.png">
   <link rel="manifest" href="/favicons/site.webmanifest">
 
-  <!-- Bootstrap CSS only for the grid, navbar and utility classes; no Bootstrap JS or jQuery is needed -->
-  <link href="/css/bootstrap.min.css?v=1.1" rel="stylesheet">
-  <link href="/css/styles.css?v=9.1" rel="stylesheet">
-  <script src="https://kit.fontawesome.com/fa08c37f04.js" crossorigin="anonymous" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&amp;family=Outfit:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="/css/demo-2.css?v=20">
+  <link rel="stylesheet" href="/css/pages.css?v=7">
+  <script src="/js/motion.js" defer></script>
+  <script src="/js/art.js?v=1" defer></script>
 </head>
-
 <body>
-  <a class="skip-link" href="#main">Skip to main content</a>
-
-  <nav class="navbar fixed-top site-navbar" aria-label="Main">
-    <div class="container d-flex justify-content-between align-items-center h-100">
-      <a href="/index.html" class="site-nav-brand" aria-label="Khang Tran, home page">kt.</a>
-      <div class="site-nav-links">
-        <a href="/index.html" class="site-nav-link site-nav-home">Home</a>
-        <a href="/research.html" class="site-nav-link active" aria-current="page">Research</a>
-        <a href="/projects.html" class="site-nav-link">Projects</a>
-        <a href="/about.html" class="site-nav-link">Experience</a>
-        <a href="/gallery.html" class="site-nav-link">Gallery</a>
-      </div>
-    </div>
-  </nav>
-
-  <main id="main" tabindex="-1">
-  <div class="container page-wrap work-page">
-
-    <h1 class="page-title">Research</h1>
-    <p class="page-lede">I study what image models memorise and how they preserve colour and fine detail.</p>
-    <nav class="project-index" aria-label="Research topics">
-      <a href="#cfm">Generative AI</a>
-      <a href="#ciai">Lighting</a>
-      <a href="#deqa">Image quality</a>
-      <a href="#publications">Publications</a>
-      <a href="#hyres">Compression</a>
-      <a href="#coursework">Coursework</a>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="wrap top">
+    <a class="brand" href="/index.html" aria-label="Khang Tran, home page">kt.</a>
+    <nav aria-label="Main">
+      <a href="/research.html" aria-current="page">Research</a>
+      <a href="/projects.html">Projects</a>
+      <a href="/about.html">Experience</a>
+      <a href="/gallery.html">Gallery</a>
     </nav>
+    <a class="top-cv" href="/Khang-Tran-CV.pdf">CV (PDF)</a>
+  </header>
 
-    <section id="publications" class="paper-line">
-      <h2 class="research-meta">Selected publication · Electronic Imaging 2026</h2>
-      <a href="https://library.imaging.org/ei/articles/38/12/GENAI-179">Adapting DeQA-Score for Attribute-Specific Portrait Quality Assessment</a>
-      <a href="/images/research/ei2026-award.jpg">Best Student Paper ↗</a>
-    </section>
-    <div class="research-list">
+  <main id="main" tabindex="-1" class="wrap">
+    <div class="banner journey" id="journey">
+      <div class="opening">
+        <h1>Research</h1>
+        <p>I study what image models memorise and how they preserve colour and fine detail.</p>
+      </div>
+      <div class="plate">
+        <img src="/images/hero/research-plate.webp" width="2172" height="724" alt="An engraving of a long table at night: a wall of nearly identical framed landscapes, a dark armchair between a lamp and a moonlit window, a marble head seen through a magnifying glass, and a parrot whose back breaks into square blocks.">
+        <img class="road" src="/images/hero/research-line.webp" width="2172" height="724" alt="">
+      </div>
+      <ol>
+        <li><a href="#cfm">Generative AI</a></li>
+        <li><a href="#ciai">Colour and light</a></li>
+        <li><a href="#deqa">Image quality</a></li>
+        <li><a href="#hyres">Image compression</a></li>
+      </ol>
+    </div>
 
-      <article class="research-item" id="cfm">
-        <a href="https://github.com/KhoiTrant68/cfm-collapse" class="research-thumb" target="_blank" rel="noopener" tabindex="-1">
-          <img src="images/research/cfm-collapse-thumb2.jpg" width="700" height="428" alt="Completions of two masked CIFAR-10 images: different early in training (left), identical and equal to a training image late in training (right)" loading="lazy">
-        </a>
-        <div class="research-content">
-          <p class="research-meta">Current research · Generative AI · 2026</p>
-          <h2 class="research-heading"><a href="https://github.com/KhoiTrant68/cfm-collapse" class="research-title" target="_blank" rel="noopener">Measuring memorisation in image generators</a></h2>
-          <p class="research-body">If a generated image resembles a training photo, did the model memorise it? Khoi Tran and I compared how diffusion models reconstruct images they saw during training with an equally large set they never saw.</p>
-          <p class="research-body">On CIFAR-10, models trained on 500 to 2,000 images favoured training examples. For the public 50,000-image model, the gap was small in pixel space. <strong>Resemblance alone can be misleading.</strong></p>
+    <div class="notices" id="publications">
+      <p><b>Best Student Paper, Electronic Imaging 2026</b><a href="https://library.imaging.org/ei/articles/38/12/GENAI-179">Adapting DeQA-Score for Attribute-Specific Portrait Quality Assessment</a> <a href="/images/research/ei2026-award.jpg">Certificate</a></p>
+      <p><b>Now</b>Competing in <a href="https://clic2027.compression.cc/">CLIC 2027</a>, the Challenge on Learned Image Compression</p>
+    </div>
+
+    <div class="spreads">
+      <article class="spread" id="cfm">
+        <div class="art">
+          <img class="shot grid" src="/images/hero/cfm-grid.webp" width="912" height="548" alt="Four CIFAR-10 images, a frog, a horse, a car and a rider, with the lower half hidden. Two completions from early in training differ. Two from late in training match the original training image.">
+        <p class="under cols"><span>Given</span><span>Early<i> in training</i></span><span>Late<i> in training</i></span><span>Original</span></p>
+        </div>
+        <div class="say">
+          <p class="kicker">Paper complete, submission pending · Generative AI · 2026</p>
+          <h2><a href="https://github.com/KhoiTrant68/cfm-collapse">Measuring memorisation in image generators</a></h2>
+          <p>If a generated image resembles a training photo, did the model memorise it? Khoi Tran and I compared how diffusion models reconstruct images they saw during training with an equally large set they never saw.</p>
+          <p>On CIFAR-10, models trained on 500 to 2,000 images favoured training examples. For the public 50,000-image model, the gap was small in pixel space. <strong>Resemblance alone can be misleading.</strong></p>
           <details class="study-details">
             <summary>How we test for memorisation</summary>
-            <p class="research-body">We switch between a learned denoiser and an exact reference at different noise levels. A sampler can pick a nearby image early and reach it late even for unseen images. We therefore repeat the test with two reference sets.</p>
+            <p>We switch between a learned denoiser and an exact reference at different noise levels. A sampler can pick a nearby image early and reach it late even for unseen images. We therefore repeat the test with two reference sets.</p>
             <div class="paired-test"><span>Training images</span><span>Unseen images</span><strong>Compare how often the sampler reaches each reference</strong></div>
-            <p class="research-body">A small gap remained for the public model when we used features designed to detect copies. Training duration and augmentation also differed between models, so the comparison does not isolate dataset size.</p>
-            <p class="research-body">In related theoretical work, we study when combining exact conditional flow fields can produce a new image outside a finite training set.</p>
+            <p>A small gap remained for the public model when we used features designed to detect copies. Training duration and augmentation also differed between models, so the comparison does not isolate dataset size.</p>
+            <p>In related theoretical work, we study when combining exact conditional flow fields can produce a new image outside a finite training set.</p>
           </details>
-          <p class="research-links">
-            <a href="https://github.com/KhoiTrant68/cfm-collapse" class="research-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>Code</a>
+          <p class="links">
+            <a href="https://github.com/KhoiTrant68/cfm-collapse">Code</a>
           </p>
         </div>
       </article>
 
-      <article class="research-item" id="ciai">
-        <a href="/index.html#ciai" class="research-thumb room-preview" aria-label="Compare the original and edited room">
-          <span class="listing-view" role="img" aria-label="3DUniversum editing example, original dining room on the left and brighter edit on the right"><span class="input-shot"></span></span>
-        </a>
-        <div class="research-content">
-          <p class="research-meta">MSc thesis · University of Amsterdam &amp; 3DUniversum · 2026</p>
-          <h2 class="research-heading"><a href="https://tmkhang1999.github.io/CIAI/" class="research-title" target="_blank" rel="noopener">Separating lighting from surface colour in interior photos</a></h2>
-          <p class="research-body">Real estate editors need to <a href="/index.html#ciai">brighten a room</a> while keeping dark furniture dark. I developed <strong>CIAI</strong>, a training method that uses pairs of photos under different lights. The trained model estimates surface colour from one photo.</p>
-          <p class="research-body">Across 30 held-out scenes, adding CIAI reduced variation in estimated surface brightness by <strong>28% and 39%</strong> in two matched tests.</p>
+      <article class="spread" id="ciai">
+        <div class="art">
+          <div class="shot room result" id="room">
+          <img class="use" src="/images/hero/room-after.jpg" width="736" height="490" alt="The same room after editing: the dining area is brighter and the dark chairs keep their colour">
+          <img class="use before" src="/images/hero/room-before.jpg" width="736" height="490" alt="A dining room with a dark corner">
+          <img class="ciai" src="/images/research/ciai-albedo.jpg" width="900" height="600" alt="Surface colour estimated by the model trained with CIAI">
+          <img class="ciai before" src="/images/research/ciai-input.jpg" width="900" height="600" alt="A kitchen counter under directional light">
+          <span class="bar" aria-hidden="true"></span>
+          <span class="tag l" id="room-l">Photo</span><span class="tag r" id="room-r">Surface colour</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Compare the kitchen photo and the estimated surface colour">
+        </div>
+        <p class="under"><span id="room-note">CIAI output, test scene</span><button type="button" class="plain" id="room-switch">See the use case</button></p>
+        </div>
+        <div class="say">
+          <p class="kicker">MSc thesis · University of Amsterdam &amp; 3DUniversum · 2026</p>
+          <h2><a href="https://tmkhang1999.github.io/CIAI/">Separating lighting from surface colour in interior photos</a></h2>
+          <p>Real estate editors need to <a href="#room">brighten a room</a> while keeping dark furniture dark. I developed <strong>CIAI</strong>, a training method that uses pairs of photos under different lights. The trained model estimates surface colour from one photo.</p>
+          <p>Across 30 held-out scenes, adding CIAI reduced variation in estimated surface brightness by <strong>28% and 39%</strong> in two matched tests.</p>
           <details class="study-details">
             <summary>Training method and error measurements</summary>
-            <p class="research-body">Cross-Illumination Albedo Invariance (CIAI) trains the model to predict the same surface colour in both images and explain brightness changes through shading. <a href="/images/research/ciai-enhance.jpg">See the lighting experiment</a>.</p>
-            <p class="research-body">I compared the same model with and without these constraints. Brightness variation fell by 28% with the colour branch disabled and 39% with it enabled. On a separate set of rendered scenes, albedo error fell by 14% and 7%, respectively.</p>
-            <p class="research-body">The constraint targets luminance. More stable brightness does not guarantee more accurate hues. In the thesis comparison, the model used about 70× fewer trainable parameters and ran about 5× faster than the diffusion baselines.</p>
+            <p>Cross-Illumination Albedo Invariance (CIAI) trains the model to predict the same surface colour in both images and explain brightness changes through shading. <a href="/images/research/ciai-enhance.jpg">See the lighting experiment</a>.</p>
+            <p>I compared the same model with and without these constraints. Brightness variation fell by 28% with the colour branch disabled and 39% with it enabled. On a separate set of rendered scenes, albedo error fell by 14% and 7%, respectively.</p>
+            <p>The constraint targets luminance. More stable brightness does not guarantee more accurate hues. In the thesis comparison, the model used about 70× fewer trainable parameters and ran about 5× faster than the diffusion baselines.</p>
           </details>
-          <p class="research-links">
-            <a href="https://tmkhang1999.github.io/CIAI/" class="research-link" target="_blank" rel="noopener"><i class="fas fa-globe" aria-hidden="true"></i>Project page</a>
-            <a href="https://github.com/tmkhang1999/CIAI" class="research-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>Code</a>
-            <a href="https://urn.fi/urn:nbn:fi:uef-20261748" class="research-link" target="_blank" rel="noopener"><i class="fas fa-file-pdf" aria-hidden="true"></i>Thesis</a>
+          <p class="links">
+            <a href="https://tmkhang1999.github.io/CIAI/">Project page</a>
+            <a href="https://github.com/tmkhang1999/CIAI">Code</a>
+            <a href="https://urn.fi/urn:nbn:fi:uef-20261748">Thesis</a>
           </p>
         </div>
       </article>
 
-      <article class="research-item" id="deqa">
-        <a href="https://library.imaging.org/ei/articles/38/12/GENAI-179" class="research-thumb" target="_blank" rel="noopener" tabindex="-1">
-          <span class="portrait-preview">
-            <img src="/images/research/portrait-texture.jpg" width="471" height="471" alt="More skin texture and grain" loading="lazy">
-            <img src="/images/research/portrait-smooth.jpg" width="473" height="473" alt="Smoother skin with less detail" loading="lazy">
-          </span>
-        </a>
-        <div class="research-content">
-          <p class="research-meta">DXOMARK · Electronic Imaging 2026</p>
-          <h2 class="research-heading"><a href="https://library.imaging.org/ei/articles/38/12/GENAI-179" class="research-title" target="_blank" rel="noopener">Measuring portrait noise and skin texture separately</a></h2>
-          <p class="research-body">Camera teams need to see how much detail smoothing removes. I helped design expert comparisons and fine-tuned DeQA-Score to rate noise and texture independently.</p>
-          <p class="research-body">Rank correlations with expert judgements reached <strong>0.91 for noise</strong> and <strong>0.93 for texture</strong>.</p>
-          <p class="research-links">
-            <a href="https://library.imaging.org/ei/articles/38/12/GENAI-179" class="research-link" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i>Paper</a>
-            <a href="images/research/ei2026-award.jpg" class="research-link"><i class="fas fa-award" aria-hidden="true"></i>Best Student Paper</a>
+      <article class="spread" id="deqa">
+        <div class="art">
+          <div class="shot pair" id="pair">
+          <div><img src="/images/research/portrait-texture.jpg" width="471" height="471" alt="Visible grain and fine detail in the skin and woven hat"></div>
+          <div><img src="/images/research/portrait-smooth.jpg" width="473" height="473" alt="Smoother skin with less grain and less detail"></div>
+          <span class="tag l">Detailed</span><span class="tag r">Smoothed</span>
+        </div>
+          <p class="under"><span>Move the lens to compare grain and detail</span></p>
+        </div>
+        <div class="say">
+          <p class="kicker">DXOMARK · Electronic Imaging 2026</p>
+          <h2><a href="https://library.imaging.org/ei/articles/38/12/GENAI-179">Measuring portrait noise and skin texture separately</a></h2>
+          <p>Camera teams need to see how much detail smoothing removes. I helped design expert comparisons and fine-tuned DeQA-Score to rate noise and texture independently.</p>
+          <p>Rank correlations with expert judgements reached <strong>0.91 for noise</strong> and <strong>0.93 for texture</strong>.</p>
+          <p class="links">
+            <a href="https://library.imaging.org/ei/articles/38/12/GENAI-179">Paper</a>
+            <a href="images/research/ei2026-award.jpg">Best Student Paper</a>
           </p>
         </div>
       </article>
 
-      <article class="research-item" id="hyres">
-        <a href="https://tmkhang1999.github.io/HyRES-Residual-Enhanced-Hybrid-Image-Compression/" class="research-thumb" target="_blank" rel="noopener" tabindex="-1">
-          <img src="images/research/hyres-thumb.jpg?v=3" width="700" height="428" alt="One image split in two: the quality-1 JPEG base layer on the left, the HyRES output on the right" loading="lazy">
-        </a>
-        <div class="research-content">
-          <p class="research-meta">HyRES · Jean Monnet University · 2025 · Mentor Damien Muselet</p>
-          <h2 class="research-heading"><a href="https://tmkhang1999.github.io/HyRES-Residual-Enhanced-Hybrid-Image-Compression/" class="research-title" target="_blank" rel="noopener">JPEG-compatible image compression with HyRES</a></h2>
-          <p class="research-body">How can a photo service send smaller files that still open in older viewers? Dinh Hoang Dai and I built HyRES around a standard JPEG. Compatible decoders use an extra layer to restore detail.</p>
-          <p class="research-body">At the same file size, HyRES improved reconstruction quality by <strong>2.1 dB PSNR</strong> over JPEG on the Kodak dataset.</p>
-          <p class="research-links">
-            <a href="https://tmkhang1999.github.io/HyRES-Residual-Enhanced-Hybrid-Image-Compression/" class="research-link" target="_blank" rel="noopener"><i class="fas fa-globe" aria-hidden="true"></i>Project page</a>
-            <a href="https://github.com/tmkhang1999/HyRES-Residual-Enhanced-Hybrid-Image-Compression" class="research-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>Code</a>
+      <article class="spread" id="hyres">
+        <div class="art">
+          <img class="blend" loading="lazy" src="/images/research/hyres-thumb.jpg?v=3" width="700" height="428" alt="One image split in two: the quality-1 JPEG base layer on the left, the HyRES output on the right">
+          <p class="under"><span>The same photo as a small JPEG, then with the HyRES layer</span></p>
+        </div>
+        <div class="say">
+          <p class="kicker">HyRES · Jean Monnet University · 2025 · Mentor Damien Muselet</p>
+          <h2><a href="https://tmkhang1999.github.io/HyRES-Residual-Enhanced-Hybrid-Image-Compression/">JPEG-compatible image compression with HyRES</a></h2>
+          <p>How can a photo service send smaller files that still open in older viewers? Dinh Hoang Dai and I built HyRES around a standard JPEG. Compatible decoders use an extra layer to restore detail.</p>
+          <p>At the same file size, HyRES improved reconstruction quality by <strong>2.1 dB PSNR</strong> over JPEG on the Kodak dataset.</p>
+          <p class="links">
+            <a href="https://tmkhang1999.github.io/HyRES-Residual-Enhanced-Hybrid-Image-Compression/">Project page</a>
+            <a href="https://github.com/tmkhang1999/HyRES-Residual-Enhanced-Hybrid-Image-Compression">Code</a>
           </p>
         </div>
       </article>
 
-      <article class="research-item" id="textmae">
-        <a href="https://github.com/tmkhang1999/TextMAE-Image-Compression" class="research-thumb" target="_blank" rel="noopener" tabindex="-1">
-          <img src="images/research/textmae-thumb2.jpg" width="700" height="428" alt="A photo of two parrots with the easy patches greyed out, a box labelled MAE plus codec, and the rebuilt image on the right" loading="lazy">
-        </a>
-        <div class="research-content">
-          <p class="research-meta">TextMAE · FPT Software AI Center · 2023–24 · Mentor Dr. Thang Nguyen</p>
-          <h2 class="research-heading"><a href="https://github.com/tmkhang1999/TextMAE-Image-Compression" class="research-title" target="_blank" rel="noopener">Compressing photos with selected patches and a caption</a></h2>
-          <p class="research-body">For low-bandwidth image transfer, Khoi Tran and I built TextMAE. It sends detailed regions and a short caption. A masked autoencoder and a diffusion model reconstruct the missing areas.</p>
-          <p class="research-body">On the pictured parrot image, TextMAE reached <strong>27.5 dB PSNR</strong> versus 21.0 dB for JPEG at a similar file size.</p>
-          <p class="research-links">
-            <a href="https://github.com/tmkhang1999/TextMAE-Image-Compression" class="research-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>Code</a>
-          </p>
+      <article class="spread" id="textmae">
+        <div class="art">
+          <img class="blend" loading="lazy" src="/images/research/textmae-thumb2.jpg" width="700" height="428" alt="A photo of two parrots with the easy patches greyed out, a box labelled MAE plus codec, and the rebuilt image on the right">
+          <p class="under"><span>Only the detailed patches are sent</span></p>
         </div>
-      </article>
-
-    </div>
-
-    <h2 class="section-label has-lede section-gap" id="coursework">Coursework</h2>
-    <p class="section-lede">Technical reports from my COSI courses at Jean Monnet University, NTNU and the University of Eastern Finland.</p>
-
-    <div class="research-list">
-
-      <article class="research-item" id="dispelix">
-        <a href="reports/4C_Industrial_Project_Final_Report.pdf" class="research-thumb" tabindex="-1">
-          <img src="images/research/4c-hyperspectral-thumb2.jpg" width="700" height="428" alt="A stack of images of one sample at different wavelengths, and the sector uniformity map computed from them" loading="lazy">
-        </a>
-        <div class="research-content">
-          <p class="research-meta">Dispelix &amp; University of Eastern Finland, 2025</p>
-          <h3 class="research-heading"><a href="reports/4C_Industrial_Project_Final_Report.pdf" class="research-title">Inspecting AR display components with hyperspectral imaging</a></h3>
-          <p class="research-body">Our four-person team used 51 spectral bands to measure defects in waveguide gratings. Across four operators, measurement variation stayed <strong>below 12%</strong> for all three inspection metrics.</p>
-          <p class="research-links">
-            <a href="reports/4C_Industrial_Project_Final_Report.pdf" class="research-link"><i class="fas fa-file-pdf" aria-hidden="true"></i>PDF</a>
-            <a href="https://github.com/46code/IC_Grating_Defect_Metrology_in_AR_Waveguided_Display" class="research-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>Code</a>
-          </p>
-        </div>
-      </article>
-
-      <article class="research-item" id="icc-ml">
-        <a href="reports/DemoIccMAX_vs_ML_models.pdf" class="research-thumb" tabindex="-1">
-          <img src="images/research/icc-vs-ml-thumb2.jpg" width="700" height="428" alt="CMYK values converted to Lab by an ICC profile and by an ML model, with the two results compared by colour difference (Delta E)" loading="lazy">
-        </a>
-        <div class="research-content">
-          <p class="research-meta">Cross-media Colour Reproduction, NTNU, 2024</p>
-          <h3 class="research-heading"><a href="reports/DemoIccMAX_vs_ML_models.pdf" class="research-title">Testing print colour accuracy with ICC profiles and machine learning</a></h3>
-          <p class="research-body">I tested how accurately four ML models and an ICC profile preserved print colours when converting between CMYK and Lab. Median colour difference was <strong>0.50 for ICC</strong> and 2.38 for the best ML model. Lower is better.</p>
-          <p class="research-links">
-            <a href="reports/DemoIccMAX_vs_ML_models.pdf" class="research-link"><i class="fas fa-file-pdf" aria-hidden="true"></i>PDF</a>
-          </p>
-        </div>
-      </article>
-
-      <article class="research-item" id="mvs">
-        <a href="reports/3D_Computer_Vision_Final_Report.pdf" class="research-thumb" tabindex="-1">
-          <img src="images/research/3dcv-thumb2.jpg" width="700" height="428" alt="Two photographs of a chess table with matching lines, and the fused 3D point cloud reconstructed from them" loading="lazy">
-        </a>
-        <div class="research-content">
-          <p class="research-meta">3D Computer Vision, Jean Monnet University, 2025</p>
-          <h3 class="research-heading"><a href="reports/3D_Computer_Vision_Final_Report.pdf" class="research-title">Reconstructing 3D geometry from multiple views</a></h3>
-          <p class="research-body">Anirban Das and I built a stereo pipeline to reconstruct a scene from photographs and tested it on Middlebury and ETH3D. After manual alignment, the Chess reconstruction had a <strong>4.3 cm Chamfer distance</strong> from the reference.</p>
-          <p class="research-links">
-            <a href="reports/3D_Computer_Vision_Final_Report.pdf" class="research-link"><i class="fas fa-file-pdf" aria-hidden="true"></i>PDF</a>
-            <a href="https://github.com/tmkhang1999/3D-Multi-View-Stereo-Reconstruction" class="research-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>Code</a>
-          </p>
-        </div>
-      </article>
-
-      <article class="research-item" id="light-sources">
-        <a href="reports/Spectrally_Optimal_Light_Sources.pdf" class="research-thumb" tabindex="-1">
-          <img src="images/research/lightsource-thumb2.jpg" width="700" height="428" alt="Rendered Ishihara plate under daylight and two LED mixes with lower and higher predicted numeral contrast" loading="lazy">
-        </a>
-        <div class="research-content">
-          <p class="research-meta">Color Science Lab, University of Eastern Finland, 2025</p>
-          <h3 class="research-heading"><a href="reports/Spectrally_Optimal_Light_Sources.pdf" class="research-title">Controlling colour contrast with LED mixtures</a></h3>
-          <p class="research-body">I measured ten LED channels and an Ishihara plate to model how lighting changes the contrast of a hidden number. The predicted colour difference was <strong>31.8 in daylight</strong> and 7.5 or 57.7 under two LED mixes. Physical visibility remains untested.</p>
-          <p class="research-links">
-            <a href="reports/Spectrally_Optimal_Light_Sources.pdf" class="research-link"><i class="fas fa-file-pdf" aria-hidden="true"></i>PDF</a>
-            <a href="https://github.com/tmkhang1999/Spectrally-Optimal-Light-Sources" class="research-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>Code</a>
-          </p>
-        </div>
-      </article>
-
-      <article class="research-item" id="eye-tracking">
-        <a href="reports/Eye_Tracking_Group_I_Final_Project.pdf" class="research-thumb" tabindex="-1">
-          <img src="images/research/eyetracking-thumb2.jpg?v=2" width="700" height="428" alt="Two simple line drawings of a face with yellow and blue circles, joined by a thin path, marking where observers fixated" loading="lazy">
-        </a>
-        <div class="research-content">
-          <p class="research-meta">Eye Tracking, University of Eastern Finland, 2025</p>
-          <h3 class="research-heading"><a href="reports/Eye_Tracking_Group_I_Final_Project.pdf" class="research-title">Tracking gaze during facial emotion recognition</a></h3>
-          <p class="research-body">I co-wrote software to turn gaze recordings into fixations and heatmaps. Five people judged 15 faces, looking mainly at the eyes and mouth. In this sample, gaze lasted longest for happy faces (<strong>563 ms</strong>) and shortest for sad faces (436 ms).</p>
-          <p class="research-links">
-            <a href="reports/Eye_Tracking_Group_I_Final_Project.pdf" class="research-link"><i class="fas fa-file-pdf" aria-hidden="true"></i>PDF</a>
+        <div class="say">
+          <p class="kicker">TextMAE · FPT Software AI Center · 2023–24 · Mentor Dr. Thang Nguyen</p>
+          <h2><a href="https://github.com/tmkhang1999/TextMAE-Image-Compression">Compressing photos with selected patches and a caption</a></h2>
+          <p>For low-bandwidth image transfer, Khoi Tran and I built TextMAE. It sends detailed regions and a short caption. A masked autoencoder and a diffusion model reconstruct the missing areas.</p>
+          <p>On the pictured parrot image, TextMAE reached <strong>27.5 dB PSNR</strong> versus 21.0 dB for JPEG at a similar file size.</p>
+          <p class="links">
+            <a href="https://github.com/tmkhang1999/TextMAE-Image-Compression">Code</a>
           </p>
         </div>
       </article>
 
     </div>
-  </div>
+
+    <section class="block" id="coursework" aria-labelledby="coursework-title">
+      <div class="head"><h2 id="coursework-title">Coursework</h2><p>Course projects at Jean Monnet University, NTNU and the University of Eastern Finland</p></div>
+      <div class="spreads course">
+        <article class="spread" id="dispelix">
+          <div class="art"><img class="blend" loading="lazy" src="/images/research/4c-hyperspectral-thumb2.jpg" width="700" height="428" alt="A stack of images of one sample at different wavelengths, and the sector uniformity map computed from them"></div>
+          <div class="say">
+          <p class="kicker">Dispelix &amp; University of Eastern Finland, 2025</p>
+          <h3 class="title"><a href="/reports/4C_Industrial_Project_Final_Report.pdf">Inspecting AR display components with hyperspectral imaging</a></h3>
+          <p>Our four-person team used 51 spectral bands to measure defects in waveguide gratings. Across four operators, measurement variation stayed <strong>below 12%</strong> for all three inspection metrics.</p>
+          <p class="links">
+            <a href="/reports/4C_Industrial_Project_Final_Report.pdf">PDF</a>
+            <a href="https://github.com/46code/IC_Grating_Defect_Metrology_in_AR_Waveguided_Display">Code</a>
+          </p>
+          </div>
+        </article>
+        <article class="spread" id="mvs">
+          <div class="art"><img class="blend" loading="lazy" src="/images/research/3dcv-thumb2.jpg" width="700" height="428" alt="Two photographs of a chess table with matching lines, and the fused 3D point cloud reconstructed from them"></div>
+          <div class="say">
+          <p class="kicker">3D Computer Vision, Jean Monnet University, 2025</p>
+          <h3 class="title"><a href="/reports/3D_Computer_Vision_Final_Report.pdf">Reconstructing 3D geometry from multiple views</a></h3>
+          <p>Anirban Das and I built a stereo pipeline to reconstruct a scene from photographs and tested it on Middlebury and ETH3D. After manual alignment, the Chess reconstruction had a <strong>4.3 cm Chamfer distance</strong> from the reference.</p>
+          <p class="links">
+            <a href="/reports/3D_Computer_Vision_Final_Report.pdf">PDF</a>
+            <a href="https://github.com/tmkhang1999/3D-Multi-View-Stereo-Reconstruction">Code</a>
+          </p>
+          </div>
+        </article>
+        <article class="spread" id="icc-ml">
+          <div class="art"><img class="blend" loading="lazy" src="/images/research/icc-vs-ml-thumb2.jpg" width="700" height="428" alt="CMYK values converted to Lab by an ICC profile and by an ML model, with the two results compared by colour difference (Delta E)"></div>
+          <div class="say">
+          <p class="kicker">Cross-media Colour Reproduction, NTNU, 2024</p>
+          <h3 class="title"><a href="/reports/DemoIccMAX_vs_ML_models.pdf">Testing print colour accuracy with ICC profiles and machine learning</a></h3>
+          <p>I tested how accurately four ML models and an ICC profile preserved print colours when converting between CMYK and Lab. Median colour difference was <strong>0.50 for ICC</strong> and 2.38 for the best ML model. Lower is better.</p>
+          <p class="links">
+            <a href="/reports/DemoIccMAX_vs_ML_models.pdf">PDF</a>
+          </p>
+          </div>
+        </article>
+        <article class="spread" id="light-sources">
+          <div class="art"><img class="blend" loading="lazy" src="/images/research/lightsource-thumb2.jpg" width="700" height="428" alt="Rendered Ishihara plate under daylight and two LED mixes with lower and higher predicted numeral contrast"></div>
+          <div class="say">
+          <p class="kicker">Color Science Lab, University of Eastern Finland, 2025</p>
+          <h3 class="title"><a href="/reports/Spectrally_Optimal_Light_Sources.pdf">Controlling colour contrast with LED mixtures</a></h3>
+          <p>I measured ten LED channels and an Ishihara plate to model how lighting changes the contrast of a hidden number. The predicted colour difference was <strong>31.8 in daylight</strong> and 7.5 or 57.7 under two LED mixes. Physical visibility remains untested.</p>
+          <p class="links">
+            <a href="/reports/Spectrally_Optimal_Light_Sources.pdf">PDF</a>
+            <a href="https://github.com/tmkhang1999/Spectrally-Optimal-Light-Sources">Code</a>
+          </p>
+          </div>
+        </article>
+        <article class="spread" id="eye-tracking">
+          <div class="art"><img class="blend" loading="lazy" src="/images/research/eyetracking-thumb2.jpg?v=2" width="700" height="428" alt="Two simple line drawings of a face with yellow and blue circles, joined by a thin path, marking where observers fixated"></div>
+          <div class="say">
+          <p class="kicker">Eye Tracking, University of Eastern Finland, 2025</p>
+          <h3 class="title"><a href="/reports/Eye_Tracking_Group_I_Final_Project.pdf">Tracking gaze during facial emotion recognition</a></h3>
+          <p>I co-wrote software to turn gaze recordings into fixations and heatmaps. Five people judged 15 faces, looking mainly at the eyes and mouth. In this sample, gaze lasted longest for happy faces (<strong>563 ms</strong>) and shortest for sad faces (436 ms).</p>
+          <p class="links">
+            <a href="/reports/Eye_Tracking_Group_I_Final_Project.pdf">PDF</a>
+          </p>
+          </div>
+        </article>
+      </div>
+    </section>
   </main>
 
-  <footer class="footer-bottom">
-    <p>
-      Khang Tran, 2026 &middot;
-      <a class="link-text" href="https://github.com/tmkhang1999" target="_blank" rel="noopener">GitHub</a> &middot;
-      <a class="link-text" href="https://www.linkedin.com/in/khangtm99/" target="_blank" rel="noopener">LinkedIn</a> &middot;
-      <a class="link-text" href="mailto:khangtm99@gmail.com">Email</a>
-    </p>
-  </footer>
-
+  <footer class="wrap foot footer-bottom"><p>Khang Tran, 2026 &middot; <a href="https://github.com/tmkhang1999">GitHub</a> &middot; <a href="https://www.linkedin.com/in/khangtm99/">LinkedIn</a> &middot; <a href="mailto:khangtm99@gmail.com">Email</a> &middot; Engraving drawn with an AI image tool</p><button type="button" id="motion" class="plain" hidden>Pause motion</button></footer>
   <script src="/js/visits.js?v=1" defer></script>
 </body>
 </html>

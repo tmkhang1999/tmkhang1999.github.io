@@ -4,7 +4,7 @@
   if (!map || !Element.prototype.animate) return;
   const replay = map.querySelector('.ask-replay');
   const steps = map.querySelectorAll('.ask-input, .ask-router, .ask-routes > :last-child, .ask-result');
-  const motion = matchMedia('(max-width: 991.98px) and (prefers-reduced-motion: no-preference)');
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   let animations = [];
   let played = false;
 

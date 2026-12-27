@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-scene="ha-giang">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,7 +8,7 @@
   <meta name="author" content="Khang Tran">
   <meta name="robots" content="noindex">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#19182B">
+  <meta name="theme-color" content="#0b2733">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Khang Tran">
   <meta property="og:title" content="Page not found | Khang Tran">
@@ -22,44 +22,43 @@
   <link rel="apple-touch-icon" href="/favicons/wolf.png">
   <link rel="manifest" href="/favicons/site.webmanifest">
 
-  <!-- Bootstrap CSS only for the grid, navbar and utility classes; no Bootstrap JS or jQuery is needed -->
-  <link href="/css/bootstrap.min.css?v=1.1" rel="stylesheet">
-  <link href="/css/styles.css?v=8.6" rel="stylesheet">
-  <script src="https://kit.fontawesome.com/fa08c37f04.js" crossorigin="anonymous" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&amp;family=Outfit:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="/css/demo-2.css?v=20">
+  <link rel="stylesheet" href="/css/pages.css?v=8">
+  <script src="/js/motion.js" defer></script>
+  <script src="/js/art.js?v=1" defer></script>
 </head>
 
 <body>
-  <a class="skip-link" href="#main">Skip to main content</a>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="wrap top">
+    <a class="brand" href="/index.html" aria-label="Khang Tran, home page">kt.</a>
+    <nav aria-label="Main">
+      <a href="/research.html">Research</a>
+      <a href="/projects.html">Projects</a>
+      <a href="/about.html">Experience</a>
+      <a href="/gallery.html">Gallery</a>
+    </nav>
+    <a class="top-cv" href="/Khang-Tran-CV.pdf">CV (PDF)</a>
+  </header>
 
-  <nav class="navbar fixed-top site-navbar" aria-label="Main">
-    <div class="container d-flex justify-content-between align-items-center h-100">
-      <a href="/index.html" class="site-nav-brand" aria-label="Khang Tran, home page">kt.</a>
-      <div class="site-nav-links">
-        <a href="/index.html" class="site-nav-link site-nav-home">Home</a>
-        <a href="/research.html" class="site-nav-link">Research</a>
-        <a href="/projects.html" class="site-nav-link">Projects</a>
-        <a href="/about.html" class="site-nav-link">Experience</a>
-        <a href="/gallery.html" class="site-nav-link">Gallery</a>
+  <main id="main" tabindex="-1" class="wrap">
+    <div class="banner journey lost" id="journey">
+      <div class="opening">
+        <h1>Page not found</h1>
+        <p>This page does not exist or has moved.</p>
+        <p class="actions"><a class="btn" href="/index.html">Back to the home page</a></p>
+      </div>
+      <div class="plate">
+        <img src="/images/hero/path-plate.webp" width="2172" height="724" alt="An engraved landscape with one road through it, from a mountain valley to open country at night.">
+        <img class="road" src="/images/hero/path-road.webp" width="2172" height="724" alt="">
       </div>
     </div>
-  </nav>
-
-  <main id="main" tabindex="-1">
-  <div class="container page-wrap notfound">
-    <h1 class="page-title">Page not found</h1>
-    <p class="page-lede">This page does not exist or has moved.</p>
-    <p><a href="/index.html" class="see-all">Back to the home page &rarr;</a></p>
-  </div>
   </main>
 
-  <footer class="footer-bottom">
-    <p>
-      Khang Tran, 2026 &middot;
-      <a class="link-text" href="https://github.com/tmkhang1999" target="_blank" rel="noopener">GitHub</a> &middot;
-      <a class="link-text" href="https://www.linkedin.com/in/khangtm99/" target="_blank" rel="noopener">LinkedIn</a> &middot;
-      <a class="link-text" href="mailto:khangtm99@gmail.com">Email</a>
-    </p>
-  </footer>
+  <footer class="wrap foot footer-bottom"><p>Khang Tran, 2026 &middot; <a href="https://github.com/tmkhang1999">GitHub</a> &middot; <a href="https://www.linkedin.com/in/khangtm99/">LinkedIn</a> &middot; <a href="mailto:khangtm99@gmail.com">Email</a> &middot; Engraving drawn with an AI image tool</p><button type="button" id="motion" class="plain" hidden>Pause motion</button></footer>
 
   <script src="/js/visits.js?v=1" defer></script>
 </body>
