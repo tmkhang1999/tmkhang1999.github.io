@@ -44,7 +44,7 @@ h1 { font: 600 var(--name)/1.02 var(--sans); letter-spacing: -.03em; white-space
 .topics { max-width: 560px; line-height: 1.45; }
 .topics div { display: grid; grid-template-columns: 132px 1fr; gap: 4px; padding: 7px 0; border-top: 1px solid var(--line); }
 .topics dt { font-weight: 600; } .topics dd { color: var(--muted); }
-.creds { max-width: 560px; border-top: 1px solid var(--line); padding-top: 11px; font: var(--s)/1.7 var(--mono); letter-spacing: -.01em; } .creds > * { display: block; } .creds .jobs { font: var(--m)/1.6 var(--sans); } .creds .award { display: none; }
+.creds { max-width: 560px; border-top: 1px solid var(--line); padding-top: 11px; font: var(--s)/1.7 var(--mono); letter-spacing: -.01em; } .creds > * { display: block; } .creds .jobs { font: var(--m)/1.6 var(--sans); } .creds .award { width: fit-content; font: 600 var(--m)/1.6 var(--sans); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin-top: 20px; }
 .actions a:not(.btn) { padding: 10px 0; }
 .btn { background: var(--accent); color: var(--bg); font-weight: 600; text-decoration: none; padding: 12px 20px; border-radius: 3px; }
@@ -64,14 +64,6 @@ html:not(.js) .eye figcaption { display: none; }
 .scenes button { width: 30px; height: 30px; border-radius: 50%; overflow: hidden; opacity: .65; }
 .scenes button img { width: 100%; height: 100%; } .scenes button[aria-pressed="true"], .scenes button:hover { opacity: 1; box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--accent); }
 .cap { min-height: 3.1em; margin-top: 10px; text-align: center; text-wrap: balance; } .cap a { color: var(--ink); } #place::after { content: ". "; }
-
-/* Three results before any scrolling story */
-.proof { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--line); margin-top: 6px; }
-.proof a { display: grid; gap: 5px; align-content: start; padding: 22px 26px 24px 0; text-decoration: none; }
-.proof a + a { padding-left: 26px; border-left: 1px solid var(--line); }
-.proof strong { font-size: var(--l); font-weight: 600; line-height: 1.28; letter-spacing: -.01em; text-wrap: balance; }
-.proof span:last-child { color: var(--muted); font-size: var(--s); }
-.proof u { white-space: nowrap; color: var(--ink); text-underline-offset: 4px; }
 
 .block { padding-top: 72px; }
 .head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-bottom: 14px; margin-bottom: 32px; border-bottom: 1px solid var(--line); }
@@ -159,15 +151,14 @@ img.shot { object-fit: cover; object-position: 76% 50%; }
   :root { --m: 16px; --l: 18px; --xl: 21px; --xxl: 26px; --name: clamp(44px, 13vw, 72px); }
   .top { height: 62px; gap: 14px; } .top nav { gap: clamp(12px, 4vw, 22px); } .top nav a { font-size: var(--s); } .top-cv { display: none; } .brand { font-size: 25px; }
   .studies, .contact, .facts { grid-template-columns: minmax(0, 1fr); }
-  /* Phones: name, role and CV first, then the eye, the three results, and last the topic list. */
+  /* Phones: name, role and CV first, then the eye, and last the topic list. */
   .hero-grid { display: flex; flex-direction: column; align-items: stretch; } .copy { display: contents; }
   .status { margin-top: 8px; } .status img { width: 52px; height: 52px; } h1 { margin-block: 14px 8px; } .role { font-size: clamp(15px, 4.4vw, 24px); } .lead { margin: 8px 0 12px; }
-  .eye { order: 1; } .proof { order: 2; } .copy > .topics { order: 3; margin-top: 20px; }
-  .topics div { grid-template-columns: 124px 1fr; padding: 6px 0; } .topics div:first-child { border-top: 0; } .topics, .creds { font-size: var(--s); } .creds { font-size: 13px; } .creds .award { display: block; width: fit-content; font: 600 var(--m)/1.6 var(--sans); }
+  .eye { order: 1; } .copy > .topics { order: 3; margin-top: 20px; }
+  .topics div { grid-template-columns: 124px 1fr; padding: 6px 0; } .topics div:first-child { border-top: 0; } .topics, .creds { font-size: var(--s); } .creds { font-size: 13px; }
   .actions { gap: 6px 18px; margin-top: 12px; }
   .eye { width: 100%; margin: 2px 0 10px; } .eye figcaption { width: 100%; }
   .modes { gap: clamp(12px, 4.4vw, 20px); } .modes button { font-size: clamp(14.5px, 4vw, 16px); }
-  .proof { grid-template-columns: 1fr; } .proof a, .proof a + a { padding: 12px 0; border-left: 0; gap: 2px; } .proof a + a { border-top: 1px solid var(--line); } .proof a:first-child { display: none; } .proof a:nth-child(2) { border-top: 0; } .proof strong { font-size: var(--m); }
   .block { padding-top: 48px; } .head { margin-bottom: 22px; padding-bottom: 10px; }
   /* Phones read the title before the picture. */
   .studies { gap: 32px; padding-bottom: 28px; } .studies article + article { border-top: 1px solid var(--line); padding-top: 28px; }

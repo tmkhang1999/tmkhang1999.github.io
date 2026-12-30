@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&amp;family=Outfit:wght@400;600&amp;display=swap">
   <link rel="stylesheet" href="/css/demo-2.css?v=20">
-  <link rel="stylesheet" href="/css/pages.css?v=7">
+  <link rel="stylesheet" href="/css/pages.css?v=8">
   <script src="/js/motion.js" defer></script>
   <script src="/js/art.js?v=1" defer></script>
 </head>
@@ -64,6 +64,7 @@
     <div class="notices" id="publications">
       <p><b>Best Student Paper, Electronic Imaging 2026</b><a href="https://library.imaging.org/ei/articles/38/12/GENAI-179">Adapting DeQA-Score for Attribute-Specific Portrait Quality Assessment</a> <a href="/images/research/ei2026-award.jpg">Certificate</a></p>
       <p><b>Now</b>Competing in <a href="https://clic2027.compression.cc/">CLIC 2027</a>, the Challenge on Learned Image Compression</p>
+      <p><b>New preprint, arXiv 2026</b><a href="https://arxiv.org/abs/2612.47173">Which Interventions Leave the Training Set? Guidance and Composition in Exact Conditional Flow Matching</a></p>
     </div>
 
     <div class="spreads">
@@ -73,7 +74,7 @@
         <p class="under cols"><span>Given</span><span>Early<i> in training</i></span><span>Late<i> in training</i></span><span>Original</span></p>
         </div>
         <div class="say">
-          <p class="kicker">Paper complete, submission pending · Generative AI · 2026</p>
+          <p class="kicker">Theory on arXiv, experiments in preparation · Generative AI · 2026</p>
           <h2><a href="https://github.com/KhoiTrant68/cfm-collapse">Measuring memorisation in image generators</a></h2>
           <p>If a generated image resembles a training photo, did the model memorise it? Khoi Tran and I compared how diffusion models reconstruct images they saw during training with an equally large set they never saw.</p>
           <p>On CIFAR-10, models trained on 500 to 2,000 images favoured training examples. For the public 50,000-image model, the gap was small in pixel space. <strong>Resemblance alone can be misleading.</strong></p>
@@ -82,9 +83,11 @@
             <p>We switch between a learned denoiser and an exact reference at different noise levels. A sampler can pick a nearby image early and reach it late even for unseen images. We therefore repeat the test with two reference sets.</p>
             <div class="paired-test"><span>Training images</span><span>Unseen images</span><strong>Compare how often the sampler reaches each reference</strong></div>
             <p>A small gap remained for the public model when we used features designed to detect copies. Training duration and augmentation also differed between models, so the comparison does not isolate dataset size.</p>
-            <p>In related theoretical work, we study when combining exact conditional flow fields can produce a new image outside a finite training set.</p>
+            <p>Our <a href="https://arxiv.org/abs/2612.47173">arXiv preprint</a>, with Minh-Hieu Duong, covers the theory: when combining exact conditional flow fields can produce a new image outside a finite training set. The network test above is not part of it.</p>
           </details>
           <p class="links">
+            <a href="https://arxiv.org/abs/2612.47173">Theory paper</a>
+            <a href="https://khoitrant68.github.io/cfm-collapse/">Project page</a>
             <a href="https://github.com/KhoiTrant68/cfm-collapse">Code</a>
           </p>
         </div>

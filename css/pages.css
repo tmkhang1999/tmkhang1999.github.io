@@ -16,7 +16,7 @@
 [data-scene="ha-giang"] .banner ol { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .banner a { display: block; padding: 6px 0 10px; font-size: var(--s); font-weight: 600; text-decoration: none; } .banner a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
-.notices { display: grid; grid-template-columns: 1.7fr 1fr; gap: 6%; margin-top: 26px; padding: 20px 0; border-block: 1px solid var(--line); }
+.notices { display: grid; grid-template-columns: 1.7fr 1fr; gap: 20px 6%; margin-top: 26px; padding: 20px 0; border-block: 1px solid var(--line); }
 .notices p { color: var(--muted); } .notices b { display: block; font: var(--s)/1.7 var(--mono); color: var(--accent); } .notices a { color: var(--ink); } .notices a + a { margin-left: 14px; }
 
 /* Every row reads the same way: picture left, text right. Diagrams on Projects need the wider column. */
